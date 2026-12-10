@@ -147,11 +147,28 @@ test('fails closed if Stripe is unreachable or returns an unexpected checkout UR
   }
 });
 
-test('public and workspace project cards post to the same checkout without displaying price IDs', () => {
+test('public and workspace pricing use the exact Stripe Sandbox payment links', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  for (const [offer, label] of [['standard', 'Buy Standard Project'], ['advanced', 'Buy Advanced Project']]) {
-    const pattern = new RegExp(`<form method="post" action="/api/project-checkout"><button[^>]*name="project" value="${offer}">${label}</button></form>`, 'g');
-    assert.equal([...html.matchAll(pattern)].length, 2);
+  const publicPricing = html.slice(html.indexOf('id="pricing"'), html.indexOf('id="api"'));
+  const billing = html.slice(html.indexOf('id="workspace-billing"'), html.indexOf('id="workspace-api"'));
+  const links = [
+    ['Buy Starter — Sandbox', 'https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02'],
+    ['Buy Growth — Sandbox', 'https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01'],
+    ['Buy Standard Project', 'https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03'],
+    ['Buy Advanced Project', 'https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04']
+  ];
+  for (const section of [publicPricing, billing]) {
+    for (const [label, url] of links) {
+      const link = [...section.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)].find(match => match[2] === label);
+      assert.ok(link, `Missing ${label}`);
+      assert.ok(link[1].includes(`href="${url}"`), `Wrong URL for ${label}`);
+      assert.match(link[1], /target="_blank"/);
+      assert.match(link[1], /rel="noopener noreferrer"/);
+    }
   }
   assert.doesNotMatch(html, /price_1Ukm0ARCe576kdraEJVcPdEk|price_1Ukly3RCe576kdraWuAqGkk4/);
+  assert.doesNotMatch(html, /\/api\/project-checkout|Discuss (?:Standard |Advanced )?Project|checkout is not enabled|checkout verifies (?:the project )?prices/i);
+  assert.match(billing, /do not associate purchases with your account or organization/);
+  assert.ok(billing.indexOf('Credit Packs') < billing.indexOf('Project-Based Services'));
+  assert.ok(billing.indexOf('Project-Based Services') < billing.indexOf('Transaction history'));
 });

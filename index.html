@@ -632,8 +632,7 @@ body { background: var(--warm-white); color: var(--charcoal); }
 .project-price { display: block; margin-top: 13px; color: #122f42; font-size: 1.8rem; letter-spacing: -.04em; }
 .project-price small { color: #526977; font-size: .85rem; font-weight: 500; letter-spacing: 0; }
 .project-card p { margin: 8px 0 14px; color: #526977; font-size: .84rem; }
-.project-card form { margin-top: auto; }
-.project-card .button { width: 100%; margin-top: 7px; }
+.project-card .button { width: 100%; margin-top: auto; }
 .enterprise-project { border-color: #d9bf85; background: #fffdf8; }
 .project-checkout-note { margin-top: 15px; color: #526977; font-size: .78rem; }
 .auth-switch { margin-top: 14px; color: #526977; font-size: .84rem; }
@@ -684,7 +683,17 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 #home.app-mode .workspace-form .form-field input:not(:disabled),#home.app-mode .workspace-form .form-field select:not(:disabled) { color: #f4f7fb; border-color: #4a627f; background: #101c32; }
 #home.app-mode .workspace .button.secondary { color: #f4f7fb; border-color: #7186a0; }
 #home.app-mode .workspace .button.secondary:hover { color: #101c32; }
-#home.app-mode .project-workspace-prices form { margin-top: 12px; }
+#home.app-mode .billing-balances { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+#home.app-mode .billing-balances .workspace-card { padding: 18px; }
+#home.app-mode .billing-balances .workspace-card strong { color: #fff; font-size: 1.05rem; }
+#home.app-mode .billing-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid #344b68; }
+#home.app-mode .billing-section .workspace-section-label { margin-top: 0; font-size: .85rem; }
+#home.app-mode .billing-section > p { margin-top: 8px; color: #d3dce7; }
+#home.app-mode .billing-section .workspace-prices { margin-top: 14px; }
+#home.app-mode .billing-section .workspace-card .button { margin-top: 14px; }
+@media (min-width: 621px) and (max-width: 900px) {
+  #home.app-mode .billing-balances,#home.app-mode .billing-section .workspace-prices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 @media (max-width: 850px) {
   .project-pricing-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
@@ -695,6 +704,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
   body.auth-route #home #account { min-height: calc(100vh - 64px); padding-top: 34px; }
   #home.app-mode .workspace-nav { background: #101c32; }
   #home.app-mode .workspace-nav button.active { box-shadow: inset 0 -3px var(--cyan); }
+  #home.app-mode .billing-balances { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -857,11 +867,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
       <div class="project-pricing" aria-labelledby="project-pricing-heading">
         <div class="project-pricing-heading"><p class="eyebrow">Separate from audit credits</p><h3 id="project-pricing-heading">Project-Based Services</h3><p>Fixed-scope services are quoted per project and do not include or allocate audit credits.</p></div>
         <div class="project-pricing-grid">
-          <article class="project-card"><span class="plan-name">Standard Project</span><strong class="project-price">$300 <small>per project</small></strong><p>One-time project service, separate from audit credit packs.</p><form method="post" action="/api/project-checkout"><button class="button secondary" type="submit" name="project" value="standard">Buy Standard Project</button></form></article>
-          <article class="project-card"><span class="plan-name">Advanced Project</span><strong class="project-price">$500 <small>per project</small></strong><p>One-time project service, separate from audit credit packs.</p><form method="post" action="/api/project-checkout"><button class="button secondary" type="submit" name="project" value="advanced">Buy Advanced Project</button></form></article>
+          <article class="project-card"><span class="plan-name">Standard Project</span><strong class="project-price">$300 <small>per project</small></strong><p>One-time project service, separate from audit credit packs.</p><a class="button secondary" href="https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03" target="_blank" rel="noopener noreferrer">Buy Standard Project</a></article>
+          <article class="project-card"><span class="plan-name">Advanced Project</span><strong class="project-price">$500 <small>per project</small></strong><p>One-time project service, separate from audit credit packs.</p><a class="button secondary" href="https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04" target="_blank" rel="noopener noreferrer">Buy Advanced Project</a></article>
           <article class="project-card enterprise-project"><span class="plan-name">Custom / Enterprise</span><strong class="project-price">Custom pricing</strong><p>Discuss organization requirements and project scope with CAAFRAL.</p><a class="button primary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact Sales</a></article>
         </div>
-        <p class="project-checkout-note">Stripe test checkout verifies the project prices before opening. Project purchases do not add audit credits; this site does not record project fulfillment.</p>
+        <p class="project-checkout-note">Project purchases do not add audit credits; this site does not record project fulfillment.</p>
       </div>
     </div>
   </section>
@@ -973,20 +983,27 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
               </section>
               <section class="workspace-panel" id="workspace-billing" hidden>
                 <h3>Credits &amp; Billing</h3><p>1 successful Supplier Price Audit = 1 credit. One-time packs, not subscriptions.</p>
-                <div class="workspace-cards"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Balance unavailable</strong></div></div>
+                <div class="workspace-cards billing-balances"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Balance unavailable</strong></div></div>
+                <section class="billing-section" aria-labelledby="billing-credit-heading">
+                <h4 class="workspace-section-label" id="billing-credit-heading">Credit Packs</h4>
                 <div class="workspace-prices">
                   <div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits · when eligible</p><button class="button secondary small" type="button" data-workspace-link="overview">Your workspace</button></div>
                   <div class="workspace-card"><h4>Starter · one-time</h4><strong>$5</strong><p>20 credits</p><a class="button primary small" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></div>
                   <div class="workspace-card"><h4>Growth · one-time</h4><strong>$15</strong><p>100 credits</p><a class="button primary small" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer" data-plan="growth">Buy Growth — Sandbox</a></div>
                 </div>
-                <p class="workspace-notice">Stripe test checkout is not associated with a signed-in account or organization here. This repository has no payment webhook or fulfillment handler, so payment confirmation and credit allocation do not occur in this app.</p>
-                <h4 class="workspace-section-label">Project-Based Services</h4><p>Separate one-time project pricing. Stripe test checkout verifies prices before opening; purchases do not add credits or record project fulfillment here.</p>
+                </section>
+                <section class="billing-section" aria-labelledby="billing-project-heading">
+                <h4 class="workspace-section-label" id="billing-project-heading">Project-Based Services</h4><p>One-time project purchases are separate from audit credits.</p>
                 <div class="workspace-prices project-workspace-prices">
-                  <div class="workspace-card"><h4>Standard Project</h4><strong>$300 per project</strong><p>One-time project service.</p><form method="post" action="/api/project-checkout"><button class="button secondary small" type="submit" name="project" value="standard">Buy Standard Project</button></form></div>
-                  <div class="workspace-card"><h4>Advanced Project</h4><strong>$500 per project</strong><p>One-time project service.</p><form method="post" action="/api/project-checkout"><button class="button secondary small" type="submit" name="project" value="advanced">Buy Advanced Project</button></form></div>
+                  <div class="workspace-card"><h4>Standard Project</h4><strong>$300 per project</strong><p>One-time project service.</p><a class="button secondary small" href="https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03" target="_blank" rel="noopener noreferrer">Buy Standard Project</a></div>
+                  <div class="workspace-card"><h4>Advanced Project</h4><strong>$500 per project</strong><p>One-time project service.</p><a class="button secondary small" href="https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04" target="_blank" rel="noopener noreferrer">Buy Advanced Project</a></div>
                   <div class="workspace-card"><h4>Custom / Enterprise</h4><strong>Custom pricing</strong><p>Scope and requirements discussed separately.</p><a class="button primary small" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact Sales</a></div>
                 </div>
-                <h4 class="workspace-section-label">Transaction history</h4><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th></tr></thead><tbody><tr><td colspan="4">Transaction history is not connected on this page.</td></tr></tbody></table></div>
+                </section>
+                <p class="workspace-notice">Stripe Sandbox Payment Links do not associate purchases with your account or organization, confirm payment in this app, or automatically add credits. Project fulfillment is not recorded here.</p>
+                <section class="billing-section" aria-labelledby="billing-history-heading">
+                <h4 class="workspace-section-label" id="billing-history-heading">Transaction history</h4><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th></tr></thead><tbody><tr><td colspan="4">Transaction history is not connected on this page.</td></tr></tbody></table></div>
+                </section>
               </section>
               <section class="workspace-panel" id="workspace-api" hidden>
                 <h3>API</h3><p>Connect commodity workflows to your internal systems.</p><div class="connection-state"><span class="connection-state-icon" aria-hidden="true">i</span><div><strong>API access status: not connected</strong><p>API documentation and key management are not available in this page. Contact your CAAFRAL LLC representative to request access. No keys are generated here.</p></div></div>
