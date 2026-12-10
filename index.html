@@ -242,7 +242,7 @@ button,a,input,textarea { outline-offset: 3px }
         <p class="eyebrow">The intelligence layer for commodity trade</p>
         <h1>Tired of commodity data chaos?</h1>
         <p class="hero-copy">CommodityQuote brings commodity market information, supplier quotations and transaction evidence into a structured workspace.</p>
-        <p class="hero-support"><strong>Start with Supplier Price Audit.</strong> Designed for commodity buyers, procurement teams and trade businesses across agriculture, energy and metals.</p>
+        <p class="hero-support"><strong>One account. One credit wallet. All buyer intelligence tools.</strong> Designed for commodity buyers across agriculture, energy and metals. Analysis and wallet connections are still pending.</p>
         <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#platform">Explore the Platform</a></div>
         <p class="availability">Audit and billing availability depends on your workspace connection.</p>
       </div>
@@ -309,7 +309,7 @@ button,a,input,textarea { outline-offset: 3px }
 
   <section class="section" id="data">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Data structure</p><h2>Context makes a quote useful.</h2><p>Structured records can capture more than a number: they preserve the units, source and timing needed to interpret it.</p></div>
+      <div class="section-heading"><p class="eyebrow">Data structure</p><h2>Context makes a quote useful.</h2><p>Commodity coverage is intended to include agriculture (coffee, cocoa, wheat, maize, soybeans and sugar), metals (copper, gold, aluminium and iron ore), and energy (crude oil, refined petroleum and natural gas). Full coverage and live market integrations are not available here.</p></div>
       <div class="schema-grid">
         <article class="info-card"><span class="badge">Illustrative schema</span><h3>Commodity reference fields</h3><dl class="schema-list"><div><dt>Commodity</dt><dd>Instrument or product identifier</dd></div><div><dt>Specification</dt><dd>Grade and relevant product characteristics</dd></div><div><dt>Value &amp; unit</dt><dd>Price, currency and measurement unit</dd></div><div><dt>Source &amp; time</dt><dd>Source identifier and observation timestamp</dd></div><div><dt>Quality</dt><dd>Flags and limitations for interpretation</dd></div></dl></article>
         <article class="info-card"><span class="badge">Simulated examples</span><h3>Sample commodity references</h3><p>Illustrative values only — not live data, executable quotations, or a connected feed.</p><div class="workspace-table-wrap"><table class="workspace-table" style="min-width:0"><thead><tr><th>Instrument</th><th>Sample value</th><th>Unit</th></tr></thead><tbody><tr><td>Gold</td><td>2,341.60</td><td>USD / troy oz</td></tr><tr><td>WTI crude</td><td>78.34</td><td>USD / bbl</td></tr><tr><td>Wheat</td><td>562.25</td><td>USc / bu</td></tr></tbody></table></div><p class="table-note">Source: simulated · Timestamp: not applicable · Quality: demo</p></article>
@@ -319,14 +319,20 @@ button,a,input,textarea { outline-offset: 3px }
 
   <section class="section" id="pricing">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Credit packs</p><h2>Simple, one-time pricing</h2><p>The proposed credit model is one credit per successfully completed Supplier Price Audit. Packs are not subscriptions.</p></div>
+      <div class="section-heading"><p class="eyebrow">Credit packs</p><h2>Simple, one-time pricing</h2><p>The intended shared wallet covers all buyer analysis tools: one credit per successful standalone analysis or complete Supplier Price Audit, including its modules. Packs are not subscriptions. The wallet and analyses are not connected yet.</p></div>
+      <p class="pricing-note"><strong>Test mode only:</strong> Stripe links open in a new tab; return here to access the workspace. Payment verification and credit fulfillment are not connected. Completing test checkout will not add credits. Free allocation and balances are also unavailable. Test checkout does not establish a confirmed project engagement.</p>
       <div class="pricing-grid">
         <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">$0 per credit · up to 5 successful audits</p><a class="button secondary" href="#account" data-auth-target="signup">Create account</a></article>
-        <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">$0.25 per credit · up to 20 successful audits</p><button class="button secondary" type="button" disabled>Test checkout not connected</button></article>
-        <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">$0.15 per credit · up to 100 successful audits</p><button class="button secondary" type="button" disabled>Test checkout not connected</button></article>
+        <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">$0.25 per credit · up to 20 successful analyses</p><a class="button secondary" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer">Starter test checkout</a></article>
+        <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">$0.15 per credit · up to 100 successful analyses</p><a class="button secondary" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer">Growth test checkout</a></article>
       </div>
-      <p class="pricing-note"><strong>Proposed pricing.</strong> Test-mode checkout, credit balance and free allocation cannot be verified from this page. No payment is taken here.</p>
       <p class="policy-note"><strong>Policy status:</strong> Credit expiration, refunds, and purchase limits have not been confirmed.</p>
+      <div class="workspace-prices">
+        <div class="workspace-card"><h4>Standard Project Service</h4><strong>$300</strong><p>Separate engagement for complex or transaction-specific requirements.</p><div class="workspace-actions"><a class="button secondary" href="https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03" target="_blank" rel="noopener noreferrer">Standard test checkout</a></div></div>
+        <div class="workspace-card"><h4>Advanced Project Service</h4><strong>$500</strong><p>Separate engagement for complex or transaction-specific requirements.</p><div class="workspace-actions"><a class="button secondary" href="https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04" target="_blank" rel="noopener noreferrer">Advanced test checkout</a></div></div>
+        <div class="workspace-card"><h4>Custom / Enterprise</h4><strong>Contact Sales</strong><p>Discuss your requirements through your existing CAAFRAL LLC contact channel.</p><div class="workspace-actions"><a class="button secondary" href="#contact">Contact Sales</a></div></div>
+      </div>
+      <p class="pricing-note">Project Services are separate from the credit wallet and do not consume ordinary credits. Test checkout does not establish a confirmed engagement on this site.</p>
     </div>
   </section>
 
@@ -378,28 +384,84 @@ button,a,input,textarea { outline-offset: 3px }
           <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p></div><div class="workspace-head-actions"><span class="workspace-balance">Credits: balance unavailable</span><button type="button" class="button secondary small" data-workspace-link="billing">Buy Credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
           <div class="workspace-body">
             <nav class="workspace-nav" aria-label="Workspace">
-              <button type="button" class="active" data-workspace="overview" aria-controls="workspace-overview" aria-current="page">Overview</button>
-              <button type="button" data-workspace="new-audit" aria-controls="workspace-new-audit">New Audit</button>
-              <button type="button" data-workspace="history" aria-controls="workspace-history">Audit History</button>
+              <button type="button" class="active" data-workspace="overview" aria-controls="workspace-overview" aria-current="page">Dashboard</button>
+              <button type="button" data-workspace="price-comparison" aria-controls="workspace-price-comparison">Price Comparison</button>
+              <button type="button" data-workspace="specification" aria-controls="workspace-specification">Specification Checker</button>
+              <button type="button" data-workspace="documents" aria-controls="workspace-documents">Document Review</button>
+              <button type="button" data-workspace="suppliers" aria-controls="workspace-suppliers">Supplier Review</button>
+              <button type="button" data-workspace="landed-cost" aria-controls="workspace-landed-cost">Landed Cost Calculator</button>
+              <button type="button" data-workspace="terms-review" aria-controls="workspace-terms-review">Trade Terms Review</button>
+              <button type="button" data-workspace="reports" aria-controls="workspace-reports">Buyer Decision Reports</button>
+              <button type="button" data-workspace="billing" aria-controls="workspace-billing">Credit Wallet</button>
+              <button type="button" data-workspace="projects" aria-controls="workspace-projects">Project Services</button>
+              <button type="button" data-workspace="settings" aria-controls="workspace-settings">Account Settings</button>
+              <button type="button" data-workspace="new-audit" aria-controls="workspace-new-audit">Supplier Price Audit</button>
+              <button type="button" data-workspace="history" aria-controls="workspace-history">Analysis History</button>
               <button type="button" data-workspace="trade" aria-controls="workspace-trade">Trade Workspace</button>
               <button type="button" data-workspace="enterprise" aria-controls="workspace-enterprise">Enterprise</button>
-              <button type="button" data-workspace="billing" aria-controls="workspace-billing">Credits &amp; Billing</button>
               <button type="button" data-workspace="api" aria-controls="workspace-api">API Keys</button>
-              <button type="button" data-workspace="settings" aria-controls="workspace-settings">Settings</button>
             </nav>
             <div class="workspace-main">
               <div class="auth-status" id="dashboard-status" role="status"></div>
               <section class="workspace-panel" id="workspace-overview">
-                <h3>Welcome to your workspace</h3><p>Manage your supplier quotation reviews in one place.</p>
+                <h3>Welcome to your buyer workspace</h3><p>One account for buyer intelligence across agriculture, energy and metals.</p>
                 <div class="workspace-cards">
                   <div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong><p>A verified balance is not connected to this page.</p></div>
                   <div class="workspace-card"><h4>Audits completed</h4><strong>History unavailable</strong><p>Audit records are not connected to this page.</p></div>
                 </div>
-                <p class="workspace-notice">Your organization and activity cannot be loaded from this page yet. Start with the audit workflow to see the required quotation details.</p>
+                <p class="workspace-notice">The tools below are illustrative and cannot yet run or save analyses. Free credit allocation, the shared wallet and activity are not connected. Browsing does not consume credits.</p>
                 <div class="workspace-actions"><button class="button primary" type="button" data-workspace-link="new-audit">New Supplier Price Audit</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button><button class="button secondary" type="button" data-workspace-link="history">View Audit History</button></div>
               </section>
+              <section class="workspace-panel" id="workspace-price-comparison" hidden>
+                <h3>Price Comparison</h3><p>Illustrative workflow &middot; intended cost: 1 credit per successful standalone analysis.</p>
+                <p class="workspace-notice">Quotation entry, uploads, conversion and comparison are not connected. No analysis or credit charge can be made here.</p>
+                <div class="workspace-cards">
+                  <div class="workspace-card"><h4>Quotation inputs</h4><p>Supplier, commodity, quoted price, currency, quantity, unit, Incoterms, delivery conditions and quotation date.</p></div>
+                  <div class="workspace-card"><h4>Intended review</h4><p>Compare prices and currencies, normalize units and quantities, compare delivery terms, and identify missing quotation information.</p></div>
+                </div>
+                <div class="workspace-actions"><button class="button secondary" type="button" data-workspace-link="new-audit">View Supplier Price Audit</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-specification" hidden>
+                <h3>Specification Checker</h3><p>Illustrative workflow &middot; intended cost: 1 credit per successful standalone analysis.</p>
+                <p class="workspace-notice">Specification entry and analysis are not connected. No analysis or credit charge can be made here.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Inputs</h4><p>Buyer requirements and supplier commodity grades, quality parameters and specifications.</p></div><div class="workspace-card"><h4>Intended review</h4><p>Compare suppliers against buyer requirements and identify missing or inconsistent specifications.</p></div></div>
+              </section>
+              <section class="workspace-panel" id="workspace-documents" hidden>
+                <h3>Document Review</h3><p>Illustrative workflow &middot; intended cost: 1 credit per successful standalone analysis.</p>
+                <p class="workspace-notice">Document upload, storage and review are not connected. No analysis or credit charge can be made here. No independent certificate authentication is provided.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Supporting information</h4><p>Organize certificates and supporting documents with their dates and related supplier information.</p></div><div class="workspace-card"><h4>Intended review</h4><p>Check completeness, inconsistencies and expiration dates, and list items needing external verification.</p></div></div>
+              </section>
+              <section class="workspace-panel" id="workspace-suppliers" hidden>
+                <h3>Supplier Review</h3><p>Illustrative workflow &middot; intended cost: 1 credit per successful standalone analysis.</p>
+                <p class="workspace-notice">Supplier records, documents and due-diligence review are not connected. No analysis or credit charge can be made here. Supplier legitimacy is not guaranteed.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Supplier information</h4><p>Record company information, supplier-provided documents and available references.</p></div><div class="workspace-card"><h4>Intended review</h4><p>Identify missing due-diligence information and distinguish declared, checked and unverified information.</p></div></div>
+              </section>
+              <section class="workspace-panel" id="workspace-landed-cost" hidden>
+                <h3>Landed Cost Calculator</h3><p>Illustrative workflow &middot; intended cost: 1 credit per successful standalone analysis.</p>
+                <p class="workspace-notice">Inputs and calculation are not connected. No estimate or credit charge can be made here; no live freight rates or tax data are supplied.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Inputs</h4><p>Product price, currency, quantity, freight, insurance, other costs, known duties and taxes, Incoterms and destination.</p></div><div class="workspace-card"><h4>Intended estimate</h4><p>Calculate total landed cost using the amounts entered, with the assumptions and included costs made clear.</p></div></div>
+              </section>
+              <section class="workspace-panel" id="workspace-terms-review" hidden>
+                <h3>Trade Terms Review</h3><p>Illustrative workflow &middot; intended cost: 1 credit per successful standalone analysis.</p>
+                <p class="workspace-notice">Terms entry and review are not connected. No analysis or credit charge can be made here. Flags are not legal or banking guarantees.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Payment terms</h4><p>Advance payments, deposits, balance payments, letters of credit and payment deadlines.</p></div><div class="workspace-card"><h4>Commercial terms</h4><p>Incoterms, commercial obligations and documentary requirements, with structured information and flags.</p></div></div>
+              </section>
+              <section class="workspace-panel" id="workspace-reports" hidden>
+                <h3>Buyer Decision Reports</h3><p>Illustrative workflow for consolidating selected analysis results in your account.</p>
+                <p class="workspace-notice">Report generation, saved results and report access are not connected. No reports are available here.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Comparison and estimates</h4><p>Supplier comparison, price and specification differences, landed costs, and payment and delivery terms.</p></div><div class="workspace-card"><h4>Findings and next steps</h4><p>Document findings, supplier information, missing information, outstanding verification requirements and questions for suppliers.</p></div></div>
+              </section>
+              <section class="workspace-panel" id="workspace-projects" hidden>
+                <h3>Project Services</h3><p>Separate paid engagements for more complex or transaction-specific buyer requirements. They do not consume ordinary credits.</p>
+                <p class="workspace-notice">These are Stripe test-mode links. Payment verification and service fulfillment are not connected here; test checkout does not establish a confirmed engagement. Links open in a new tab so you can return to this workspace.</p>
+                <div class="workspace-prices">
+                  <div class="workspace-card"><h4>Standard Project</h4><strong>$300</strong><div class="workspace-actions"><a class="button secondary" href="https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03" target="_blank" rel="noopener noreferrer">Standard test checkout</a></div></div>
+                  <div class="workspace-card"><h4>Advanced Project</h4><strong>$500</strong><div class="workspace-actions"><a class="button secondary" href="https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04" target="_blank" rel="noopener noreferrer">Advanced test checkout</a></div></div>
+                  <div class="workspace-card"><h4>Custom / Enterprise</h4><strong>Contact Sales</strong><div class="workspace-actions"><a class="button secondary" href="#contact">Contact Sales</a></div></div>
+                </div>
+              </section>
               <section class="workspace-panel" id="workspace-new-audit" hidden>
-                <h3>New Supplier Price Audit</h3><p>This audit costs 1 credit when successfully completed. Current balance: unavailable.</p>
+                <h3>New Supplier Price Audit</h3><p>Intended cost: 1 credit total for a successful audit, even when it includes multiple modules. Current balance: unavailable.</p>
                 <p class="workspace-notice">Audit submission and balance verification are not connected to this page. A failed comparison or technical failure should consume no credits; this cannot be verified here. No credit will be charged from this page.</p>
                 <form class="workspace-form" aria-label="Supplier Price Audit fields">
                   <div class="form-field"><label for="audit-commodity">Commodity</label><input id="audit-commodity" placeholder="e.g. copper" disabled></div>
@@ -433,18 +495,19 @@ button,a,input,textarea { outline-offset: 3px }
                 <form class="workspace-form" aria-label="Enterprise inquiry"><div class="form-field"><label for="enterprise-name">Name</label><input id="enterprise-name" autocomplete="name" disabled></div><div class="form-field"><label for="enterprise-email">Work email</label><input id="enterprise-email" type="email" autocomplete="email" disabled></div><div class="form-field"><label for="enterprise-company">Organization</label><input id="enterprise-company" autocomplete="organization" disabled></div><div class="form-field"><label for="enterprise-needs">Your requirements</label><textarea id="enterprise-needs" disabled></textarea></div><div><button class="button primary" type="button" disabled>Send inquiry</button></div></form>
               </section>
               <section class="workspace-panel" id="workspace-billing" hidden>
-                <h3>Credits &amp; Billing</h3><p>One credit per successful audit. Credit packs are one-time purchases, not subscriptions.</p>
+                <h3>Credit Wallet</h3><p>The intended shared wallet covers all buyer analysis tools. One successful standalone analysis or complete multi-module Supplier Price Audit costs 1 credit total. Packs are one-time purchases, not subscriptions.</p>
                 <div class="workspace-cards"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Unavailable</strong></div><div class="workspace-card"><h4>Credits consumed</h4><strong>Unavailable</strong></div></div>
-                <div class="workspace-prices"><div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits</p></div><div class="workspace-card"><h4>Starter</h4><strong>$5</strong><p>20 credits · $0.25 each</p></div><div class="workspace-card"><h4>Growth</h4><strong>$15</strong><p>100 credits · $0.15 each</p></div></div>
-                <p class="workspace-notice">Prices are proposed. Payment history and test-mode checkout are not connected to this page. No payment is taken here.</p>
+                <p class="workspace-notice">Free allocation, balance checks, credit deductions, payment verification and fulfillment are not connected. Completing Stripe test checkout will not add credits. Links open in a new tab; return here to access the workspace.</p>
+                <p>The intended policy is no charge for browsing, editing, failed or incomplete analyses, and no duplicate charge for a completed analysis. Enforcement is pending.</p>
+                <div class="workspace-prices"><div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits</p><p>Allocation pending</p></div><div class="workspace-card"><h4>Starter</h4><strong>$5</strong><p>20 credits · $0.25 each</p><div class="workspace-actions"><a class="button secondary" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer">Starter test checkout</a></div></div><div class="workspace-card"><h4>Growth</h4><strong>$15</strong><p>100 credits · $0.15 each</p><div class="workspace-actions"><a class="button secondary" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer">Growth test checkout</a></div></div></div>
                 <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th><th>Receipt</th></tr></thead><tbody><tr><td colspan="5">Transaction history is not connected to this page.</td></tr></tbody></table></div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button secondary" type="button" data-workspace-link="history">View analysis history</button></div>
               </section>
               <section class="workspace-panel" id="workspace-api" hidden>
                 <h3>API Keys</h3><p>Connect CommodityQuote to your internal workflows and systems.</p><p class="workspace-notice">API status, key management and documentation are not connected to this page. Use your existing CommodityQuote contact channel for integration inquiries. No keys are generated here.</p><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Key</th><th>Created</th><th>Status</th><th>Usage</th></tr></thead><tbody><tr><td colspan="4">API key information is not connected to this page.</td></tr></tbody></table></div><div class="workspace-actions"><button class="button secondary" type="button" disabled>Create API key</button><a class="button secondary" href="#contact">Integration inquiries</a></div>
               </section>
               <section class="workspace-panel" id="workspace-settings" hidden>
-                <h3>Settings</h3><p>Manage your account and security.</p><div class="workspace-cards"><div class="workspace-card"><h4>Profile</h4><strong id="settings-email">—</strong><p>Signed-in account email.</p></div><div class="workspace-card"><h4>Organization &amp; membership</h4><strong>Not connected</strong><p>Organization details are unavailable on this page.</p></div><div class="workspace-card"><h4>Account security</h4><p>To change your password, sign out and use the password reset link on the login form.</p></div><div class="workspace-card"><h4>Preferences &amp; deletion</h4><strong>Not connected</strong><p>Account preferences and deletion are unavailable on this page.</p></div></div>
+                <h3>Account Settings</h3><p>Manage your account and security.</p><div class="workspace-cards"><div class="workspace-card"><h4>Profile</h4><strong id="settings-email">—</strong><p>Signed-in account email.</p></div><div class="workspace-card"><h4>Organization &amp; membership</h4><strong>Not connected</strong><p>Organization details are unavailable on this page.</p></div><div class="workspace-card"><h4>Account security</h4><p>To change your password, sign out and use the password reset link on the login form.</p></div><div class="workspace-card"><h4>Preferences &amp; deletion</h4><strong>Not connected</strong><p>Account preferences and deletion are unavailable on this page.</p></div></div>
               </section>
             </div>
           </div>
@@ -461,13 +524,13 @@ button,a,input,textarea { outline-offset: 3px }
         <div class="faq-item"><button type="button" aria-expanded="false">What is a Supplier Price Audit? <span>+</span></button><div class="faq-answer"><p>A structured workflow to capture and review supplier quotation details. Audit processing is not available in the current site.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">How many credits does an audit cost? <span>+</span></button><div class="faq-answer"><p>The proposed model is one credit per successfully completed audit. Credit validation and deductions are not connected to this page.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">What happens if an audit fails? <span>+</span></button><div class="faq-answer"><p>The proposed policy is that unsuccessful, cancelled, or technically failed audits consume zero credits. Enforcement cannot be verified from this page.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Are free credits included? <span>+</span></button><div class="faq-answer"><p>The proposed model includes five free credits for each eligible organization. Allocation is not connected to this page and cannot be verified here.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Are free credits included? <span>+</span></button><div class="faq-answer"><p>The intended model includes five free credits per registered customer. Allocation is not connected to this page and cannot be verified here.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Do credits expire? <span>+</span></button><div class="faq-answer"><p>The credit expiration policy has not been confirmed.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Can I purchase additional credits? <span>+</span></button><div class="faq-answer"><p>Starter and Growth are proposed one-time packs. Checkout is not connected to this page.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Can I purchase additional credits? <span>+</span></button><div class="faq-answer"><p>Starter and Growth links lead to Stripe test checkout only. Verified payment fulfillment is not connected, so completing test checkout will not add credits.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Are the sample commodity prices live? <span>+</span></button><div class="faq-answer"><p>No. The examples on this page are simulated and are not executable quotations or a live market feed.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Is an API available? <span>+</span></button><div class="faq-answer"><p>API availability and documentation are not verified on this page. Use your existing CommodityQuote contact channel for integration inquiries.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Are enterprise accounts available? <span>+</span></button><div class="faq-answer"><p>Enterprise availability is not verified on this page. Contact CAAFRAL LLC through your existing contact channel to discuss your requirements.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Can I use the platform without a subscription? <span>+</span></button><div class="faq-answer"><p>The proposed pricing uses one-time credit packs, not subscriptions. Checkout is not connected to this page.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Can I use the platform without a subscription? <span>+</span></button><div class="faq-answer"><p>Credit packs are one-time purchases, not subscriptions. The available checkout links are in test mode and credit fulfillment is not connected.</p></div></div>
       </div>
     </div>
   </section>
@@ -475,7 +538,7 @@ button,a,input,textarea { outline-offset: 3px }
   <section class="section" aria-labelledby="final-heading">
     <div class="container">
       <p class="eyebrow">Get started</p>
-      <h2 id="final-heading">Start with 5 free credits.</h2>
+      <h2 id="final-heading">Start with a free account.</h2>
       <p class="hero-support">Create an account to access your workspace. Free credit allocation is proposed and cannot be verified from this page.</p>
       <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Create Free Account</a></div>
     </div>

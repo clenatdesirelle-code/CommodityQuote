@@ -77,3 +77,34 @@ test('sign-out clears the account and returns navigation to overview', async () 
   assert.equal(app.element('settings-email').textContent, '—');
   assert.equal(app.element('auth-dashboard').style.display, 'none');
 });
+
+test('buyer workspace exposes each requested section', () => {
+  const app = createHarness();
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for (const name of ['overview', 'price-comparison', 'specification', 'documents', 'suppliers',
+    'landed-cost', 'terms-review', 'reports', 'billing', 'projects', 'settings']) {
+    assert.ok(app.names.includes(name), `Missing workspace navigation: ${name}`);
+    assert.match(html, new RegExp(`<section class="workspace-panel" id="workspace-${name}"`));
+  }
+});
+
+test('pricing and workspace links retain the correct test checkout for each product', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const expected = {
+    'Starter test checkout': 'https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02',
+    'Growth test checkout': 'https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01',
+    'Standard test checkout': 'https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03',
+    'Advanced test checkout': 'https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04'
+  };
+  const links = [...html.matchAll(/<a\b[^>]*href="(https:\/\/buy\.stripe\.com\/[^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.equal(links.length, 8);
+  for (const [label, url] of Object.entries(expected)) {
+    const matches = links.filter(link => link[2] === label);
+    assert.equal(matches.length, 2, label);
+    for (const link of matches) {
+      assert.equal(link[1], url);
+      assert.match(link[0], /target="_blank"/);
+      assert.match(link[0], /rel="noopener noreferrer"/);
+    }
+  }
+});
