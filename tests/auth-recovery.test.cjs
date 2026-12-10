@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function createHarness() {
+function createHarness(initialValues = {}) {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]
     .replace(/^import .*;$/m, '');
@@ -12,7 +12,7 @@ function createHarness() {
   function element(id) {
     if (!elements.has(id)) {
       elements.set(id, {
-        id, style: {}, dataset: {}, value: '', textContent: '', className: '',
+        id, style: {}, dataset: {}, value: initialValues[id] ?? '', textContent: '', className: '',
         disabled: false, listeners: {}, attributes: {},
         classList: { add() {}, remove() {}, toggle() { return false; } },
         setAttribute(name, value) { this.attributes[name] = value; },
@@ -26,11 +26,13 @@ function createHarness() {
   buttons.forEach(button => { button.textContent = button.id; });
   let onAuthStateChange;
   const updates = [];
+  const resetRequests = [];
   const client = {
     auth: {
       getSession: async () => ({ data: { session: null }, error: null }),
       onAuthStateChange: callback => { onAuthStateChange = callback; },
       updateUser: async data => { updates.push(data); return { error: null }; },
+      resetPasswordForEmail: async (email, options) => { resetRequests.push({ email, options }); return { error: null }; },
       signOut: async () => ({ error: new Error('Sign-out failed') })
     }
   };
@@ -43,7 +45,7 @@ function createHarness() {
   const window = { location: { origin: 'https://example.test', pathname: '/app/', hash: '' } };
   const context = vm.createContext({ document, window, URL, Error, createClient: () => client, console });
   vm.runInContext(script, context);
-  return { element, client, updates, window, notify: (event, session) => onAuthStateChange(event, session) };
+  return { element, client, updates, resetRequests, window, notify: (event, session) => onAuthStateChange(event, session) };
 }
 
 test('password recovery requires matching passwords and updates through Supabase Auth', async () => {
@@ -108,4 +110,71 @@ test('authentication buttons expose and clear their loading state', async () => 
   assert.equal(button.dataset.busy, 'false');
   assert.equal(button.attributes['aria-busy'], 'false');
   assert.equal(button.textContent, 'si-submit');
+});
+
+test('login submits credentials to Supabase Auth and reports completion', async () => {
+  const app = createHarness();
+  await new Promise(resolve => setImmediate(resolve));
+  let credentials;
+  app.client.auth.signInWithPassword = async value => {
+    credentials = value;
+    return { error: null };
+  };
+  app.element('si-email').value = 'buyer@example.test';
+  app.element('si-password').value = 'correct-password';
+  await app.element('signin-form').listeners.submit({ preventDefault() {} });
+  assert.equal(credentials.email, 'buyer@example.test');
+  assert.equal(credentials.password, 'correct-password');
+  assert.equal(app.element('auth-status').textContent, 'Signed in.');
+  assert.equal(app.element('si-submit').disabled, false);
+});
+
+test('illustrative audit comparison normalizes quotes and flags missing details', async () => {
+  const app = createHarness({
+    'demo-product': 'copper',
+    'demo-quantity': '20',
+    'demo-total-a': '184000',
+    'demo-total-b': '180000',
+    'demo-currency': 'USD',
+    'demo-unit': 'Metric tonne',
+    'demo-supplier-a': 'Meridian Metals (sample)',
+    'demo-supplier-b': 'Northstar Trading (sample)',
+    'demo-origin': 'Chile',
+    'demo-grade': 'Grade A cathode',
+    'demo-terms': 'FOB'
+  });
+  assert.equal(app.element('demo-winner').textContent, 'Northstar Trading (sample)');
+  assert.equal(app.element('demo-value-a').textContent, '$9,200.00 / Metric tonne');
+  assert.equal(app.element('demo-difference').textContent, '$200.00 / Metric tonne difference');
+  assert.match(app.element('demo-flags').textContent, /quotation date/);
+
+  app.element('demo-origin').value = '';
+  app.element('demo-audit-form').listeners.input();
+  assert.match(app.element('demo-flags').textContent, /origin/);
+
+  app.element('demo-product').value = 'cocoa';
+  app.element('demo-product').listeners.change({ target: app.element('demo-product') });
+  assert.equal(app.element('demo-basis').textContent, '15 Metric tonne · USD per Metric tonne');
+  assert.equal(app.element('demo-winner').textContent, 'Northstar Trading (sample)');
+
+  app.element('demo-quantity').value = '0';
+  app.element('demo-audit-form').listeners.input();
+  assert.match(app.element('demo-winner').textContent, /positive quantity/);
+  assert.doesNotMatch(app.element('demo-winner').textContent, /NaN/);
+});
+
+test('settings show the authenticated profile and send password reset to that email', async () => {
+  const app = createHarness();
+  await new Promise(resolve => setImmediate(resolve));
+  app.notify('SIGNED_IN', {
+    user: { email: 'buyer@example.test', user_metadata: { company: 'Example Trading' } }
+  });
+  assert.equal(app.element('settings-email').textContent, 'buyer@example.test');
+  assert.equal(app.element('settings-company').textContent, 'Example Trading');
+  const button = app.element('settings-reset-password');
+  await button.listeners.click({ currentTarget: button });
+  assert.equal(app.resetRequests.length, 1);
+  assert.equal(app.resetRequests[0].email, 'buyer@example.test');
+  assert.equal(app.resetRequests[0].options.redirectTo, 'https://example.test/app/#account');
+  assert.match(app.element('settings-status').textContent, /Password reset link sent/);
 });
