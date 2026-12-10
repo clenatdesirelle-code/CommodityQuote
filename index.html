@@ -45,7 +45,7 @@ button,a,input,textarea { outline-offset: 3px }
 .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px }
 .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 750; letter-spacing: -.02em }
 .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; color: var(--blue); background: #10273a; border: 1px solid #24506a; border-radius: 9px; font-size: 19px }
-.nav { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .9rem }
+.nav { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: .82rem; white-space: nowrap }
 .nav a:hover,.footer a:hover { color: var(--blue) }
 .nav-actions { display: flex; align-items: center; gap: 10px }
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 17px; border: 1px solid transparent; border-radius: 9px; font-weight: 700; font-size: .9rem; transition: background .15s, border-color .15s }
@@ -81,6 +81,16 @@ button,a,input,textarea { outline-offset: 3px }
 .section { padding: 78px 0; border-bottom: 1px solid var(--line) }
 .section-heading { max-width: 700px; margin-bottom: 30px }
 .section-heading p { max-width: 620px; margin-top: 12px }
+.section-heading .eyebrow { margin-top: 0 }
+.problem-grid,.schema-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px }
+.problem-list { display: grid; gap: 10px; padding: 0; margin: 18px 0 0; list-style: none }
+.problem-list li { padding-left: 18px; position: relative; color: var(--muted); font-size: .9rem }
+.problem-list li:before { content: ""; position: absolute; left: 0; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue) }
+.schema-list { margin: 16px 0 0; display: grid; gap: 9px }
+.schema-list div { display: grid; grid-template-columns: 135px 1fr; gap: 12px; font-size: .84rem }
+.schema-list dt { color: var(--text); font-weight: 600 }
+.schema-list dd { margin: 0; color: var(--muted) }
+.table-note { margin-top: 12px; font-size: .78rem }
 .steps,.feature-grid,.use-case-grid,.pricing-grid { display: grid; gap: 14px }
 .steps,.feature-grid { grid-template-columns: repeat(3, 1fr) }
 .use-case-grid { grid-template-columns: .8fr 1.2fr; align-items: stretch }
@@ -132,7 +142,7 @@ button,a,input,textarea { outline-offset: 3px }
 .auth-panel.active { display: block }
 .form-field { margin-bottom: 13px }
 .form-field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: .79rem }
-.form-field input { width: 100%; padding: 11px 12px; color: var(--text); border: 1px solid var(--line); border-radius: 8px; background: #0b1424 }
+.form-field input,.form-field select,.form-field textarea { width: 100%; padding: 11px 12px; color: var(--text); border: 1px solid var(--line); border-radius: 8px; background: #0b1424 }
 .auth-status { display: none; margin-top: 13px; padding: 11px 13px; border-radius: 8px; font-size: .85rem }
 .auth-status.error { display: block; color: #ffb8ae; border: 1px solid #73463f; background: #2a1919 }
 .auth-status.success { display: block; color: var(--green); border: 1px solid #315d49; background: #13251d }
@@ -142,6 +152,8 @@ button,a,input,textarea { outline-offset: 3px }
 .workspace { max-width: 100%; padding: 0; overflow: hidden }
 .workspace-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line) }
 .workspace-head .email { margin: 3px 0 0; font-size: .84rem }
+.workspace-head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.workspace-balance { color: var(--muted); font-size: .78rem }
 .workspace-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 390px }
 .workspace-nav { display: flex; flex-direction: column; gap: 5px; padding: 18px 12px; border-right: 1px solid var(--line) }
 .workspace-nav button { width: 100%; padding: 10px 12px; color: var(--muted); text-align: left; border: 0; border-radius: 8px; background: transparent; cursor: pointer }
@@ -174,8 +186,13 @@ button,a,input,textarea { outline-offset: 3px }
 .legal details { margin-top: 10px }
 .legal summary { color: #c4d0df; cursor: pointer }
 .legal p { margin-top: 9px }
+@media (max-width: 1100px) {
+  .nav { display: none; position: absolute; inset: 72px 0 auto; padding: 13px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch }
+  .nav.open { display: flex }
+  .nav a { padding: 7px 0 }
+  .menu-toggle { display: inline-flex; align-items: center }
+}
 @media (max-width: 850px) {
-  .nav { gap: 14px; font-size: .82rem }
   .hero-grid { grid-template-columns: 1fr; gap: 32px }
   .preview { max-width: 580px }
   .steps,.feature-grid { grid-template-columns: repeat(2,1fr) }
@@ -183,13 +200,12 @@ button,a,input,textarea { outline-offset: 3px }
 @media (max-width: 620px) {
   .container { width: min(var(--max), calc(100% - 30px)) }
   .header-inner { min-height: 64px }
-  .nav { display: none; position: absolute; inset: 64px 0 auto; padding: 13px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch }
-  .nav.open { display: flex }
+  .nav { top: 64px }
   .nav-actions .button.secondary { display: none }
   .menu-toggle { display: inline-flex; align-items: center }
   .hero { padding: 60px 0 54px }
   .section { padding: 60px 0 }
-  .steps,.feature-grid,.use-case-grid,.pricing-grid,.api-grid { grid-template-columns: 1fr }
+  .steps,.feature-grid,.use-case-grid,.pricing-grid,.api-grid,.problem-grid,.schema-grid { grid-template-columns: 1fr }
   .preview-fields { grid-template-columns: 1fr 1fr }
   .footer-inner { align-items: flex-start; flex-direction: column }
   .footer-links { gap: 14px }
@@ -210,7 +226,7 @@ button,a,input,textarea { outline-offset: 3px }
   <div class="container header-inner">
     <a class="brand" href="#home" aria-label="CommodityQuote home"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</a>
     <nav class="nav" id="site-nav" aria-label="Primary navigation">
-      <a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#api">API Access</a><a href="#faq">FAQ</a>
+      <a href="#problem">The Problem</a><a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#history">Our History</a><a href="#trade-workspace">Trade Workspace</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
       <div id="auth-state"><a class="button secondary small" href="#account">Log in</a><a class="button primary small" href="#account" data-auth-target="signup">Start Free</a></div>
@@ -223,10 +239,10 @@ button,a,input,textarea { outline-offset: 3px }
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Commodity trade intelligence</p>
+        <p class="eyebrow">The intelligence layer for commodity trade</p>
         <h1>Tired of commodity data chaos?</h1>
-        <p class="hero-copy">Turn supplier quotations and commodity trade information into structured intelligence.</p>
-        <p class="hero-support">CommodityQuote helps businesses review supplier prices, organize commercial information, and manage audit workflows in one workspace.</p>
+        <p class="hero-copy">CommodityQuote brings commodity market information, supplier quotations and transaction evidence into a structured workspace.</p>
+        <p class="hero-support"><strong>Start with Supplier Price Audit.</strong> Designed for commodity buyers, procurement teams and trade businesses across agriculture, energy and metals.</p>
         <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#platform">Explore the Platform</a></div>
         <p class="availability">Audit and billing availability depends on your workspace connection.</p>
       </div>
@@ -246,13 +262,25 @@ button,a,input,textarea { outline-offset: 3px }
     </div>
   </section>
 
+  <section class="section" id="problem">
+    <div class="container problem-grid">
+      <div class="section-heading"><p class="eyebrow">The problem</p><h2>Trade information rarely arrives in one format.</h2><p>Teams need context they can follow, not another disconnected document or spreadsheet.</p></div>
+      <div class="info-card">
+        <h3>From fragmented inputs to clearer records</h3>
+        <ul class="problem-list"><li>Market information spread across sources.</li><li>Inconsistent units, currencies and specifications.</li><li>Supplier quotes buried in documents and email.</li><li>Transactions and supporting evidence disconnected.</li><li>Time spent finding missing information before review.</li></ul>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="platform">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">How it works</p><h2>A clear path from quote to review</h2><p>Supplier Price Audit is the initial use case. The workflow is being built around structured quotation details and a reviewable result.</p></div>
+      <div class="section-heading"><p class="eyebrow">Platform direction</p><h2>A clearer path from information to action.</h2><p>CommodityQuote is designed to bring these steps together. The broader workflow is a product direction, not a claim that every capability is available today.</p></div>
       <div class="steps">
-        <article class="step"><span class="step-number">01 · SUBMIT</span><h3>Enter quotation details</h3><p>Capture the supplier quote and its commercial context in a consistent format.</p></article>
-        <article class="step"><span class="step-number">02 · AUDIT</span><h3>Run a Supplier Price Audit</h3><p>A successfully completed audit uses one credit.</p></article>
-        <article class="step"><span class="step-number">03 · REVIEW</span><h3>Access the structured record</h3><p>Review the audit result and history in your workspace when those features are available.</p></article>
+        <article class="step"><span class="step-number">01</span><h3>Collect</h3><p>Organize market information and supplier quotations.</p></article>
+        <article class="step"><span class="step-number">02</span><h3>Normalize</h3><p>Structure commodities, grades, units and currencies.</p></article>
+        <article class="step"><span class="step-number">03</span><h3>Connect</h3><p>Relate suppliers, buyers, transactions and documents.</p></article>
+        <article class="step"><span class="step-number">04</span><h3>Review</h3><p>Identify missing information and inconsistencies.</p></article>
+        <article class="step"><span class="step-number">05</span><h3>Reuse</h3><p>Prepare structured records for future workflows and integrations.</p></article>
       </div>
     </div>
   </section>
@@ -262,21 +290,29 @@ button,a,input,textarea { outline-offset: 3px }
       <div class="section-heading"><p class="eyebrow">Initial use case</p><h2>Supplier Price Audit</h2><p>Review supplier quotations through a structured workflow. The interface preview does not imply live market data or an operational audit service.</p></div>
       <div class="use-case-grid">
         <article class="use-case"><h3>Capture the commercial context</h3><p>Organize the details needed to review a quotation.</p><div class="field-list"><span class="field-tag">Commodity</span><span class="field-tag">Product name</span><span class="field-tag">Grade / specification</span><span class="field-tag">Supplier price</span><span class="field-tag">Currency &amp; unit</span><span class="field-tag">Origin &amp; delivery</span><span class="field-tag">Delivery terms</span><span class="field-tag">Quotation date</span></div></article>
-        <div class="audit-placeholder"><span class="badge">Interface preview</span><strong>Structured quotation review</strong><p>Sign in to see the actions available in your workspace. This preview does not show real audit results.</p></div>
+        <div class="audit-placeholder"><span class="badge">Workspace connection required</span><strong>From quotation to review</strong><p>Enter quotation details, submit an audit, then review the structured result and history. The proposed cost is one credit only when an audit completes successfully.</p><div class="workspace-actions"><a class="button primary" href="#account">Open workspace</a></div></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="features">
+  <section class="section" id="trade-workspace">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Platform</p><h2>One workspace for commercial review</h2><p>Organize your work around supplier quotations. Workspace actions depend on your account and connected services.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><span class="badge">Connection required</span><h3>Supplier Price Audits</h3><p>Review supplier quotations through a structured workflow.</p></article>
-        <article class="feature"><span class="badge">Connection required</span><h3>Quotation records</h3><p>Organize quotation details in an account workspace.</p></article>
-        <article class="feature"><span class="badge">Connection required</span><h3>Audit history</h3><p>Review audit records and results.</p></article>
-        <article class="feature"><span class="badge">Connection required</span><h3>Credits &amp; usage</h3><p>Track credit balance and usage.</p></article>
-        <article class="feature"><span class="badge">Connection required</span><h3>Billing management</h3><p>Review credit packs and payment records.</p></article>
-        <article class="feature"><span class="badge available">Account</span><h3>Account access</h3><p>Create an account, sign in, reset a password, and sign out using Supabase Auth.</p></article>
+      <div class="section-heading"><p class="eyebrow">Trade Workspace</p><h2>Keep the commercial context together.</h2><p>A workspace designed around trade cases, counterparties, documents and readiness checks. These broader workflows are not connected in this page.</p></div>
+      <div class="steps">
+        <article class="step"><span class="badge">Product direction</span><h3>Cases &amp; counterparties</h3><p>Bring transactions and the parties involved into a shared context.</p></article>
+        <article class="step"><span class="badge">Product direction</span><h3>Documents &amp; evidence</h3><p>Organize supporting records alongside the relevant trade case.</p></article>
+        <article class="step"><span class="badge">Product direction</span><h3>Readiness checks</h3><p>Identify missing information; checks are not legal or regulatory certification.</p></article>
+      </div>
+      <div class="workspace-actions"><a class="button secondary" href="#account">Explore your workspace</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="data">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Data structure</p><h2>Context makes a quote useful.</h2><p>Structured records can capture more than a number: they preserve the units, source and timing needed to interpret it.</p></div>
+      <div class="schema-grid">
+        <article class="info-card"><span class="badge">Illustrative schema</span><h3>Commodity reference fields</h3><dl class="schema-list"><div><dt>Commodity</dt><dd>Instrument or product identifier</dd></div><div><dt>Specification</dt><dd>Grade and relevant product characteristics</dd></div><div><dt>Value &amp; unit</dt><dd>Price, currency and measurement unit</dd></div><div><dt>Source &amp; time</dt><dd>Source identifier and observation timestamp</dd></div><div><dt>Quality</dt><dd>Flags and limitations for interpretation</dd></div></dl></article>
+        <article class="info-card"><span class="badge">Simulated examples</span><h3>Sample commodity references</h3><p>Illustrative values only — not live data, executable quotations, or a connected feed.</p><div class="workspace-table-wrap"><table class="workspace-table" style="min-width:0"><thead><tr><th>Instrument</th><th>Sample value</th><th>Unit</th></tr></thead><tbody><tr><td>Gold</td><td>2,341.60</td><td>USD / troy oz</td></tr><tr><td>WTI crude</td><td>78.34</td><td>USD / bbl</td></tr><tr><td>Wheat</td><td>562.25</td><td>USc / bu</td></tr></tbody></table></div><p class="table-note">Source: simulated · Timestamp: not applicable · Quality: demo</p></article>
       </div>
     </div>
   </section>
@@ -285,12 +321,19 @@ button,a,input,textarea { outline-offset: 3px }
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Credit packs</p><h2>Simple, one-time pricing</h2><p>The proposed credit model is one credit per successfully completed Supplier Price Audit. Packs are not subscriptions.</p></div>
       <div class="pricing-grid">
-        <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">For getting started</p><a class="button secondary" href="#account" data-auth-target="signup">Create account</a></article>
-        <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">$0.25 per credit · one-time pack</p><button class="button secondary" type="button" disabled>Checkout not connected here</button></article>
-        <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">$0.15 per credit · one-time pack</p><button class="button secondary" type="button" disabled>Checkout not connected here</button></article>
+        <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">$0 per credit · up to 5 successful audits</p><a class="button secondary" href="#account" data-auth-target="signup">Create account</a></article>
+        <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">$0.25 per credit · up to 20 successful audits</p><button class="button secondary" type="button" disabled>Test checkout not connected</button></article>
+        <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">$0.15 per credit · up to 100 successful audits</p><button class="button secondary" type="button" disabled>Test checkout not connected</button></article>
       </div>
-      <p class="pricing-note"><strong>Proposed pricing.</strong> Credit balance, free allocation, and checkout cannot be verified from this page. No payment is taken here.</p>
+      <p class="pricing-note"><strong>Proposed pricing.</strong> Test-mode checkout, credit balance and free allocation cannot be verified from this page. No payment is taken here.</p>
       <p class="policy-note"><strong>Policy status:</strong> Credit expiration, refunds, and purchase limits have not been confirmed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="container problem-grid">
+      <div class="section-heading"><p class="eyebrow">Our history</p><h2>Built around the realities of trade.</h2><p>CommodityQuote, a CAAFRAL LLC product, focuses on bringing structure to the information used in commodity trade.</p></div>
+      <div class="info-card"><h3>Our focus</h3><p>Supplier Price Audit is the initial use case. The broader direction is a connected workspace for commodity information, commercial records and future integrations.</p><p>Team biographies and additional company history are not published on this page.</p></div>
     </div>
   </section>
 
@@ -301,6 +344,12 @@ button,a,input,textarea { outline-offset: 3px }
         <article class="info-card"><span class="badge">Status unverified</span><h3>API access status</h3><p>API access and documentation are not connected to this page. No API keys or endpoints are displayed here.</p></article>
         <article class="info-card"><span class="badge">Connection required</span><h3>Request API access</h3><p>The request form is not connected in this page. Use your existing CommodityQuote contact channel for integration inquiries.</p></article>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Contact</p><h2>Talk about your trade workflow.</h2><p>For enterprise or integration inquiries, use your existing CAAFRAL LLC contact channel. Online inquiry and demo booking are not connected to this page.</p></div>
     </div>
   </section>
 
@@ -326,15 +375,17 @@ button,a,input,textarea { outline-offset: 3px }
       </div>
       <div id="auth-dashboard" style="display:none">
         <div class="account-card workspace">
-          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p></div><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div>
+          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p></div><div class="workspace-head-actions"><span class="workspace-balance">Credits: balance unavailable</span><button type="button" class="button secondary small" data-workspace-link="billing">Buy Credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
           <div class="workspace-body">
             <nav class="workspace-nav" aria-label="Workspace">
-              <button type="button" class="active" data-workspace="overview" aria-current="page">Overview</button>
-              <button type="button" data-workspace="new-audit">New Audit</button>
-              <button type="button" data-workspace="history">Audit History</button>
-              <button type="button" data-workspace="billing">Credits &amp; Billing</button>
-              <button type="button" data-workspace="api">API Access</button>
-              <button type="button" data-workspace="settings">Settings</button>
+              <button type="button" class="active" data-workspace="overview" aria-controls="workspace-overview" aria-current="page">Overview</button>
+              <button type="button" data-workspace="new-audit" aria-controls="workspace-new-audit">New Audit</button>
+              <button type="button" data-workspace="history" aria-controls="workspace-history">Audit History</button>
+              <button type="button" data-workspace="trade" aria-controls="workspace-trade">Trade Workspace</button>
+              <button type="button" data-workspace="enterprise" aria-controls="workspace-enterprise">Enterprise</button>
+              <button type="button" data-workspace="billing" aria-controls="workspace-billing">Credits &amp; Billing</button>
+              <button type="button" data-workspace="api" aria-controls="workspace-api">API Keys</button>
+              <button type="button" data-workspace="settings" aria-controls="workspace-settings">Settings</button>
             </nav>
             <div class="workspace-main">
               <div class="auth-status" id="dashboard-status" role="status"></div>
@@ -344,41 +395,56 @@ button,a,input,textarea { outline-offset: 3px }
                   <div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong><p>A verified balance is not connected to this page.</p></div>
                   <div class="workspace-card"><h4>Audits completed</h4><strong>History unavailable</strong><p>Audit records are not connected to this page.</p></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" data-workspace-link="new-audit">New Supplier Price Audit</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <p class="workspace-notice">Your organization and activity cannot be loaded from this page yet. Start with the audit workflow to see the required quotation details.</p>
+                <div class="workspace-actions"><button class="button primary" type="button" data-workspace-link="new-audit">New Supplier Price Audit</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button><button class="button secondary" type="button" data-workspace-link="history">View Audit History</button></div>
               </section>
               <section class="workspace-panel" id="workspace-new-audit" hidden>
                 <h3>New Supplier Price Audit</h3><p>This audit costs 1 credit when successfully completed. Current balance: unavailable.</p>
-                <p class="workspace-notice">Audit submission and balance verification are not connected to this page. No credit will be charged here.</p>
+                <p class="workspace-notice">Audit submission and balance verification are not connected to this page. A failed comparison or technical failure should consume no credits; this cannot be verified here. No credit will be charged from this page.</p>
                 <form class="workspace-form" aria-label="Supplier Price Audit fields">
-                  <div class="form-field"><label for="audit-commodity">Commodity</label><input id="audit-commodity" disabled></div>
+                  <div class="form-field"><label for="audit-commodity">Commodity</label><input id="audit-commodity" placeholder="e.g. copper" disabled></div>
                   <div class="form-field"><label for="audit-product">Product name</label><input id="audit-product" disabled></div>
                   <div class="form-field"><label for="audit-grade">Grade / specification</label><input id="audit-grade" disabled></div>
-                  <div class="form-field"><label for="audit-price">Supplier quoted price</label><input id="audit-price" disabled></div>
-                  <div class="form-field"><label for="audit-currency">Currency</label><input id="audit-currency" disabled></div>
-                  <div class="form-field"><label for="audit-unit">Unit</label><input id="audit-unit" disabled></div>
+                  <div class="form-field"><label for="audit-price">Supplier quoted price</label><input id="audit-price" type="number" min="0" step="any" disabled></div>
+                  <div class="form-field"><label for="audit-currency">Currency</label><select id="audit-currency" disabled><option>Select currency</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+                  <div class="form-field"><label for="audit-unit">Unit</label><select id="audit-unit" disabled><option>Select unit</option><option>Metric tonne</option><option>Pound</option><option>Barrel</option><option>Troy ounce</option><option>Bushel</option><option>MMBtu</option></select></div>
                   <div class="form-field"><label for="audit-origin">Country of origin</label><input id="audit-origin" disabled></div>
                   <div class="form-field"><label for="audit-location">Delivery location</label><input id="audit-location" disabled></div>
-                  <div class="form-field"><label for="audit-terms">Delivery terms</label><input id="audit-terms" disabled></div>
+                  <div class="form-field"><label for="audit-terms">Delivery terms</label><select id="audit-terms" disabled><option>Select terms</option><option>FOB</option><option>CIF</option><option>EXW</option><option>DDP</option></select></div>
                   <div class="form-field"><label for="audit-date">Quotation date</label><input id="audit-date" type="date" disabled></div>
                   <div><button type="button" class="button primary" disabled>Run audit</button></div>
                 </form>
               </section>
               <section class="workspace-panel" id="workspace-history" hidden>
                 <h3>Audit History</h3><p>Review your Supplier Price Audit records.</p>
-                <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Reference</th><th>Commodity</th><th>Product</th><th>Date</th><th>Status</th><th>Credits</th><th>Result</th></tr></thead><tbody><tr><td colspan="7">Audit history is not connected to this page.</td></tr></tbody></table></div>
+                <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Reference</th><th>Commodity</th><th>Product</th><th>Quoted price</th><th>Date</th><th>Status</th><th>Credits</th><th>Result</th></tr></thead><tbody><tr><td colspan="8">Audit history is not connected to this page.</td></tr></tbody></table></div>
+                <div class="workspace-actions"><button class="button secondary" type="button" data-workspace-link="new-audit">See audit fields</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-trade" hidden>
+                <h3>Trade Workspace</h3><p>Organize trade cases, counterparties and supporting evidence.</p>
+                <p class="workspace-notice">Trade case creation, documents and readiness checks are not connected to this page. Readiness is not legal or regulatory certification.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Trade cases</h4><strong>Not connected</strong><p>Case information will appear when a data connection is available.</p></div><div class="workspace-card"><h4>Required checklist</h4><strong>Not connected</strong><p>Review supporting documents and missing information within each case.</p></div><div class="workspace-card"><h4>Analysis status</h4><strong>Not connected</strong><p>No analysis status can be shown here yet.</p></div><div class="workspace-card"><h4>Recent transactions</h4><strong>Not connected</strong><p>Transaction records are unavailable from this page.</p></div></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Create trade case</button><button class="button secondary" type="button" disabled>Upload document</button><button class="button secondary" type="button" data-workspace-link="history">View audit history</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-enterprise" hidden>
+                <h3>Enterprise</h3><p>Plan a workspace for more complex trade workflows.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Organization access</h4><p>Multi-user workspaces and role-aware permissions.</p></div><div class="workspace-card"><h4>Commercial workflows</h4><p>More documents, counterparties and onboarding needs.</p></div><div class="workspace-card"><h4>Integrations</h4><p>Discuss internal systems and integration requirements.</p></div><div class="workspace-card"><h4>Custom onboarding</h4><p>Explore your organization’s workflow and rollout needs.</p></div></div>
+                <p class="workspace-notice">Enterprise availability is not verified on this page. Online inquiries are not connected; use your existing CAAFRAL LLC contact channel.</p>
+                <form class="workspace-form" aria-label="Enterprise inquiry"><div class="form-field"><label for="enterprise-name">Name</label><input id="enterprise-name" autocomplete="name" disabled></div><div class="form-field"><label for="enterprise-email">Work email</label><input id="enterprise-email" type="email" autocomplete="email" disabled></div><div class="form-field"><label for="enterprise-company">Organization</label><input id="enterprise-company" autocomplete="organization" disabled></div><div class="form-field"><label for="enterprise-needs">Your requirements</label><textarea id="enterprise-needs" disabled></textarea></div><div><button class="button primary" type="button" disabled>Send inquiry</button></div></form>
               </section>
               <section class="workspace-panel" id="workspace-billing" hidden>
                 <h3>Credits &amp; Billing</h3><p>One credit per successful audit. Credit packs are one-time purchases, not subscriptions.</p>
-                <div class="workspace-cards"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Usage &amp; transactions</h4><strong>Not connected on this page</strong></div></div>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Unavailable</strong></div><div class="workspace-card"><h4>Credits consumed</h4><strong>Unavailable</strong></div></div>
                 <div class="workspace-prices"><div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits</p></div><div class="workspace-card"><h4>Starter</h4><strong>$5</strong><p>20 credits · $0.25 each</p></div><div class="workspace-card"><h4>Growth</h4><strong>$15</strong><p>100 credits · $0.15 each</p></div></div>
-                <p class="workspace-notice">Prices are proposed. Payment history and checkout are not connected to this page. No payment is taken here.</p>
+                <p class="workspace-notice">Prices are proposed. Payment history and test-mode checkout are not connected to this page. No payment is taken here.</p>
+                <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th><th>Receipt</th></tr></thead><tbody><tr><td colspan="5">Transaction history is not connected to this page.</td></tr></tbody></table></div>
                 <div class="workspace-actions"><button class="button primary" type="button" disabled>Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-api" hidden>
-                <h3>API Access</h3><p>Connect CommodityQuote to your internal workflows and systems.</p><p class="workspace-notice">API access status, documentation, and requests are not connected to this page. Use your existing CommodityQuote contact channel for integration inquiries.</p>
+                <h3>API Keys</h3><p>Connect CommodityQuote to your internal workflows and systems.</p><p class="workspace-notice">API status, key management and documentation are not connected to this page. Use your existing CommodityQuote contact channel for integration inquiries. No keys are generated here.</p><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Key</th><th>Created</th><th>Status</th><th>Usage</th></tr></thead><tbody><tr><td colspan="4">API key information is not connected to this page.</td></tr></tbody></table></div><div class="workspace-actions"><button class="button secondary" type="button" disabled>Create API key</button><a class="button secondary" href="#contact">Integration inquiries</a></div>
               </section>
               <section class="workspace-panel" id="workspace-settings" hidden>
-                <h3>Settings</h3><p>Manage your account session.</p><p>To change your password, sign out and use the password reset link on the login form.</p>
+                <h3>Settings</h3><p>Manage your account and security.</p><div class="workspace-cards"><div class="workspace-card"><h4>Profile</h4><strong id="settings-email">—</strong><p>Signed-in account email.</p></div><div class="workspace-card"><h4>Organization &amp; membership</h4><strong>Not connected</strong><p>Organization details are unavailable on this page.</p></div><div class="workspace-card"><h4>Account security</h4><p>To change your password, sign out and use the password reset link on the login form.</p></div><div class="workspace-card"><h4>Preferences &amp; deletion</h4><strong>Not connected</strong><p>Account preferences and deletion are unavailable on this page.</p></div></div>
               </section>
             </div>
           </div>
@@ -391,12 +457,16 @@ button,a,input,textarea { outline-offset: 3px }
     <div class="container">
       <div class="section-heading"><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
       <div class="faq-list">
+        <div class="faq-item"><button type="button" aria-expanded="false">What does CommodityQuote do? <span>+</span></button><div class="faq-answer"><p>CommodityQuote is designed to organize commodity information, supplier quotations and commercial context. Supplier Price Audit is the initial use case; workspace connections vary by feature.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">What is a Supplier Price Audit? <span>+</span></button><div class="faq-answer"><p>A structured workflow to capture and review supplier quotation details. Audit processing is not available in the current site.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">How many credits does an audit cost? <span>+</span></button><div class="faq-answer"><p>The proposed model is one credit per successfully completed audit. Credit validation and deductions are not connected to this page.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">What happens if an audit fails? <span>+</span></button><div class="faq-answer"><p>The proposed policy is that unsuccessful, cancelled, or technically failed audits consume zero credits. Enforcement cannot be verified from this page.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Are free credits included? <span>+</span></button><div class="faq-answer"><p>The proposed model includes five free credits for each eligible organization. Allocation is not connected to this page and cannot be verified here.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Do credits expire? <span>+</span></button><div class="faq-answer"><p>The credit expiration policy has not been confirmed.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Can I purchase additional credits? <span>+</span></button><div class="faq-answer"><p>Starter and Growth are proposed one-time packs. Checkout is not connected to this page.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Are the sample commodity prices live? <span>+</span></button><div class="faq-answer"><p>No. The examples on this page are simulated and are not executable quotations or a live market feed.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Is an API available? <span>+</span></button><div class="faq-answer"><p>API availability and documentation are not verified on this page. Use your existing CommodityQuote contact channel for integration inquiries.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Are enterprise accounts available? <span>+</span></button><div class="faq-answer"><p>Enterprise availability is not verified on this page. Contact CAAFRAL LLC through your existing contact channel to discuss your requirements.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Can I use the platform without a subscription? <span>+</span></button><div class="faq-answer"><p>The proposed pricing uses one-time credit packs, not subscriptions. Checkout is not connected to this page.</p></div></div>
       </div>
     </div>
@@ -417,14 +487,14 @@ button,a,input,textarea { outline-offset: 3px }
     <div class="footer-inner">
       <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</a>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#api">Contact / API Access</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#account">Login</a>
+        <a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#api">API Access</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#account">Login</a>
       </nav>
     </div>
     <div class="legal" id="terms"><details><summary>Terms</summary><p>These Terms govern use of the CommodityQuote website and related services. By using the service you agree to them.</p><p>CommodityQuote provides tools to compare supplier quotations with commodity market references. Features depend on plan and agreements. Sample or demo data is not live market data.</p><p>You may not misuse the service, bypass rate limits or access controls, or redistribute data beyond applicable license terms.</p><p>Comparisons are informational. They are not investment, trading, legal or procurement advice, and they are not an offer to buy or sell any instrument.</p><p>To the maximum extent permitted by law, the service is provided without warranties of any kind. Liability is limited as permitted under applicable law.</p></details></div>
     <div class="legal" id="privacy"><details><summary>Privacy</summary><p>This Privacy Policy describes how account and usage information is handled when you use CommodityQuote.</p><p>Account data (email, optional company name), authentication data, and technical data such as IP address and logs as needed to operate and secure the service. Benchmark inputs you submit may be processed to produce a comparison result.</p><p>To provide the service, authenticate users, maintain security, and communicate about the account when necessary.</p><p>We may use processors (hosting, authentication, email) under appropriate agreements. We do not sell personal information.</p><p>Data is retained as long as needed to operate the service and meet legal obligations, then deleted or anonymized where practicable.</p><p>Depending on your jurisdiction, you may have rights to access, correct, delete or export personal data, or to object to certain processing. Contact the operator of this site to exercise those rights.</p><p>Reasonable technical and organizational measures are applied. No method of transmission or storage is fully secure.</p><p>Updates to this policy will be posted on this page. Continued use after notice constitutes acceptance where permitted by law.</p></details></div>
     <div class="legal"><details><summary>Cookie Policy</summary><p>This site uses strictly necessary cookies and similar storage for authentication and security (for example, session tokens managed by Supabase Auth). These are required for sign-in to work.</p><p>Optional analytics cookies are not enabled on this demo. If analytics are added later, non-essential cookies will only be set with consent where required by law, and a list of names, purposes and durations will be published here.</p><p>You can control cookies through your browser settings. Blocking necessary cookies may prevent sign-in and account features from working.</p></details></div>
     <div class="legal"><details><summary>Market Data Disclaimer</summary><p><strong>Informational only.</strong> All market data, benchmarks and comparisons are for general information and demonstration. They do not constitute investment, trading, legal or procurement advice.</p><p><strong>Not an offer.</strong> Nothing on this site is an offer to buy or sell any commodity or related instrument.</p><p><strong>Sample data.</strong> Until licensed providers are connected, all market references are simulated and must not be relied on for purchasing decisions.</p><p><strong>Comparability limits.</strong> Differences between supplier and market prices may reflect grade, location, terms, timing and other factors. A numerical difference alone does not establish that a quote is unfair.</p></details></div>
-    <p class="copyright">© <span id="year"></span> CommodityQuote</p>
+    <p class="copyright">© <span id="year"></span> CAAFRAL LLC · CommodityQuote</p>
   </div>
 </footer>
 
@@ -549,6 +619,7 @@ function renderAuthState(session) {
   document.getElementById('auth-recovery').style.display = loggedIn && recoveringPassword ? '' : 'none';
   document.getElementById('auth-dashboard').style.display = loggedIn && !recoveringPassword ? '' : 'none';
   document.getElementById('dash-email').textContent = loggedIn ? session.user.email : '—';
+  document.getElementById('settings-email').textContent = loggedIn ? session.user.email : '—';
   const nav = document.getElementById('auth-state');
   if (loggedIn) {
     nav.innerHTML = '<a class="button secondary small" href="#account">Account</a>';
