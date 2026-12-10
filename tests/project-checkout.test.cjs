@@ -168,7 +168,7 @@ test('public and workspace pricing use the exact Stripe Sandbox payment links', 
   }
   assert.doesNotMatch(html, /price_1Ukm0ARCe576kdraEJVcPdEk|price_1Ukly3RCe576kdraWuAqGkk4/);
   assert.doesNotMatch(html, /\/api\/project-checkout|Discuss (?:Standard |Advanced )?Project|checkout is not enabled|checkout verifies (?:the project )?prices/i);
-  assert.match(billing, /do not associate purchases with your account or organization/);
+  assert.doesNotMatch(billing, /Stripe Sandbox Payment Links do not associate purchases with your account or organization/);
   assert.ok(billing.indexOf('Credit Packs') < billing.indexOf('Project-Based Services'));
   assert.ok(billing.indexOf('Project-Based Services') < billing.indexOf('Transaction history'));
 });

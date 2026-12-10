@@ -130,3 +130,23 @@ test('login and registration use separate account routes', async () => {
   assert.equal(app.element('account-title').textContent, 'Log in to CommodityQuote');
   assert.equal(app.element('panel-signin').classList.contains('active'), true);
 });
+
+test('homepage story and team follow the sectors and precede the platform', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const sectors = html.indexOf('id="problem"');
+  const story = html.indexOf('id="story"');
+  const team = html.indexOf('id="team"');
+  const platform = html.indexOf('id="platform"');
+  assert.ok(sectors >= 0 && sectors < story && story < team && team < platform);
+  assert.match(html.slice(story, team), /Built around the complexity of global commodity trade\./);
+  assert.match(html.slice(team, platform), /Built by people who understand international trade\./);
+});
+
+test('settings offer a deletion request without claiming automated deletion', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const settings = html.slice(html.indexOf('id="workspace-settings"'), html.indexOf('<footer'));
+  assert.match(settings, /Delete My Account/);
+  assert.match(settings, /deletion is permanent and cannot be undone/);
+  assert.match(settings, /Automated deletion is not available/);
+  assert.match(settings, /href="https:\/\/www\.linkedin\.com\/company\/caafral\/"[^>]*>Contact CAAFRAL about deletion/);
+});
