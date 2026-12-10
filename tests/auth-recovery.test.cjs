@@ -13,10 +13,12 @@ function createHarness(initialValues = {}) {
     if (!elements.has(id)) {
       elements.set(id, {
         id, style: {}, dataset: {}, value: initialValues[id] ?? '', textContent: '', className: '',
-        disabled: false, listeners: {}, attributes: {},
+        disabled: false, listeners: {}, attributes: {}, children: [],
         classList: { add() {}, remove() {}, toggle() { return false; } },
         setAttribute(name, value) { this.attributes[name] = value; },
         addEventListener(type, listener) { this.listeners[type] = listener; },
+        replaceChildren() { this.children = []; },
+        appendChild(child) { this.children.push(child); },
         reset() {}
       });
     }
@@ -38,6 +40,7 @@ function createHarness(initialValues = {}) {
   };
   const document = {
     getElementById: element,
+    createElement: tag => ({ tag, textContent: '', children: [], appendChild(child) { this.children.push(child); } }),
     querySelectorAll: selector => selector.startsWith('#signin-form button') ? buttons : [],
     querySelector: () => element('signin-tab'),
     addEventListener() {}
@@ -177,4 +180,21 @@ test('settings show the authenticated profile and send password reset to that em
   assert.equal(app.resetRequests[0].email, 'buyer@example.test');
   assert.equal(app.resetRequests[0].options.redirectTo, 'https://example.test/app/#account');
   assert.match(app.element('settings-status').textContent, /Password reset link sent/);
+});
+
+test('supplier matching compares demo criteria without changing sample prices', () => {
+  const app = createHarness({
+    'matching-commodity': 'coffee',
+    'matching-origin': 'Brazil',
+    'matching-terms': 'FOB',
+    'matching-currency': 'EUR'
+  });
+  app.element('matching-form').listeners.submit({ preventDefault() {} });
+  const rows = app.element('matching-results').children;
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].children[0].textContent, 'Sample Supplier A');
+  assert.equal(rows[0].children[2].textContent, 'USD 260 / 60 kg bag');
+  assert.equal(rows[0].children[4].textContent, '67%');
+  assert.equal(rows[0].children[5].textContent, 'Currency differs');
+  assert.equal(rows[1].children[4].textContent, '0%');
 });
