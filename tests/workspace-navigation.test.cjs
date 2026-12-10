@@ -42,11 +42,18 @@ function createHarness(initialSession = null) {
   quickAction.dataset.workspaceLink = 'history';
   let notify;
   const document = {
+    body: element('body'),
     getElementById: element,
     querySelectorAll(selector) {
       if (selector === '.workspace-panel') return panels;
       if (selector === '[data-workspace]') return buttons;
       if (selector === '[data-workspace-link]') return [quickAction];
+      if (selector === '.auth-tab') return ['signin', 'signup'].map(name => {
+        const tab = element('tab-' + name);
+        tab.dataset.tab = name;
+        return tab;
+      });
+      if (selector === '.auth-panel') return ['signin', 'signup', 'forgot', 'recover'].map(name => element('panel-' + name));
       return [];
     },
     addEventListener() {}
@@ -55,12 +62,17 @@ function createHarness(initialSession = null) {
     getSession: async () => ({ data: { session: initialSession }, error: null }),
     onAuthStateChange: callback => { notify = callback; }
   };
+  const windowListeners = {};
+  const window = {
+    location: { origin: 'https://example.test', pathname: '/', hash: '' },
+    addEventListener(name, callback) { windowListeners[name] = callback; }
+  };
   vm.runInNewContext(script, {
     document, URL, Error,
-    window: { location: { origin: 'https://example.test', pathname: '/', hash: '' } },
+    window,
     createClient: () => ({ auth })
   });
-  return { element, names, buttons, panels, quickAction, notify: (...args) => notify(...args) };
+  return { element, names, buttons, panels, quickAction, window, route: () => windowListeners.hashchange(), notify: (...args) => notify(...args) };
 }
 
 test('workspace navigation and quick actions select one panel at a time', async () => {
@@ -71,6 +83,7 @@ test('workspace navigation and quick actions select one panel at a time', async 
   assert.equal(app.element('home').classList.contains('app-mode'), true);
   assert.equal(app.element('site-header').style.display, 'none');
   assert.equal(app.element('site-footer').style.display, 'none');
+  assert.equal(app.window.location.hash, 'workspace');
   for (const name of app.names) {
     app.element('nav-' + name).listeners.click();
     assert.deepEqual(app.panels.filter(panel => !panel.hidden).map(panel => panel.id), ['workspace-' + name]);
@@ -101,4 +114,19 @@ test('restored sessions enter the full workspace', async () => {
   assert.equal(app.element('home').classList.contains('app-mode'), true);
   assert.equal(app.element('auth-dashboard').style.display, '');
   assert.equal(app.element('auth-forms').style.display, 'none');
+});
+
+test('login and registration use separate account routes', async () => {
+  const app = createHarness();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(app.element('body').classList.contains('auth-route'), false);
+  app.window.location.hash = '#signup';
+  app.route();
+  assert.equal(app.element('body').classList.contains('auth-route'), true);
+  assert.equal(app.element('account-title').textContent, 'Create your CommodityQuote account');
+  assert.equal(app.element('panel-signup').classList.contains('active'), true);
+  app.window.location.hash = '#login';
+  app.route();
+  assert.equal(app.element('account-title').textContent, 'Log in to CommodityQuote');
+  assert.equal(app.element('panel-signin').classList.contains('active'), true);
 });

@@ -39,6 +39,7 @@ function createHarness(initialValues = {}) {
     }
   };
   const document = {
+    body: element('body'),
     getElementById: element,
     createElement: tag => ({ tag, textContent: '', children: [], appendChild(child) { this.children.push(child); } }),
     querySelectorAll: selector => selector.startsWith('#signin-form button') ? buttons : [],
@@ -46,6 +47,7 @@ function createHarness(initialValues = {}) {
     addEventListener() {}
   };
   const window = { location: { origin: 'https://example.test', pathname: '/app/', hash: '' } };
+  window.addEventListener = () => {};
   const context = vm.createContext({ document, window, URL, Error, createClient: () => client, console });
   vm.runInContext(script, context);
   return { element, client, updates, resetRequests, window, notify: (event, session) => onAuthStateChange(event, session) };
@@ -57,7 +59,7 @@ test('password recovery requires matching passwords and updates through Supabase
   app.notify('PASSWORD_RECOVERY', { user: { email: 'user@example.test' } });
   assert.equal(app.element('auth-recovery').style.display, '');
   assert.equal(app.element('auth-dashboard').style.display, 'none');
-  assert.equal(app.window.location.hash, 'account');
+  assert.equal(app.window.location.hash, 'recover');
 
   app.element('new-password').value = 'a-valid-password';
   app.element('confirm-password').value = 'different-password';
@@ -93,7 +95,7 @@ test('sign-out errors are visible in the signed-in account view', async () => {
   const app = createHarness();
   await new Promise(resolve => setImmediate(resolve));
   app.notify('SIGNED_IN', { user: { email: 'user@example.test' } });
-  await app.element('btn-signout').listeners.click();
+  await app.element('btn-signout').listeners.click({ currentTarget: app.element('btn-signout') });
   assert.equal(app.element('dashboard-status').textContent, 'Sign-out failed');
 });
 
@@ -178,7 +180,7 @@ test('settings show the authenticated profile and send password reset to that em
   await button.listeners.click({ currentTarget: button });
   assert.equal(app.resetRequests.length, 1);
   assert.equal(app.resetRequests[0].email, 'buyer@example.test');
-  assert.equal(app.resetRequests[0].options.redirectTo, 'https://example.test/app/#account');
+  assert.equal(app.resetRequests[0].options.redirectTo, 'https://example.test/app/#recover');
   assert.match(app.element('settings-status').textContent, /Password reset link sent/);
 });
 

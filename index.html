@@ -3,32 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1424">
+<meta name="theme-color" content="#101C32">
 <title>CommodityQuote — Commodity trade intelligence</title>
 <meta name="description" content="Turn commodity trade data into structured intelligence. Review supplier quotations through a structured Supplier Price Audit workflow.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CommodityQuote — Commodity trade intelligence">
 <meta property="og:description" content="Turn commodity trade data into structured intelligence.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b1424'/><path d='M25 50h50M50 25v50' stroke='%2348c8f5' stroke-width='12'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23101C32'/><path d='M25 50h50M50 25v50' stroke='%2335BFE5' stroke-width='12'/></svg>">
+<script>
+(() => {
+  const routes = ['account', 'login', 'signup', 'forgot', 'recover'];
+  const sync = () => document.documentElement.classList.toggle('auth-route-pending', routes.includes(location.hash.slice(1)));
+  sync();
+  window.addEventListener('hashchange', sync);
+})();
+</script>
 <style>
 :root {
   color-scheme: dark;
   --bg: #101C32;
-  --surface: #15243c;
-  --surface-light: #1b2d4a;
+  --surface: #172B46;
+  --surface-light: #203a59;
   --line: #2a3d5c;
   --text: #f4f7fb;
   --muted: #a7b5c8;
   --soft: #E8EDF2;
   --blue: #3988D6;
-  --cyan: #48c8f5;
-  --gold: #D7A84B;
+  --cyan: #35BFE5;
+  --gold: #C89532;
   --agri: #27866E;
   --copper: #B96F43;
+  --agri-light: #E4F2EC;
+  --energy-light: #FBF1D9;
+  --metals-light: #F5E9E1;
+  --warm-white: #F7F8F5;
+  --charcoal: #263746;
   --blue-dark: #062437;
   --green: #27866E;
-  --amber: #D7A84B;
+  --amber: #C89532;
   --max: 1160px;
   --radius: 14px;
 }
@@ -556,6 +569,133 @@ p { color: #566d7a; }
   .workspace-main { padding: 20px 16px; }
   .workspace-head-actions { gap: 7px; }
 }
+/* Brand, account routes, and project services */
+:root {
+  --bg: #101C32;
+  --surface: #172B46;
+  --surface-light: #203a59;
+  --line: #2a3d5c;
+  --text: #f4f7fb;
+  --muted: #a7b5c8;
+  --soft: #E8EDF2;
+  --blue: #3988D6;
+  --cyan: #35BFE5;
+  --gold: #C89532;
+  --agri: #27866E;
+  --copper: #B96F43;
+  --agri-light: #E4F2EC;
+  --energy-light: #FBF1D9;
+  --metals-light: #F5E9E1;
+  --warm-white: #F7F8F5;
+  --charcoal: #263746;
+}
+body { background: var(--warm-white); color: var(--charcoal); }
+.site-header { color: var(--text); background: #101c32f5; border-color: #2a3d5c; }
+.brand-mark { color: var(--cyan); background: #172b46; border-color: #3a5874; }
+.nav { color: #d3deea; }
+.nav a:hover,.footer a:hover { color: var(--cyan); }
+.nav-actions #auth-state { display: flex; gap: 9px; }
+.mobile-auth-link { display: none; }
+.button.primary,.button.primary:hover { color: #101c32; background: var(--cyan); }
+.button.primary { box-shadow: 0 8px 24px #35bfe52b; }
+.button.secondary { color: var(--charcoal); border-color: #9eafb7; }
+.button.secondary:hover { color: #101c32; border-color: var(--blue); background: #e7f2f7; }
+.hero .button.secondary { color: #f4f7fb; border-color: #7893a6; }
+.hero .button.secondary:hover { color: #101c32; background: var(--soft); }
+.eyebrow { color: #086c87; }
+.hero .eyebrow { color: #85e1f4; }
+.hero h1 span { color: var(--cyan); }
+.sector-card:nth-child(1) { border-top: 3px solid var(--agri); }
+.sector-card:nth-child(2) { border-top: 3px solid var(--gold); }
+.sector-card:nth-child(3) { border-top: 3px solid var(--copper); }
+.sector-card:nth-child(1) .sector-label,.sector-card:nth-child(1) .sector-icon { color: #216850; }
+.sector-card:nth-child(1) .sector-icon { background: var(--agri-light); }
+.sector-card:nth-child(2) .sector-label,.sector-card:nth-child(2) .sector-icon { color: #76530f; }
+.sector-card:nth-child(2) .sector-icon { background: var(--energy-light); }
+.sector-card:nth-child(3) .sector-label,.sector-card:nth-child(3) .sector-icon { color: #774126; }
+.sector-card:nth-child(3) .sector-icon { background: var(--metals-light); }
+.price-card.featured { border-color: var(--gold); box-shadow: 0 18px 44px #7f5a1a1b,inset 0 3px var(--gold); }
+.price-card.featured::after { color: #704b0b; background: #fbefd5; }
+.demo-wrap[data-sector="agriculture"] .demo-bar { background: var(--agri); }
+.demo-wrap[data-sector="agriculture"] .demo-bar.secondary { background: #80bca4; }
+.demo-wrap[data-sector="energy"] .demo-bar { background: #98701f; }
+.demo-wrap[data-sector="energy"] .demo-bar.secondary { background: #d6b66c; }
+.demo-wrap[data-sector="metals"] .demo-bar { background: #99512b; }
+.demo-wrap[data-sector="metals"] .demo-bar.secondary { background: #c58a67; }
+.project-pricing { margin-top: 58px; padding-top: 38px; border-top: 1px solid #dce5e5; }
+.project-pricing-heading { max-width: 680px; margin-bottom: 20px; }
+.project-pricing-heading h3 { color: #17364b; font-size: 1.65rem; }
+.project-pricing-heading > p:last-child { margin-top: 8px; color: #526977; }
+.project-pricing-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.project-card { display: flex; min-width: 0; flex-direction: column; padding: 22px; border: 1px solid #dce5e5; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px #173a5509; }
+.project-card .plan-name { color: #35596c; }
+.project-price { display: block; margin-top: 13px; color: #122f42; font-size: 1.8rem; letter-spacing: -.04em; }
+.project-price small { color: #526977; font-size: .85rem; font-weight: 500; letter-spacing: 0; }
+.project-card p { margin: 8px 0 14px; color: #526977; font-size: .84rem; }
+.project-card code { display: block; margin: auto 0 12px; padding: 8px; overflow-wrap: anywhere; color: #334c5c; border-radius: 6px; background: #f0f3f2; font-size: .7rem; }
+.project-card .button { width: 100%; margin-top: 7px; }
+.enterprise-project { border-color: #d9bf85; background: #fffdf8; }
+.project-checkout-note { margin-top: 15px; color: #526977; font-size: .78rem; }
+.auth-switch { margin-top: 14px; color: #526977; font-size: .84rem; }
+.auth-switch a { color: #086c87; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+#account { display: none; }
+html.auth-route-pending #home > section:not(#account) { display: none; }
+html.auth-route-pending #home #account { display: block; min-height: calc(100vh - 73px); padding: 54px 0 70px; }
+html.auth-route-pending #site-footer { display: none; }
+html.auth-route-pending #site-nav,html.auth-route-pending #auth-state,html.auth-route-pending #menu-toggle { display: none; }
+html.auth-route-pending .auth-back { display: inline-flex; }
+body.auth-route #home > section:not(#account) { display: none; }
+body.auth-route #home #account { display: block; min-height: calc(100vh - 73px); padding: 54px 0 70px; color: var(--charcoal); background: var(--warm-white); }
+body.auth-route #home #account > .container { max-width: 580px; }
+body.auth-route #site-footer { display: none; }
+body.auth-route .auth-wrap { box-shadow: 0 18px 55px #142b3a16; }
+.auth-back { display: none; }
+body.auth-route .auth-back { display: inline-flex; }
+body.auth-route .nav-actions #auth-state,body.auth-route .menu-toggle { display: none; }
+body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
+.auth-panel:not(.active) { display: none; }
+.workspace-signout { margin-top: auto; color: #ffd2c9 !important; }
+.workspace-signout:hover { color: #fff !important; background: #753b3b !important; }
+#home.app-mode #account { display: block; color: var(--text); background: var(--bg); }
+#home.app-mode .workspace-head { color: var(--text); border-color: var(--line); background: var(--bg); }
+#home.app-mode .workspace-head .email,#home.app-mode .workspace-head .workspace-balance { color: var(--soft); }
+#home.app-mode .workspace-head .badge.available { color: #91e4c4; background: #153528; }
+#home.app-mode .workspace-head .button.secondary { color: var(--text); border-color: #687e99; }
+#home.app-mode .workspace-body,#home.app-mode .workspace-main { color: var(--text); background: var(--bg); }
+#home.app-mode .workspace-nav { border-color: var(--line); background: #101c32; }
+#home.app-mode .workspace-nav button { color: #c8d4e1; }
+#home.app-mode .workspace-nav button:hover,#home.app-mode .workspace-nav button.active { color: #fff; background: var(--surface); }
+#home.app-mode .workspace-nav button.active { box-shadow: inset 3px 0 var(--cyan); }
+#home.app-mode .workspace-panel > p,#home.app-mode .workspace-panel .matching-note { color: #c1ccda; }
+#home.app-mode .workspace-card { color: var(--text); border-color: #344b68; background: var(--surface); }
+#home.app-mode .workspace-card h4 { color: #d4dfeb; }
+#home.app-mode .workspace-card strong { color: #fff; }
+#home.app-mode .workspace-card p { color: #c2cfdd; }
+#home.app-mode .workspace-section-label { color: #d6e0e9; }
+#home.app-mode .workspace-table-wrap { border-color: #344b68; background: var(--surface); }
+#home.app-mode .workspace-table th { color: #e0e7ef; border-color: #344b68; background: #203a59; }
+#home.app-mode .workspace-table td { color: #e3eaf1; border-color: #344b68; }
+#home.app-mode .workspace-table td[colspan] { color: #c2cfdd; }
+#home.app-mode .workspace-notice { color: #f6e2b9; border-color: #6d5934; background: #342d1e; }
+#home.app-mode .connection-state { color: #dce8f1; border-color: #3a526e; background: #172b46; }
+#home.app-mode .connection-state strong { color: #f4f7fb; }
+#home.app-mode .connection-state p { color: #c5d2df; }
+#home.app-mode .workspace-form .form-field label { color: #d9e3ed; }
+#home.app-mode .workspace-form .form-field input:not(:disabled),#home.app-mode .workspace-form .form-field select:not(:disabled) { color: #f4f7fb; border-color: #4a627f; background: #101c32; }
+#home.app-mode .workspace .button.secondary { color: #f4f7fb; border-color: #7186a0; }
+#home.app-mode .workspace .button.secondary:hover { color: #101c32; }
+#home.app-mode .project-workspace-prices code { overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  .project-pricing-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+  .project-pricing-grid { grid-template-columns: 1fr; }
+  .nav-actions #auth-state .button.secondary { display: none; }
+  .mobile-auth-link { display: block; }
+  body.auth-route #home #account { min-height: calc(100vh - 64px); padding-top: 34px; }
+  #home.app-mode .workspace-nav { background: #101c32; }
+  #home.app-mode .workspace-nav button.active { box-shadow: inset 0 -3px var(--cyan); }
+}
 </style>
 </head>
 <body>
@@ -563,10 +703,11 @@ p { color: #566d7a; }
   <div class="container header-inner">
     <a class="brand" href="#home" aria-label="CommodityQuote home"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</a>
     <nav class="nav" id="site-nav" aria-label="Primary navigation">
-      <a href="#demo">Product Demo</a><a href="#platform">Platform</a><a href="#problem">Sectors</a><a href="#pricing">Pricing</a><a href="#trade-workspace">Trade Workspace</a><a href="#contact">Contact</a>
+      <a href="#demo">Product Demo</a><a href="#platform">Platform</a><a href="#problem">Sectors</a><a href="#pricing">Pricing</a><a href="#trade-workspace">Trade Workspace</a><a href="#api">Integrations</a><a href="#contact">Contact</a><a class="mobile-auth-link" href="#login">Log in</a><a class="mobile-auth-link" href="#signup">Start Free</a>
     </nav>
     <div class="nav-actions">
-      <div id="auth-state"><a class="button secondary small" href="#account">Log in</a><a class="button primary small" href="#account" data-auth-target="signup">Start Free</a></div>
+      <div id="auth-state"><a class="button secondary small" href="#login">Log in</a><a class="button primary small" href="#signup" data-auth-target="signup">Start Free</a></div>
+      <a class="button secondary small auth-back" id="auth-back" href="#home">Back to site</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
@@ -581,7 +722,7 @@ p { color: #566d7a; }
         <p class="hero-copy">Structure supplier quotations, compare commercial terms and bring trade information into one clearer workspace.</p>
         <p class="hero-support"><strong>Built for agriculture, energy and metals.</strong> Start with a guided Supplier Price Audit experience.</p>
         <div class="sector-pills" aria-label="Commodity sectors"><span class="sector-pill agriculture">Agriculture</span><span class="sector-pill energy">Energy</span><span class="sector-pill metals">Metals</span></div>
-        <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#platform">Explore the Platform</a></div>
+        <div class="hero-actions"><a class="button primary" href="#signup" data-auth-target="signup">Start Free</a><a class="button secondary" href="#platform">Explore the Platform</a></div>
       </div>
       <div class="preview" aria-label="Illustrative Supplier Price Audit interface preview">
         <div class="preview-top"><span class="preview-top-title"><span class="preview-dot" aria-hidden="true"></span> CommodityQuote / Workspace</span><span class="preview-label">Illustrative interface</span></div>
@@ -603,7 +744,7 @@ p { color: #566d7a; }
   <section class="section" id="demo">
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Explore the product</p><h2>See a quotation become a structured comparison.</h2><p>Adjust the sample details to see how consistent units, comparable quotes and review flags fit together.</p></div>
-      <div class="demo-wrap">
+      <div class="demo-wrap" id="demo-wrap" data-sector="metals">
         <div class="demo-topbar"><strong>Supplier Price Audit · guided sample</strong><span class="demo-tag">Illustrative data · not a live audit</span></div>
         <div class="demo-stages" aria-label="Demonstration workflow"><span>01 Input</span><span>02 Normalize</span><span>03 Compare</span><span>04 Review</span><span>05 Result</span></div>
         <div class="demo-content">
@@ -673,7 +814,7 @@ p { color: #566d7a; }
   <section class="section" id="supplier-matching">
     <div class="container problem-grid">
       <div class="section-heading"><p class="eyebrow">Supplier Matching</p><h2>Compare the details that matter.</h2><p>Bring commodity, origin, delivery terms and currency into a structured supplier comparison.</p></div>
-      <div class="info-card"><h3>From criteria to a clearer shortlist</h3><p>Explore a sample comparison in the workspace. Matching uses illustrative suppliers only; no live supplier network is connected.</p><div class="workspace-actions"><a class="button secondary" href="#account" data-workspace-link="matching">Explore Supplier Matching</a></div></div>
+      <div class="info-card"><h3>From criteria to a clearer shortlist</h3><p>Explore a sample comparison in the workspace. Matching uses illustrative suppliers only; no live supplier network is connected.</p><div class="workspace-actions"><a class="button secondary" href="#login">Explore Supplier Matching</a></div></div>
     </div>
   </section>
 
@@ -690,7 +831,7 @@ p { color: #566d7a; }
         <div class="trade-card"><h3>Documents &amp; readiness</h3><div class="mock-row"><span>Supplier quotation</span><b>Sample · filed</b></div><div class="mock-row"><span>Supporting documents</span><b>Sample · review</b></div><div class="mock-row"><span>Readiness checks</span><b>Illustrative</b></div></div>
       </div>
       <p class="trade-footnote">Illustrative interface only. Trade case services are not connected in this site; readiness is not legal or regulatory certification.</p>
-      <div class="workspace-actions"><a class="button secondary" href="#account">Explore your workspace</a></div>
+      <div class="workspace-actions"><a class="button secondary" href="#login">Explore your workspace</a></div>
     </div>
   </section>
 
@@ -708,11 +849,20 @@ p { color: #566d7a; }
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>1 successful Supplier Price Audit = 1 credit. One-time packs, not subscriptions.</p></div>
       <div class="pricing-grid">
-        <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">Free access · no payment required</p><a class="button secondary" href="#account" data-auth-target="signup">Create free account</a></article>
+        <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">Free account access · 5 credits when eligible</p><a class="button secondary" href="#signup" data-auth-target="signup">Create free account</a></article>
         <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">One-time payment · $0.25 per credit</p><a class="button primary" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></article>
         <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">One-time payment · $0.15 per credit</p><a class="button primary" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer" data-plan="growth">Buy Growth — Sandbox</a></article>
       </div>
       <p class="pricing-note">Stripe checkout opens in test mode. This site does not associate a purchase with an account or organization, confirm payment, or allocate credits.</p>
+      <div class="project-pricing" aria-labelledby="project-pricing-heading">
+        <div class="project-pricing-heading"><p class="eyebrow">Separate from audit credits</p><h3 id="project-pricing-heading">Project-Based Services</h3><p>Fixed-scope services are quoted per project and do not include or allocate audit credits.</p></div>
+        <div class="project-pricing-grid">
+          <article class="project-card"><span class="plan-name">Standard Project</span><strong class="project-price">$300 <small>per project</small></strong><p>Project-based service, scoped separately from credit packs.</p><code>Stripe Price ID: price_1Ukm0ARCe576kdraEJVcPdEk</code><a class="button secondary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Discuss Standard Project</a></article>
+          <article class="project-card"><span class="plan-name">Advanced Project</span><strong class="project-price">$500 <small>per project</small></strong><p>Project-based service, scoped separately from credit packs.</p><code>Stripe Price ID: price_1Ukly3RCe576kdraWuAqGkk4</code><a class="button secondary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Discuss Advanced Project</a></article>
+          <article class="project-card enterprise-project"><span class="plan-name">Custom / Enterprise</span><strong class="project-price">Custom pricing</strong><p>Discuss organization requirements and project scope with CAAFRAL.</p><a class="button primary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact Sales</a></article>
+        </div>
+        <p class="project-checkout-note">Project checkout is not enabled: the Stripe account and environment for these Price IDs have not been verified, and this site has no secure server-side checkout or project-payment fulfillment handler.</p>
+      </div>
     </div>
   </section>
 
@@ -720,7 +870,7 @@ p { color: #566d7a; }
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Business integrations</p><h2>Built to connect to your trade workflows.</h2><p>Discuss integration requirements for your internal systems and commodity workflows.</p></div>
       <div class="api-grid">
-        <article class="info-card"><h3>API access</h3><p>API key management and API services need to be configured before this application can issue credentials or serve integrations.</p><a class="button secondary small" href="#account" data-workspace-link="api">View integration status</a></article>
+        <article class="info-card"><h3>API access</h3><p>API key management and API services need to be configured before this application can issue credentials or serve integrations.</p><a class="button secondary small" href="#login">View integration status</a></article>
         <article class="info-card"><h3>Enterprise workflows</h3><p>Explore organization access, document workflows and custom integration requirements with your CAAFRAL LLC representative.</p><a class="button secondary small" href="#contact">Contact details</a></article>
       </div>
     </div>
@@ -729,17 +879,20 @@ p { color: #566d7a; }
   <section class="section" id="contact">
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Contact</p><h2>Talk about your trade workflow.</h2><p>For enterprise or integration inquiries, contact your CAAFRAL LLC representative.</p></div>
+      <a class="button secondary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact CAAFRAL on LinkedIn</a>
     </div>
   </section>
 
   <section class="section" id="account">
     <div class="container">
-      <div class="section-heading" id="account-heading" style="text-align:center;margin-inline:auto"><p class="eyebrow">Account</p><h2>Sign in or create an account</h2><p>Access your CommodityQuote workspace.</p></div>
+      <div class="section-heading" id="account-heading" style="text-align:center;margin-inline:auto"><p class="eyebrow">Account</p><h2 id="account-title">Log in to CommodityQuote</h2><p>Access your CommodityQuote workspace.</p></div>
       <div class="auth-wrap" id="auth-forms">
-        <div class="auth-tabs" role="tablist" aria-label="Account options"><button type="button" class="auth-tab active" data-tab="signin" role="tab" aria-selected="true">Log in</button><button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Create account</button></div>
-        <div class="auth-panel active" id="panel-signin"><form id="signin-form"><div class="form-field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="si-password">Password</label><input id="si-password" type="password" autocomplete="current-password" required></div><button class="button primary" type="submit" id="si-submit">Log in</button><p style="margin-top:13px;font-size:.84rem"><a href="#account" id="link-forgot" style="color:var(--blue)">Forgot password?</a></p></form></div>
-        <div class="auth-panel" id="panel-signup"><form id="signup-form"><div class="form-field"><label for="su-email">Work email</label><input id="su-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="su-password">Password (minimum 8 characters)</label><input id="su-password" type="password" autocomplete="new-password" minlength="8" required></div><div class="form-field"><label for="su-company">Company (optional)</label><input id="su-company" type="text" autocomplete="organization"></div><button class="button primary" type="submit" id="su-submit">Create account</button></form></div>
-        <div class="auth-panel" id="panel-forgot"><form id="forgot-form"><div class="form-field"><label for="fp-email">Email</label><input id="fp-email" type="email" autocomplete="email" required></div><button class="button primary" type="submit" id="fp-submit">Send reset link</button><p style="margin-top:13px;font-size:.84rem"><a href="#account" id="link-back" style="color:var(--blue)">Back to log in</a></p></form></div>
+        <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Account options"><button type="button" class="auth-tab active" data-tab="signin" role="tab" aria-selected="true">Log in</button><button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Create account</button></div>
+
+        <div class="auth-panel active" id="panel-signin"><form id="signin-form"><div class="form-field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="si-password">Password</label><input id="si-password" type="password" autocomplete="current-password" required></div><button class="button primary" type="submit" id="si-submit">Log in</button><p style="margin-top:13px;font-size:.84rem"><a href="#forgot" id="link-forgot">Forgot password?</a></p><p class="auth-switch">New to CommodityQuote? <a href="#signup">Create an account</a></p></form></div>
+        <div class="auth-panel" id="panel-signup"><form id="signup-form"><div class="form-field"><label for="su-email">Work email</label><input id="su-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="su-password">Password (minimum 8 characters)</label><input id="su-password" type="password" autocomplete="new-password" minlength="8" required></div><div class="form-field"><label for="su-company">Company (optional)</label><input id="su-company" type="text" autocomplete="organization"></div><button class="button primary" type="submit" id="su-submit">Create account</button><p class="auth-switch">Already have an account? <a href="#login">Log in</a></p></form></div>
+        <div class="auth-panel" id="panel-forgot"><form id="forgot-form"><div class="form-field"><label for="fp-email">Email</label><input id="fp-email" type="email" autocomplete="email" required></div><button class="button primary" type="submit" id="fp-submit">Send reset link</button><p class="auth-switch"><a href="#login" id="link-back">Back to log in</a></p></form></div>
+        <div class="auth-panel" id="panel-recover"><p>Use the secure password reset link sent to your email to choose a new password.</p></div>
         <div class="auth-status" id="auth-status" role="status"></div>
       </div>
       <div class="auth-wrap" id="auth-recovery" style="display:none">
@@ -766,6 +919,7 @@ p { color: #566d7a; }
               <button type="button" data-workspace="api" aria-controls="workspace-api">API</button>
               <button type="button" data-workspace="billing" aria-controls="workspace-billing">Credits &amp; Billing</button>
               <button type="button" data-workspace="settings" aria-controls="workspace-settings">Account / Settings</button>
+              <button type="button" class="workspace-signout" data-workspace-signout>Sign out</button>
             </nav>
             <div class="workspace-main">
               <div class="auth-status" id="dashboard-status" role="status"></div>
@@ -821,11 +975,17 @@ p { color: #566d7a; }
                 <h3>Credits &amp; Billing</h3><p>1 successful Supplier Price Audit = 1 credit. One-time packs, not subscriptions.</p>
                 <div class="workspace-cards"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Balance unavailable</strong></div></div>
                 <div class="workspace-prices">
-                  <div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits · subject to eligibility</p><button class="button secondary small" type="button" data-workspace-link="overview">Your workspace</button></div>
+                  <div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits · when eligible</p><button class="button secondary small" type="button" data-workspace-link="overview">Your workspace</button></div>
                   <div class="workspace-card"><h4>Starter · one-time</h4><strong>$5</strong><p>20 credits</p><a class="button primary small" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></div>
                   <div class="workspace-card"><h4>Growth · one-time</h4><strong>$15</strong><p>100 credits</p><a class="button primary small" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer" data-plan="growth">Buy Growth — Sandbox</a></div>
                 </div>
                 <p class="workspace-notice">Stripe test checkout is not associated with a signed-in account or organization here. This repository has no payment webhook or fulfillment handler, so payment confirmation and credit allocation do not occur in this app.</p>
+                <h4 class="workspace-section-label">Project-Based Services</h4><p>Separate one-time project pricing. Checkout is not enabled until the Stripe account and Price IDs are verified and a secure server checkout is available.</p>
+                <div class="workspace-prices project-workspace-prices">
+                  <div class="workspace-card"><h4>Standard Project</h4><strong>$300 per project</strong><p>Existing Price ID: <code>price_1Ukm0ARCe576kdraEJVcPdEk</code></p><a class="button secondary small" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Discuss project</a></div>
+                  <div class="workspace-card"><h4>Advanced Project</h4><strong>$500 per project</strong><p>Existing Price ID: <code>price_1Ukly3RCe576kdraWuAqGkk4</code></p><a class="button secondary small" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Discuss project</a></div>
+                  <div class="workspace-card"><h4>Custom / Enterprise</h4><strong>Custom pricing</strong><p>Scope and requirements discussed separately.</p><a class="button primary small" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact Sales</a></div>
+                </div>
                 <h4 class="workspace-section-label">Transaction history</h4><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th></tr></thead><tbody><tr><td colspan="4">Transaction history is not connected on this page.</td></tr></tbody></table></div>
               </section>
               <section class="workspace-panel" id="workspace-api" hidden>
@@ -860,7 +1020,7 @@ p { color: #566d7a; }
       <p class="eyebrow">Get started</p>
       <h2 id="final-heading">Start with CommodityQuote.</h2>
       <p class="hero-support">Create an account to access your workspace. Free credit allocation requires a connected credit ledger.</p>
-      <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Create Free Account</a></div>
+      <div class="hero-actions"><a class="button primary" href="#signup" data-auth-target="signup">Create Free Account</a></div>
     </div>
   </section>
 </main>
@@ -870,7 +1030,7 @@ p { color: #566d7a; }
     <div class="footer-inner">
       <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</a>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#api">API Access</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#account">Login</a>
+        <a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#api">API Access</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#login">Login</a>
       </nav>
       <div class="social-wrap"><span class="preview-label">Follow CAAFRAL</span><nav class="social-links" aria-label="CAAFRAL social media">
         <a class="social-link" href="https://www.facebook.com/profile.php?id=61581660790693" target="_blank" rel="noopener noreferrer" aria-label="CAAFRAL on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg></a>
@@ -927,15 +1087,21 @@ document.querySelectorAll('#signin-form button[type="submit"], #signup-form butt
 document.getElementById('settings-reset-password').dataset.label = document.getElementById('settings-reset-password').textContent;
 
 function selectAuthTab(name) {
+  const route = name === 'signin' ? 'login' : name;
+  if (window.location.hash !== '#' + route) window.location.hash = route;
   document.querySelectorAll('.auth-tab').forEach(item => {
     const active = item.dataset.tab === name;
     item.classList.toggle('active', active);
     item.setAttribute('aria-selected', String(active));
   });
   document.querySelectorAll('.auth-panel').forEach(panel => panel.classList.remove('active'));
-  document.getElementById('panel-' + name).classList.add('active');
+  document.getElementById('panel-' + (name === 'signin' ? 'signin' : name)).classList.add('active');
   clearStatus();
 }
+let recoveringPassword = false;
+let currentSession = null;
+let workspaceVisible = false;
+let sessionResolved = false;
 document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => selectAuthTab(tab.dataset.tab)));
 document.addEventListener('click', event => {
   const link = event.target.closest('[data-auth-target]');
@@ -943,6 +1109,7 @@ document.addEventListener('click', event => {
 });
 document.getElementById('link-forgot').addEventListener('click', event => {
   event.preventDefault();
+  selectAuthTab('forgot');
   document.querySelectorAll('.auth-tab,.auth-panel').forEach(item => item.classList.remove('active'));
   document.getElementById('panel-forgot').classList.add('active');
   clearStatus();
@@ -951,6 +1118,46 @@ document.getElementById('link-back').addEventListener('click', event => {
   event.preventDefault();
   selectAuthTab('signin');
 });
+
+function renderAuthRoute() {
+  let route = window.location.hash.slice(1) || 'home';
+  if (currentSession?.user && !recoveringPassword && route !== 'workspace') {
+    window.location.hash = 'workspace';
+    route = 'workspace';
+  } else if (sessionResolved && !currentSession?.user && route === 'workspace') {
+    window.location.hash = 'login';
+    route = 'login';
+  }
+  const authRoute = ['account', 'login', 'signup', 'forgot', 'recover'].includes(route);
+  const showApp = Boolean(currentSession?.user) && !recoveringPassword;
+  const page = document.body;
+  page.classList.toggle('auth-route', authRoute);
+  page.classList.toggle('recovery-route', authRoute && route === 'recover');
+  document.getElementById('site-nav').style.display = authRoute ? 'none' : '';
+  document.getElementById('auth-state').style.display = authRoute ? 'none' : '';
+  document.getElementById('auth-back').style.display = authRoute ? '' : 'none';
+  document.getElementById('menu-toggle').style.display = authRoute ? 'none' : '';
+  document.getElementById('account-heading').style.display = showApp ? 'none' : '';
+  document.getElementById('auth-forms').style.display = showApp || route === 'recover' ? 'none' : '';
+  document.getElementById('auth-recovery').style.display = !showApp && (recoveringPassword || route === 'recover') ? '' : 'none';
+  document.getElementById('auth-dashboard').style.display = showApp ? '' : 'none';
+
+  const tab = route === 'signup' ? 'signup' : route === 'forgot' ? 'forgot' : 'signin';
+  document.getElementById('account-title').textContent =
+    route === 'signup' ? 'Create your CommodityQuote account' :
+    route === 'forgot' ? 'Reset your password' :
+    route === 'recover' ? 'Choose a new password' :
+    'Log in to CommodityQuote';
+  document.querySelectorAll('.auth-tab').forEach(item => {
+    const active = item.dataset.tab === tab;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll('.auth-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'panel-' + (route === 'recover' ? 'recover' : tab)));
+  document.getElementById('auth-tabs').style.display = route === 'forgot' || route === 'recover' ? 'none' : '';
+}
+window.addEventListener('hashchange', renderAuthRoute);
+renderAuthRoute();
 
 async function submitAuth(event, buttonId, busyLabel, action, successMessage) {
   event.preventDefault();
@@ -986,7 +1193,7 @@ document.getElementById('signup-form').addEventListener('submit', event => submi
     email: document.getElementById('su-email').value.trim(),
     password: document.getElementById('su-password').value,
     options: {
-      emailRedirectTo: window.location.origin,
+      emailRedirectTo: window.location.origin + window.location.pathname + '#login',
       data: { company: document.getElementById('su-company').value.trim() }
     }
   }),
@@ -996,7 +1203,7 @@ document.getElementById('forgot-form').addEventListener('submit', event => submi
   event, 'fp-submit', 'Sending…',
   () => supabase.auth.resetPasswordForEmail(
     document.getElementById('fp-email').value.trim(),
-    { redirectTo: window.location.origin + window.location.pathname + '#account' }
+    { redirectTo: window.location.origin + window.location.pathname + '#recover' }
   ),
   'Reset link sent. Check your email.'
 ));
@@ -1015,7 +1222,8 @@ const demoForm = document.getElementById('demo-audit-form');
 const demoCurrency = document.getElementById('demo-currency');
 const demoValue = id => String(document.getElementById(id).value ?? '');
 function renderDemoComparison() {
-  const product = demoProducts[demoValue('demo-product')];
+  const product = demoProducts[demoValue('demo-product')] ?? demoProducts.copper;
+  document.getElementById('demo-wrap').dataset.sector = product.sector.toLowerCase();
   const quantity = Number(demoValue('demo-quantity'));
   const amountA = Number(demoValue('demo-total-a'));
   const amountB = Number(demoValue('demo-total-b'));
@@ -1121,21 +1329,22 @@ document.getElementById('matching-form').addEventListener('submit', event => {
   });
 });
 
-let recoveringPassword = false;
-let currentSession = null;
-let workspaceVisible = false;
 function renderAuthState(session) {
+  sessionResolved = true;
   currentSession = session;
   const loggedIn = Boolean(session?.user);
+  const route = window.location.hash.slice(1);
+  const showApp = loggedIn && !recoveringPassword;
+  if (showApp && route !== 'workspace') window.location.hash = 'workspace';
+  if (!loggedIn && route === 'workspace') window.location.hash = 'login';
   const email = loggedIn ? session.user.email ?? '—' : '—';
   const company = loggedIn && typeof session.user.user_metadata?.company === 'string'
     ? session.user.user_metadata.company.trim()
     : '';
-  document.getElementById('account-heading').style.display = loggedIn ? 'none' : '';
-  document.getElementById('auth-forms').style.display = loggedIn ? 'none' : '';
-  document.getElementById('auth-recovery').style.display = loggedIn && recoveringPassword ? '' : 'none';
-  document.getElementById('auth-dashboard').style.display = loggedIn && !recoveringPassword ? '' : 'none';
-  const showApp = loggedIn && !recoveringPassword;
+  document.getElementById('account-heading').style.display = showApp ? 'none' : '';
+  document.getElementById('auth-forms').style.display = showApp || route === 'recover' ? 'none' : '';
+  document.getElementById('auth-recovery').style.display = !showApp && (recoveringPassword || route === 'recover') ? '' : 'none';
+  document.getElementById('auth-dashboard').style.display = showApp ? '' : 'none';
   document.getElementById('home').classList.toggle('app-mode', showApp);
   document.getElementById('site-header').style.display = showApp ? 'none' : '';
   document.getElementById('site-footer').style.display = showApp ? 'none' : '';
@@ -1151,11 +1360,8 @@ function renderAuthState(session) {
     ? 'Company name is profile metadata; organization membership is not configured.'
     : 'No organization membership service is configured.';
   const nav = document.getElementById('auth-state');
-  if (loggedIn) {
-    nav.innerHTML = '<a class="button secondary small" href="#account">Account</a>';
-  } else {
-    nav.innerHTML = '<a class="button secondary small" href="#account">Log in</a><a class="button primary small" href="#account" data-auth-target="signup">Start Free</a>';
-  }
+  nav.innerHTML = '<a class="button secondary small" href="#login">Log in</a><a class="button primary small" href="#signup" data-auth-target="signup">Start Free</a>';
+  renderAuthRoute();
 }
 if (supabase) {
   supabase.auth.getSession().then(({ data, error }) => {
@@ -1168,7 +1374,7 @@ if (supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') {
       recoveringPassword = true;
-      window.location.hash = 'account';
+      window.location.hash = 'recover';
     } else if (event === 'SIGNED_OUT') {
       recoveringPassword = false;
       const dashboardStatus = document.getElementById('dashboard-status');
@@ -1180,7 +1386,7 @@ if (supabase) {
       showWorkspace('overview');
     }
     renderAuthState(session);
-    if (event === 'SIGNED_OUT') window.location.hash = 'account';
+    if (event === 'SIGNED_OUT') window.location.hash = 'login';
   });
 } else {
   renderAuthState(null);
@@ -1220,9 +1426,9 @@ document.getElementById('recovery-form').addEventListener('submit', async event 
     setBusy(button, false, '');
   }
 });
-document.getElementById('btn-signout').addEventListener('click', async () => {
+async function signOut(event) {
   if (!supabase) return;
-  const button = document.getElementById('btn-signout');
+  const button = event.currentTarget;
   button.disabled = true;
   try {
     const { error } = await supabase.auth.signOut();
@@ -1235,7 +1441,9 @@ document.getElementById('btn-signout').addEventListener('click', async () => {
   } finally {
     button.disabled = false;
   }
-});
+}
+document.getElementById('btn-signout').addEventListener('click', signOut);
+document.querySelectorAll('[data-workspace-signout]').forEach(button => button.addEventListener('click', signOut));
 document.getElementById('settings-reset-password').addEventListener('click', async event => {
   const status = document.getElementById('settings-status');
   status.className = 'auth-status';
@@ -1249,7 +1457,7 @@ document.getElementById('settings-reset-password').addEventListener('click', asy
   setBusy(button, true, 'Sending reset link…');
   try {
     const { error } = await supabase.auth.resetPasswordForEmail(currentSession.user.email, {
-      redirectTo: window.location.origin + window.location.pathname + '#account'
+      redirectTo: window.location.origin + window.location.pathname + '#recover'
     });
     if (error) throw error;
     status.className = 'auth-status success';
