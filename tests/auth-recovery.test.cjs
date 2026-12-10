@@ -13,9 +13,9 @@ function createHarness() {
     if (!elements.has(id)) {
       elements.set(id, {
         id, style: {}, dataset: {}, value: '', textContent: '', className: '',
-        disabled: false, listeners: {},
+        disabled: false, listeners: {}, attributes: {},
         classList: { add() {}, remove() {}, toggle() { return false; } },
-        setAttribute() {},
+        setAttribute(name, value) { this.attributes[name] = value; },
         addEventListener(type, listener) { this.listeners[type] = listener; },
         reset() {}
       });
@@ -90,4 +90,22 @@ test('sign-out errors are visible in the signed-in account view', async () => {
   app.notify('SIGNED_IN', { user: { email: 'user@example.test' } });
   await app.element('btn-signout').listeners.click();
   assert.equal(app.element('dashboard-status').textContent, 'Sign-out failed');
+});
+
+test('authentication buttons expose and clear their loading state', async () => {
+  const app = createHarness();
+  await new Promise(resolve => setImmediate(resolve));
+  let finish;
+  app.client.auth.signInWithPassword = () => new Promise(resolve => { finish = resolve; });
+  const button = app.element('si-submit');
+  const submission = app.element('signin-form').listeners.submit({ preventDefault() {} });
+  assert.equal(button.disabled, true);
+  assert.equal(button.dataset.busy, 'true');
+  assert.equal(button.attributes['aria-busy'], 'true');
+  finish({ error: null });
+  await submission;
+  assert.equal(button.disabled, false);
+  assert.equal(button.dataset.busy, 'false');
+  assert.equal(button.attributes['aria-busy'], 'false');
+  assert.equal(button.textContent, 'si-submit');
 });
