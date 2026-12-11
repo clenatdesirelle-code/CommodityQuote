@@ -765,6 +765,76 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
   .friction-card, .buyer-tool, #home > section:not(#account) .info-card, #home > section:not(#account) .price-card, #home > section:not(#account) .feature { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
   .friction-card:hover, .buyer-tool:hover, #home > section:not(#account) .info-card:hover, #home > section:not(#account) .price-card:hover, #home > section:not(#account) .feature:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: 0 12px 40px #0002; }
 }
+
+/* —— Visible motion + light bands (Sustaain-inspired rhythm, CQ colors) —— */
+.section-light {
+  background: var(--warm-white, #F7F8F5);
+  color: #1a2433;
+  border-bottom: 1px solid #d9e0e8;
+}
+.section-light h2, .section-light h3 { color: #122033 }
+.section-light p, .section-light .section-heading p { color: #4a5a6e }
+.section-light .eyebrow { color: #087f9d }
+.section-light .info-card, .section-light .step, .section-light .feature {
+  background: #fff; border-color: #d5dde8; color: #1a2433;
+  box-shadow: 0 8px 28px #0b1a2a0d;
+}
+.section-light .info-card p, .section-light .step p { color: #4a5a6e }
+.section-gold-accent { border-top: 3px solid var(--gold, #C89532) }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.is-visible { opacity: 1; transform: none }
+  .reveal-d1 { transition-delay: .1s }
+  .reveal-d2 { transition-delay: .2s }
+  .reveal-d3 { transition-delay: .3s }
+  .reveal-d4 { transition-delay: .4s }
+
+  @keyframes heroRise {
+    from { opacity: 0; transform: translateY(24px) }
+    to { opacity: 1; transform: none }
+  }
+  .hero-intro > * {
+    animation: heroRise .75s cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero-intro > *:nth-child(1) { animation-delay: .05s }
+  .hero-intro > *:nth-child(2) { animation-delay: .12s }
+  .hero-intro > *:nth-child(3) { animation-delay: .2s }
+  .hero-intro > *:nth-child(4) { animation-delay: .28s }
+  .hero-intro > *:nth-child(5) { animation-delay: .36s }
+  .hero-preview-wrap, .preview {
+    animation: heroRise .9s cubic-bezier(.22,1,.36,1) .25s both;
+  }
+
+  #home > section:not(#account) .button {
+    transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  #home > section:not(#account) .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #0005 }
+  #home > section:not(#account) .button.primary {
+    background: linear-gradient(135deg, #35BFE5, #3988D6);
+    color: #041525;
+  }
+  #home > section:not(#account) .button.primary:hover { filter: brightness(1.06) }
+  .button.demo {
+    background: #C89532; color: #1a1408; border-color: transparent;
+  }
+  .button.demo:hover { background: #dbab4a; color: #1a1408 }
+
+  #home > section:not(#account) .info-card, #home > section:not(#account) .price-card, #home > section:not(#account) .step, #home > section:not(#account) .feature {
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  #home > section:not(#account) .info-card:hover, #home > section:not(#account) .price-card:hover, #home > section:not(#account) .step:hover, #home > section:not(#account) .feature:hover {
+    transform: translateY(-4px);
+    border-color: #35BFE5;
+    box-shadow: 0 16px 40px #0005;
+  }
+}
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px }
+
 </style>
 </head>
 <body>
@@ -776,6 +846,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </nav>
     <div class="nav-actions">
       <div id="auth-state"><a class="button secondary small" href="#login">Log in</a><a class="button primary small" href="#signup" data-auth-target="signup">Start Free</a></div>
+      <a class="button demo small" href="https://calendly.com/business-caafral/30min" target="_blank" rel="noopener noreferrer">Book a demo</a>
       <a class="button secondary small auth-back" id="auth-back" href="#home">Back to site</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
@@ -791,7 +862,9 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
         <p class="hero-copy">Pricing, quality, specs, certificates, freight, payment terms — the same drag for cocoa, rice, energy and metals.</p>
         <p class="hero-support">CommodityQuote structures supplier quotations in one workspace so buyers stop waiting and start deciding.</p>
         <div class="sector-pills" aria-label="Commodity sectors"><span class="sector-pill agriculture">Agriculture</span><span class="sector-pill energy">Energy</span><span class="sector-pill metals">Metals</span></div>
-        <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#demo">See the demo</a></div>
+        <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#demo">See the demo</a>
+          <a class="button demo" href="https://calendly.com/business-caafral/30min" target="_blank" rel="noopener noreferrer">Book a demo</a>
+        </div>
       </div>
       <div class="preview" aria-label="Illustrative Supplier Price Audit interface preview">
         <div class="preview-top"><span class="preview-top-title"><span class="preview-dot" aria-hidden="true"></span> CommodityQuote / Workspace</span><span class="preview-label">Illustrative interface</span></div>
@@ -812,7 +885,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="buyer-friction">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">The buyer problem</p><h2>A quote is more than a price.</h2><p>“When I buy coffee, the process of getting a quote drags on. Pricing, quality, specifications, certificates — then authenticity, freight, details, payment terms (letter of credit). That’s the problem.”</p><p>The same back and forth affects cocoa, rice, energy and metals.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">The buyer problem</p><h2>A quote is more than a price.</h2><p>“When I buy coffee, the process of getting a quote drags on. Pricing, quality, specifications, certificates — then authenticity, freight, details, payment terms (letter of credit). That’s the problem.”</p><p>The same back and forth affects cocoa, rice, energy and metals.</p></div>
       <div class="friction-grid">
         <article class="friction-card reveal"><h3>Price</h3><p>Quotes arrive in different units and currencies.</p></article>
         <article class="friction-card reveal reveal-delay-1"><h3>Specs</h3><p>Quality and grade details need checking.</p></article>
@@ -826,7 +899,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="demo">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Explore the product</p><h2>See a quotation become a structured comparison.</h2><p>Adjust the sample details to see how consistent units, comparable quotes and review flags fit together.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Explore the product</p><h2>See a quotation become a structured comparison.</h2><p>Adjust the sample details to see how consistent units, comparable quotes and review flags fit together.</p></div>
       <div class="demo-wrap" id="demo-wrap" data-sector="metals">
         <div class="demo-topbar"><strong>Supplier Price Audit · guided sample</strong><span class="demo-tag">Illustrative only · not live market data · not charged</span></div>
         <div class="demo-stages" aria-label="Demonstration workflow"><span class="active" aria-current="step">01 Input</span><span>02 Normalize</span><span>03 Compare</span><span>04 Review</span><span>05 Result</span></div>
@@ -872,7 +945,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="buyer-tools">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Buyer tools</p><h2>Bring each piece into focus.</h2><p>Explore the tools free. Analysis is pending backend integration.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Buyer tools</p><h2>Bring each piece into focus.</h2><p>Explore the tools free. Analysis is pending backend integration.</p></div>
       <div class="buyer-tools-grid">
         <a class="buyer-tool" href="#signup" data-public-tool="price-compare"><strong>Price Comparison</strong><span>Preview free · 1 credit if successful</span></a>
         <a class="buyer-tool" href="#signup" data-public-tool="spec-check"><strong>Specification Checker</strong><span>Preview free · 1 credit if successful</span></a>
@@ -886,7 +959,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="problem">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Across commodity trade</p><h2>One intelligence layer. Three sectors.</h2><p>Bring product specifications, units, quotation context and trade records into a consistent structure.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Across commodity trade</p><h2>One intelligence layer. Three sectors.</h2><p>Bring product specifications, units, quotation context and trade records into a consistent structure.</p></div>
       <div class="sector-grid">
         <article class="sector-card"><span class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-7-7-12 5 0 9 2 11 6M12 21c0-6 3-10 8-13 1 7-2 12-8 13Z"/></svg></span><p class="sector-label">AGRICULTURE</p><h3>From origin to grade.</h3><p>Capture origin, variety, grade, packaging and delivery details alongside each quotation.</p><div class="sector-items">Green coffee · Cocoa · Grains</div></article>
         <article class="sector-card"><span class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8c0-2 2-3 6-3s6 1 6 3-2 3-6 4-6 2-6 4 2 3 6 3 6-1 6-3"/></svg></span><p class="sector-label">ENERGY</p><h3>Make terms comparable.</h3><p>Organize product, quantity, unit, currency and delivery terms for energy quotations.</p><div class="sector-items">Oil · Gas · Energy commodities</div></article>
@@ -918,7 +991,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="platform">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">The platform</p><h2>From scattered inputs to decision-ready records.</h2><p>One connected workflow for commodity information and supplier quotations.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">The platform</p><h2>From scattered inputs to decision-ready records.</h2><p>One connected workflow for commodity information and supplier quotations.</p></div>
       <div class="steps">
         <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg></span><span class="step-number">01</span><h3>Collect</h3><p>Organize market information and supplier quotations.</p></article>
         <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M8 5v4M15 10v4M10 15v4"/></svg></span><span class="step-number">02</span><h3>Normalize</h3><p>Structure commodities, grades, units and currencies.</p></article>
@@ -931,14 +1004,14 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="supplier-matching">
     <div class="container problem-grid">
-      <div class="section-heading"><p class="eyebrow">Supplier Matching</p><h2>Compare the details that matter.</h2><p>Bring commodity, origin, delivery terms and currency into a structured supplier comparison.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Supplier Matching</p><h2>Compare the details that matter.</h2><p>Bring commodity, origin, delivery terms and currency into a structured supplier comparison.</p></div>
       <div class="info-card"><h3>From criteria to a clearer shortlist</h3><p>Explore a sample comparison in the workspace. Matching uses illustrative suppliers only; no live supplier network is connected.</p><div class="workspace-actions"><a class="button secondary" href="#login">Explore Supplier Matching</a></div></div>
     </div>
   </section>
 
   <section class="section" id="trade-workspace">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Trade Workspace</p><h2>Keep the commercial context together.</h2><p>Bring cases, counterparties, documents and readiness checks into one shared view.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Trade Workspace</p><h2>Keep the commercial context together.</h2><p>Bring cases, counterparties, documents and readiness checks into one shared view.</p></div>
       <div class="steps">
         <article class="step"><span class="badge">Product direction</span><h3>Cases &amp; counterparties</h3><p>Bring transactions and the parties involved into a shared context.</p></article>
         <article class="step"><span class="badge">Product direction</span><h3>Documents &amp; evidence</h3><p>Organize supporting records alongside the relevant trade case.</p></article>
@@ -955,7 +1028,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="data">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Data structure</p><h2>Context makes a quote useful.</h2><p>Structured records can capture more than a number: they preserve the units, source and timing needed to interpret it.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Data structure</p><h2>Context makes a quote useful.</h2><p>Structured records can capture more than a number: they preserve the units, source and timing needed to interpret it.</p></div>
       <div class="schema-grid">
         <article class="info-card"><span class="badge">Illustrative schema</span><h3>Commodity reference fields</h3><dl class="schema-list"><div><dt>Commodity</dt><dd>Instrument or product identifier</dd></div><div><dt>Specification</dt><dd>Grade and relevant product characteristics</dd></div><div><dt>Value &amp; unit</dt><dd>Price, currency and measurement unit</dd></div><div><dt>Source &amp; time</dt><dd>Source identifier and observation timestamp</dd></div><div><dt>Quality</dt><dd>Flags and limitations for interpretation</dd></div></dl></article>
         <article class="info-card"><span class="badge">Simulated examples</span><h3>Sample commodity references</h3><p>Illustrative values only — not live data, executable quotations, or a connected feed.</p><div class="workspace-table-wrap"><table class="workspace-table" style="min-width:0"><thead><tr><th>Instrument</th><th>Sample value</th><th>Unit</th></tr></thead><tbody><tr><td>Gold</td><td>2,341.60</td><td>USD / troy oz</td></tr><tr><td>WTI crude</td><td>78.34</td><td>USD / bbl</td></tr><tr><td>Wheat</td><td>562.25</td><td>USc / bu</td></tr></tbody></table></div><p class="table-note">Source: simulated · Timestamp: not applicable · Quality: demo</p></article>
@@ -963,9 +1036,9 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </div>
   </section>
 
-  <section class="section" id="pricing">
+  <section class="section section-light" id="pricing">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>Explore free. A successful standalone analysis or full Supplier Price Audit costs 1 credit total; failures cost 0. One wallet for all tools, once connected.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>Explore free. A successful standalone analysis or full Supplier Price Audit costs 1 credit total; failures cost 0. One wallet for all tools, once connected.</p></div>
       <div class="pricing-grid">
         <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">Free account access · 5 credits when eligible</p><a class="button secondary" href="#signup" data-auth-target="signup">Create free account</a></article>
         <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">One-time payment · $0.25 per credit</p><a class="button primary" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></article>
@@ -986,7 +1059,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="api">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Business integrations</p><h2>Built to connect to your trade workflows.</h2><p>Discuss integration requirements for your internal systems and commodity workflows.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Business integrations</p><h2>Built to connect to your trade workflows.</h2><p>Discuss integration requirements for your internal systems and commodity workflows.</p></div>
       <div class="api-grid">
         <article class="info-card"><h3>API access</h3><p>API key management and API services need to be configured before this application can issue credentials or serve integrations.</p><a class="button secondary small" href="#login">View integration status</a></article>
         <article class="info-card"><h3>Enterprise workflows</h3><p>Explore organization access, document workflows and custom integration requirements with your CAAFRAL LLC representative.</p><a class="button secondary small" href="#contact">Contact details</a></article>
@@ -994,16 +1067,21 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </div>
   </section>
 
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">Contact</p><h2>Talk about your trade workflow.</h2><p>For enterprise or integration inquiries, contact your CAAFRAL LLC representative.</p></div>
-      <a class="button secondary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact CAAFRAL on LinkedIn</a>
+  <section class="section section-light section-gold-accent" id="contact">
+    <div class="container reveal">
+      <div class="section-heading reveal"><p class="eyebrow">Contact</p><h2>Talk about your trade workflow.</h2><p>Book a 30-minute demo or email the CAAFRAL team. We help buyers structure quotes across coffee, cocoa, rice, energy and metals.</p></div>
+      <div class="contact-actions">
+        <a class="button demo" href="https://calendly.com/business-caafral/30min" target="_blank" rel="noopener noreferrer">Book a demo</a>
+        <a class="button primary" href="mailto:contact@caafral.com">contact@caafral.com</a>
+        <a class="button secondary" href="mailto:business@caafral.com">business@caafral.com</a>
+        <a class="button secondary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="account">
     <div class="container">
-      <div class="section-heading" id="account-heading" style="text-align:center;margin-inline:auto"><p class="eyebrow">Account</p><h2 id="account-title">Log in to CommodityQuote</h2><p>Access your CommodityQuote workspace.</p></div>
+      <div class="section-heading reveal" id="account-heading" style="text-align:center;margin-inline:auto"><p class="eyebrow">Account</p><h2 id="account-title">Log in to CommodityQuote</h2><p>Access your CommodityQuote workspace.</p></div>
       <div class="auth-wrap" id="auth-forms">
         <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Account options"><button type="button" class="auth-tab active" data-tab="signin" role="tab" aria-selected="true">Log in</button><button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Create account</button></div>
 
@@ -1773,6 +1851,20 @@ if (window.IntersectionObserver && window.matchMedia && window.matchMedia('(pref
   document.querySelectorAll('#buyer-friction .reveal').forEach(element => observer.observe(element));
   document.documentElement.classList.add('motion-ready');
 }
+
+(function(){
+  const nodes = document.querySelectorAll('.reveal');
+  if (!nodes.length) return;
+  if (typeof IntersectionObserver === 'undefined') {
+    nodes.forEach(n => n.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  nodes.forEach(n => io.observe(n));
+})();
+
 </script>
 </body>
 </html>
