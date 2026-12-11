@@ -891,15 +891,21 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </div>
   </section>
 
+  <section class="section" id="buyer-problem">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Built for buyers</p><h2>Bring the quote process together.</h2><p>Buying coffee, cocoa, rice, energy or metals can mean endless back and forth on pricing, quality, specifications, certificates, authenticity, freight and payment terms, including letters of credit. CommodityQuote organizes the missing pieces in one workspace so buyers spend less time waiting.</p></div>
+    </div>
+  </section>
+
   <section class="section" id="pricing">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>1 successful Supplier Price Audit = 1 credit. One-time packs, not subscriptions.</p></div>
+      <div class="section-heading"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>Explore free. A successful standalone analysis or full Supplier Price Audit costs 1 credit total; failures cost 0. One wallet for all tools, once connected.</p></div>
       <div class="pricing-grid">
         <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">Free account access · 5 credits when eligible</p><a class="button secondary" href="#signup" data-auth-target="signup">Create free account</a></article>
         <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">One-time payment · $0.25 per credit</p><a class="button primary" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></article>
         <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">One-time payment · $0.15 per credit</p><a class="button primary" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer" data-plan="growth">Buy Growth — Sandbox</a></article>
       </div>
-      <p class="pricing-note">Stripe checkout opens in test mode. This site does not associate a purchase with an account or organization, confirm payment, or allocate credits.</p>
+      <p class="pricing-note">Start with 5 free credits when available, then buy 20 for $5. Stripe checkout is in test mode. Credit balances, allocation and payment fulfillment require a backend and verified webhook; a redirect does not add credits.</p>
       <div class="project-pricing" aria-labelledby="project-pricing-heading">
         <div class="project-pricing-heading"><p class="eyebrow">Separate from audit credits</p><h3 id="project-pricing-heading">Project-Based Services</h3><p>Fixed-scope services are quoted per project and do not include or allocate audit credits.</p></div>
         <div class="project-pricing-grid">
@@ -953,59 +959,161 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
       </div>
       <div id="auth-dashboard" style="display:none">
         <div class="account-card workspace">
-          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p><p id="dash-company" class="workspace-balance"></p><p class="workspace-balance">Balance unavailable</p></div><div class="workspace-head-actions"><button type="button" class="button secondary small" data-workspace-link="settings">Account settings</button><button type="button" class="button primary small" data-workspace-link="billing">Buy credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
+          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p><p id="dash-company" class="workspace-balance"></p><p class="workspace-balance">Credit balance unavailable · wallet not connected</p></div><div class="workspace-head-actions"><button type="button" class="button secondary small" data-workspace-link="settings">Account settings</button><button type="button" class="button primary small" data-workspace-link="billing">Buy Credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
           <div class="workspace-body">
             <nav class="workspace-nav" aria-label="Workspace">
               <span class="brand workspace-brand"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</span>
               <button type="button" class="active" data-workspace="overview" aria-controls="workspace-overview" aria-current="page">Overview</button>
+              <button type="button" data-workspace="price-compare" aria-controls="workspace-price-compare">Price Comparison</button>
+              <button type="button" data-workspace="spec-check" aria-controls="workspace-spec-check">Specification Checker</button>
+              <button type="button" data-workspace="doc-review" aria-controls="workspace-doc-review">Document Review</button>
+              <button type="button" data-workspace="supplier-review" aria-controls="workspace-supplier-review">Supplier Review</button>
+              <button type="button" data-workspace="landed-cost" aria-controls="workspace-landed-cost">Landed Cost</button>
+              <button type="button" data-workspace="trade-terms" aria-controls="workspace-trade-terms">Trade Terms</button>
+              <button type="button" data-workspace="decision" aria-controls="workspace-decision">Decision Report</button>
               <button type="button" data-workspace="new-audit" aria-controls="workspace-new-audit">Supplier Price Audit</button>
               <button type="button" data-workspace="matching" aria-controls="workspace-matching">Supplier Matching</button>
               <button type="button" data-workspace="history" aria-controls="workspace-history">Audit History</button>
               <button type="button" data-workspace="trade" aria-controls="workspace-trade">Trade Workspace</button>
+              <button type="button" data-workspace="billing" aria-controls="workspace-billing">Credits &amp; Pricing</button>
+              <button type="button" data-workspace="projects" aria-controls="workspace-projects">Project Services</button>
               <button type="button" data-workspace="api" aria-controls="workspace-api">API</button>
-              <button type="button" data-workspace="billing" aria-controls="workspace-billing">Credits &amp; Billing</button>
               <button type="button" data-workspace="settings" aria-controls="workspace-settings">Account / Settings</button>
               <button type="button" class="workspace-signout" data-workspace-signout>Sign out</button>
             </nav>
             <div class="workspace-main">
               <div class="auth-status" id="dashboard-status" role="status"></div>
               <section class="workspace-panel" id="workspace-overview">
-                <h3>Welcome to your workspace</h3><p>Signed in as <span id="overview-email">—</span></p>
+                <h3>Welcome to your buyer workspace</h3><p>Signed in as <span id="overview-email">—</span></p>
+                <p>Bring pricing, specifications, certificates, freight and payment terms together instead of waiting through endless quote follow-ups. Explore tools free; once connected, successful analyses use credits and you can buy more.</p>
                 <div class="workspace-cards">
                   <div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong><p>Credit balance is not connected on this page.</p></div>
                   <div class="workspace-card"><h4>Completed audits</h4><strong>History unavailable</strong><p>Audit records are not connected on this page.</p></div>
                   <div class="workspace-card"><h4>Organization</h4><strong id="overview-company">No linked organization</strong><p id="overview-org-note">Company profile text is not organization membership.</p></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" data-workspace-link="new-audit">New Supplier Price Audit</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button><button class="button secondary" type="button" data-workspace-link="history">View Audit History</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" data-workspace-link="price-compare">Explore buyer tools</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button><button class="button secondary" type="button" data-workspace-link="history">View Audit History</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-price-compare" hidden>
+                <h3>Price Comparison</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <p class="workspace-notice">Preview only: analysis and verified market references are not connected. No results or charges are produced.</p>
+                <div class="workspace-form">
+                  <div class="form-field"><label for="price-commodity">Commodity</label><input id="price-commodity"></div>
+                  <div class="form-field"><label for="price-origin">Country / origin</label><input id="price-origin"></div>
+                  <div class="form-field"><label for="price-quote">Quoted price</label><input id="price-quote" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="price-currency">Currency</label><input id="price-currency" placeholder="e.g. USD"></div>
+                  <div class="form-field"><label for="price-reference">Reference or second quote</label><input id="price-reference" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="price-unit">Price unit</label><input id="price-unit" placeholder="e.g. metric tonne"></div>
+                </div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-spec-check" hidden>
+                <h3>Specification Checker</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <p class="workspace-notice">Preview only: specification analysis is pending backend integration. No results or charges are produced.</p>
+                <div class="workspace-form">
+                  <div class="form-field"><label for="spec-commodity">Commodity</label><input id="spec-commodity"></div>
+                  <div class="form-field"><label for="spec-origin">Country / origin</label><input id="spec-origin"></div>
+                  <div class="form-field"><label for="spec-price">Quoted price</label><input id="spec-price" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="spec-currency">Currency</label><input id="spec-currency" placeholder="e.g. USD"></div>
+                  <div class="form-field"><label for="spec-required">Required grade / specification</label><input id="spec-required"></div>
+                  <div class="form-field"><label for="spec-offered">Offered grade / specification</label><input id="spec-offered"></div>
+                </div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-doc-review" hidden>
+                <h3>Document Review</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <p class="workspace-notice">Preview only: document upload, authenticity verification and review are not connected. No documents are submitted and no credits charged.</p>
+                <div class="workspace-form">
+                  <div class="form-field"><label for="doc-commodity">Commodity</label><input id="doc-commodity"></div>
+                  <div class="form-field"><label for="doc-origin">Country / origin</label><input id="doc-origin"></div>
+                  <div class="form-field"><label for="doc-price">Quoted price</label><input id="doc-price" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="doc-currency">Currency</label><input id="doc-currency" placeholder="e.g. USD"></div>
+                  <div class="form-field"><label for="doc-required">Required certificates / documents</label><input id="doc-required"></div>
+                  <div class="form-field"><label for="doc-provided">Documents listed by supplier</label><input id="doc-provided"></div>
+                </div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-supplier-review" hidden>
+                <h3>Supplier Review</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <p class="workspace-notice">Preview only: supplier verification and review are not connected. No results or charges are produced.</p>
+                <div class="workspace-form">
+                  <div class="form-field"><label for="supplier-commodity">Commodity</label><input id="supplier-commodity"></div>
+                  <div class="form-field"><label for="supplier-origin">Country / origin</label><input id="supplier-origin"></div>
+                  <div class="form-field"><label for="supplier-price">Quoted price</label><input id="supplier-price" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="supplier-currency">Currency</label><input id="supplier-currency" placeholder="e.g. USD"></div>
+                  <div class="form-field"><label for="supplier-name">Supplier name</label><input id="supplier-name"></div>
+                  <div class="form-field"><label for="supplier-evidence">Registration / evidence details</label><input id="supplier-evidence"></div>
+                </div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-landed-cost" hidden>
+                <h3>Landed Cost</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <p class="workspace-notice">Preview only: landed cost analysis is not connected. No results or charges are produced.</p>
+                <div class="workspace-form">
+                  <div class="form-field"><label for="landed-commodity">Commodity</label><input id="landed-commodity"></div>
+                  <div class="form-field"><label for="landed-origin">Country / origin</label><input id="landed-origin"></div>
+                  <div class="form-field"><label for="landed-price">Quoted price</label><input id="landed-price" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="landed-currency">Currency</label><input id="landed-currency" placeholder="e.g. USD"></div>
+                  <div class="form-field"><label for="landed-destination">Destination</label><input id="landed-destination"></div>
+                  <div class="form-field"><label for="landed-freight">Freight, insurance and duties</label><input id="landed-freight" placeholder="Costs and basis"></div>
+                </div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-trade-terms" hidden>
+                <h3>Trade Terms</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <p class="workspace-notice">Preview only: trade term analysis is not connected and is not legal advice. No results or charges are produced.</p>
+                <div class="workspace-form">
+                  <div class="form-field"><label for="terms-commodity">Commodity</label><input id="terms-commodity"></div>
+                  <div class="form-field"><label for="terms-origin">Country / origin</label><input id="terms-origin"></div>
+                  <div class="form-field"><label for="terms-price">Quoted price</label><input id="terms-price" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="terms-currency">Currency</label><input id="terms-currency" placeholder="e.g. USD"></div>
+                  <div class="form-field"><label for="terms-delivery">Delivery terms / Incoterm</label><input id="terms-delivery" placeholder="e.g. FOB"></div>
+                  <div class="form-field"><label for="terms-payment">Payment terms</label><input id="terms-payment" placeholder="e.g. letter of credit"></div>
+                </div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+              </section>
+              <section class="workspace-panel" id="workspace-decision" hidden>
+                <h3>Decision Report</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <p class="workspace-notice">Preview only: report generation and saved analysis are not connected. No report or charge is produced.</p>
+                <div class="workspace-form">
+                  <div class="form-field"><label for="decision-commodity">Commodity</label><input id="decision-commodity"></div>
+                  <div class="form-field"><label for="decision-origin">Country / origin</label><input id="decision-origin"></div>
+                  <div class="form-field"><label for="decision-price">Quoted price</label><input id="decision-price" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="decision-currency">Currency</label><input id="decision-currency" placeholder="e.g. USD"></div>
+                  <div class="form-field"><label for="decision-supplier">Supplier</label><input id="decision-supplier"></div>
+                  <div class="form-field"><label for="decision-criteria">Decision criteria / outstanding issues</label><input id="decision-criteria"></div>
+                </div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-new-audit" hidden>
-                <h3>Supplier Price Audit</h3><p>This audit costs 1 credit when successfully completed. Failed comparisons, missing references and technical failures should consume 0 credits.</p>
+                <h3>Supplier Price Audit</h3><p>Preview free. A successful full audit, including its modules, costs 1 credit total; failed analyses cost 0 credits.</p>
                 <div class="connection-state"><span class="connection-state-icon" aria-hidden="true">i</span><div><strong>Audit submission is not connected</strong><p>The fields below are a preview. No audit can be submitted or credits charged from this page.</p></div></div>
-                <form class="workspace-form" aria-label="Supplier Price Audit fields">
-                  <div class="form-field"><label for="audit-commodity">Commodity</label><input id="audit-commodity" placeholder="e.g. copper" disabled></div>
-                  <div class="form-field"><label for="audit-product">Product name</label><input id="audit-product" disabled></div>
-                  <div class="form-field"><label for="audit-grade">Grade / specification</label><input id="audit-grade" disabled></div>
-                  <div class="form-field"><label for="audit-price">Supplier quoted price</label><input id="audit-price" type="number" min="0" step="any" disabled></div>
-                  <div class="form-field"><label for="audit-currency">Currency</label><select id="audit-currency" disabled><option>Select currency</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
-                  <div class="form-field"><label for="audit-unit">Unit</label><select id="audit-unit" disabled><option>Select unit</option><option>Metric tonne</option><option>Pound</option><option>Barrel</option><option>Troy ounce</option><option>Bushel</option><option>MMBtu</option></select></div>
-                  <div class="form-field"><label for="audit-origin">Country of origin</label><input id="audit-origin" disabled></div>
-                  <div class="form-field"><label for="audit-location">Delivery location</label><input id="audit-location" disabled></div>
-                  <div class="form-field"><label for="audit-terms">Delivery terms</label><select id="audit-terms" disabled><option>Select terms</option><option>FOB</option><option>CIF</option><option>CFR</option><option>EXW</option></select></div>
-                  <div class="form-field"><label for="audit-date">Quotation date</label><input id="audit-date" type="date" disabled></div>
-                  <div><button type="button" class="button primary" disabled>Run audit</button></div>
-                </form>
+                <div class="workspace-form" role="group" aria-label="Supplier Price Audit fields">
+                  <div class="form-field"><label for="audit-commodity">Commodity</label><input id="audit-commodity" placeholder="e.g. copper"></div>
+                  <div class="form-field"><label for="audit-product">Product name</label><input id="audit-product"></div>
+                  <div class="form-field"><label for="audit-grade">Grade / specification</label><input id="audit-grade"></div>
+                  <div class="form-field"><label for="audit-price">Supplier quoted price</label><input id="audit-price" type="number" min="0" step="any"></div>
+                  <div class="form-field"><label for="audit-currency">Currency</label><select id="audit-currency"><option>Select currency</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+                  <div class="form-field"><label for="audit-unit">Unit</label><select id="audit-unit"><option>Select unit</option><option>Metric tonne</option><option>Pound</option><option>Barrel</option><option>Troy ounce</option><option>Bushel</option><option>MMBtu</option></select></div>
+                  <div class="form-field"><label for="audit-origin">Country of origin</label><input id="audit-origin"></div>
+                  <div class="form-field"><label for="audit-location">Delivery location</label><input id="audit-location"></div>
+                  <div class="form-field"><label for="audit-terms">Delivery terms</label><select id="audit-terms"><option>Select terms</option><option>FOB</option><option>CIF</option><option>CFR</option><option>EXW</option></select></div>
+                  <div class="form-field"><label for="audit-date">Quotation date</label><input id="audit-date" type="date"></div>
+                </div>
+                <div class="workspace-actions"><button type="button" class="button primary" disabled>Run analysis (pending)</button><button type="button" class="button secondary" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-matching" hidden>
-                <h3>Supplier Matching</h3><p>Compare sample suppliers against your commercial criteria.</p>
+                <h3>Supplier Matching</h3><p>Preview free · a successful standalone analysis costs 1 credit; failures cost 0. Live analysis is pending.</p>
                 <p class="workspace-notice">Demo only: suppliers, quotations and scores are illustrative; no live supplier network is connected.</p>
                 <form class="workspace-form" id="matching-form">
                   <div class="form-field"><label for="matching-commodity">Commodity</label><select id="matching-commodity"><option value="coffee">Coffee</option><option value="cocoa">Cocoa</option><option value="crude-oil">Crude Oil</option><option value="copper">Copper</option><option value="wheat">Wheat</option></select></div>
                   <div class="form-field"><label for="matching-origin">Preferred origin (optional)</label><input id="matching-origin" placeholder="e.g. Brazil"></div>
                   <div class="form-field"><label for="matching-terms">Delivery terms</label><select id="matching-terms"><option>FOB</option><option>CIF</option><option>CFR</option><option>EXW</option></select></div>
                   <div class="form-field"><label for="matching-currency">Currency</label><select id="matching-currency"><option>USD</option><option>EUR</option><option>GBP</option></select></div>
-                  <div><button type="submit" class="button primary">Run comparison</button></div>
+                  <div class="form-field"><label for="matching-price">Target price (optional)</label><input id="matching-price" type="number" min="0" step="any"></div>
+                  <div><button type="submit" class="button primary">Run free sample comparison</button></div>
                 </form>
-                <p class="matching-note">Scores show the share of selected criteria matched; prices are sample values and are not converted.</p>
+                <div class="workspace-actions"><button type="button" class="button primary" disabled>Run analysis (pending)</button><button type="button" class="button secondary" data-workspace-link="billing">Buy Credits</button></div>
+                <p class="matching-note">Scores show the share of selected criteria matched; prices are sample values and are not converted. Target price is for preview only and is not included in the sample score.</p>
                 <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Supplier</th><th>Origin</th><th>Quoted</th><th>Terms</th><th>Match score</th><th>Notes</th></tr></thead><tbody id="matching-results"><tr><td colspan="6">Choose criteria and run a demo comparison.</td></tr></tbody></table></div>
               </section>
               <section class="workspace-panel" id="workspace-history" hidden>
@@ -1018,7 +1126,8 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                 <p class="trade-footnote">The public Trade Workspace preview is illustrative. Readiness checks are not legal or regulatory certification.</p>
               </section>
               <section class="workspace-panel" id="workspace-billing" hidden>
-                <h3>Credits &amp; Billing</h3><p>1 successful Supplier Price Audit = 1 credit. One-time packs, not subscriptions.</p>
+                <h3>Credits &amp; Pricing</h3><p>One wallet for all tools when connected. A successful standalone analysis costs 1 credit; a full Supplier Price Audit including modules costs 1 credit total. Failed analyses cost 0.</p>
+                <p class="workspace-notice">Balance and insufficient-credit checks are not connected. Credit allocation, payment confirmation and fulfillment require a backend and verified webhook; returning from Stripe does not add credits. Checkout is in test mode.</p>
                 <div class="workspace-cards billing-balances"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Balance unavailable</strong></div></div>
                 <section class="billing-section" aria-labelledby="billing-credit-heading">
                 <h4 class="workspace-section-label" id="billing-credit-heading">Credit Packs</h4>
@@ -1028,17 +1137,18 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="workspace-card"><h4>Growth · one-time</h4><strong>$15</strong><p>100 credits</p><a class="button primary small" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer" data-plan="growth">Buy Growth — Sandbox</a></div>
                 </div>
                 </section>
-                <section class="billing-section" aria-labelledby="billing-project-heading">
-                <h4 class="workspace-section-label" id="billing-project-heading">Project-Based Services</h4><p>One-time project purchases are separate from audit credits.</p>
+                <section class="billing-section" aria-labelledby="billing-history-heading">
+                <h4 class="workspace-section-label" id="billing-history-heading">Transaction history</h4><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th></tr></thead><tbody><tr><td colspan="4">Transaction history is not connected on this page.</td></tr></tbody></table></div>
+                </section>
+              </section>
+              <section class="workspace-panel" id="workspace-projects" hidden>
+                <h3>Project Services</h3><p>One-time project purchases are separate from credits and do not add to the wallet.</p>
                 <div class="workspace-prices project-workspace-prices">
                   <div class="workspace-card"><h4>Standard Project</h4><strong>$300 per project</strong><p>One-time project service.</p><a class="button secondary small" href="https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03" target="_blank" rel="noopener noreferrer">Buy Standard Project</a></div>
                   <div class="workspace-card"><h4>Advanced Project</h4><strong>$500 per project</strong><p>One-time project service.</p><a class="button secondary small" href="https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04" target="_blank" rel="noopener noreferrer">Buy Advanced Project</a></div>
                   <div class="workspace-card"><h4>Custom / Enterprise</h4><strong>Custom pricing</strong><p>Scope and requirements discussed separately.</p><a class="button primary small" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact Sales</a></div>
                 </div>
-                </section>
-                <section class="billing-section" aria-labelledby="billing-history-heading">
-                <h4 class="workspace-section-label" id="billing-history-heading">Transaction history</h4><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th></tr></thead><tbody><tr><td colspan="4">Transaction history is not connected on this page.</td></tr></tbody></table></div>
-                </section>
+                <p class="workspace-notice">Project checkout is in test mode. This site does not record project fulfillment.</p>
               </section>
               <section class="workspace-panel" id="workspace-api" hidden>
                 <h3>API</h3><p>Connect commodity workflows to your internal systems.</p><div class="connection-state"><span class="connection-state-icon" aria-hidden="true">i</span><div><strong>API access status: not connected</strong><p>API documentation and key management are not available in this page. Contact your CAAFRAL LLC representative to request access. No keys are generated here.</p></div></div>
@@ -1061,7 +1171,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
       <div class="faq-list">
         <div class="faq-item"><button type="button" aria-expanded="false">What does CommodityQuote do? <span>+</span></button><div class="faq-answer"><p>CommodityQuote structures commodity information, supplier quotations and trade context across agriculture, energy and metals.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Is the product demonstration live market data? <span>+</span></button><div class="faq-answer"><p>No. The interactive comparison uses illustrative sample values in your browser. It is not a market feed, saved audit or operational audit service.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">How does credit pricing work? <span>+</span></button><div class="faq-answer"><p>The listed pricing model is one credit per successful Supplier Price Audit. Audit processing and credit deduction are not implemented in this site, so the model is not enforced here.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">How does credit pricing work? <span>+</span></button><div class="faq-answer"><p>Exploring is free. The proposed model is one credit per successful standalone analysis or full Supplier Price Audit including modules, and zero for failures. Processing and credit deduction are not implemented in this site, so the model is not enforced here.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Are the Starter and Growth packs subscriptions? <span>+</span></button><div class="faq-answer"><p>No. They are one-time Stripe test-mode payment links. This site does not associate a purchase with the signed-in user or organization, confirm completed payments, or automatically allocate credits; its repository contains no payment webhook or fulfillment handler.</p></div></div>
         <div class="faq-item"><button type="button" aria-expanded="false">Can I connect CommodityQuote to my systems? <span>+</span></button><div class="faq-answer"><p>API key management and API services are not configured in this application. Contact your CAAFRAL LLC representative about integration requirements.</p></div></div>
       </div>

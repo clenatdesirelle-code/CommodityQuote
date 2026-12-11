@@ -78,7 +78,7 @@ function createHarness(initialSession = null) {
 test('workspace navigation and quick actions select one panel at a time', async () => {
   const app = createHarness();
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(app.names, ['overview', 'new-audit', 'matching', 'history', 'trade', 'api', 'billing', 'settings']);
+  assert.deepEqual(app.names, ['overview', 'price-compare', 'spec-check', 'doc-review', 'supplier-review', 'landed-cost', 'trade-terms', 'decision', 'new-audit', 'matching', 'history', 'trade', 'billing', 'projects', 'api', 'settings']);
   app.notify('SIGNED_IN', { user: { email: 'user@example.test' } });
   assert.equal(app.element('home').classList.contains('app-mode'), true);
   assert.equal(app.element('site-header').style.display, 'none');
@@ -92,6 +92,26 @@ test('workspace navigation and quick actions select one panel at a time', async 
   app.quickAction.listeners.click();
   assert.deepEqual(app.panels.filter(panel => !panel.hidden).map(panel => panel.id), ['workspace-history']);
   assert.equal(app.element('settings-email').textContent, 'user@example.test');
+});
+
+test('buyer tool previews expose the cost and purchase path without enabling pending analyses', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for (const name of ['price-compare', 'spec-check', 'doc-review', 'supplier-review', 'landed-cost', 'trade-terms', 'decision', 'new-audit', 'matching']) {
+    const start = html.indexOf(`id="workspace-${name}"`);
+    const end = html.indexOf('<section class="workspace-panel"', start);
+    const panel = html.slice(start, end);
+    assert.match(panel, /1 credit/);
+    assert.match(panel, /Preview|preview/);
+    assert.match(panel, /data-workspace-link="billing">Buy Credits/);
+    assert.match(panel, /<button[^>]*disabled[^>]*>Run analysis \(pending\)<\/button>/);
+    assert.match(panel, /Commodity/);
+    assert.match(panel, /origin/i);
+    assert.match(panel, /price/i);
+    assert.match(panel, /Currency/);
+  }
+  assert.match(html, /full audit, including its modules, costs 1 credit total/);
+  assert.match(html, /insufficient-credit checks are not connected/);
+  assert.match(html, /returning from Stripe does not add credits/);
 });
 
 test('sign-out clears the account and returns navigation to overview', async () => {
