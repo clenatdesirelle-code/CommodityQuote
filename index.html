@@ -3,27 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1424">
+<meta name="theme-color" content="#101C32">
 <title>CommodityQuote — Commodity trade intelligence</title>
 <meta name="description" content="Turn commodity trade data into structured intelligence. Review supplier quotations through a structured Supplier Price Audit workflow.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CommodityQuote — Commodity trade intelligence">
 <meta property="og:description" content="Turn commodity trade data into structured intelligence.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b1424'/><path d='M25 50h50M50 25v50' stroke='%2348c8f5' stroke-width='12'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23101C32'/><path d='M25 50h50M50 25v50' stroke='%2335BFE5' stroke-width='12'/></svg>">
+<script>
+(() => {
+  const routes = ['account', 'login', 'signup', 'forgot', 'recover'];
+  const sync = () => document.documentElement.classList.toggle('auth-route-pending', routes.includes(location.hash.slice(1)));
+  sync();
+  window.addEventListener('hashchange', sync);
+})();
+</script>
 <style>
 :root {
   color-scheme: dark;
-  --bg: #0b1424;
-  --surface: #111e32;
-  --surface-light: #17263d;
-  --line: #273750;
+  --bg: #101C32;
+  --surface: #172B46;
+  --surface-light: #203a59;
+  --line: #2a3d5c;
   --text: #f4f7fb;
   --muted: #a7b5c8;
-  --blue: #48c8f5;
+  --soft: #E8EDF2;
+  --blue: #3988D6;
+  --cyan: #35BFE5;
+  --gold: #C89532;
+  --agri: #27866E;
+  --copper: #B96F43;
+  --agri-light: #E4F2EC;
+  --energy-light: #FBF1D9;
+  --metals-light: #F5E9E1;
+  --warm-white: #F7F8F5;
+  --charcoal: #263746;
   --blue-dark: #062437;
-  --green: #8ce2b0;
-  --amber: #f4cb75;
+  --green: #27866E;
+  --amber: #C89532;
   --max: 1160px;
   --radius: 14px;
 }
@@ -186,6 +204,107 @@ button,a,input,textarea { outline-offset: 3px }
 .legal details { margin-top: 10px }
 .legal summary { color: #c4d0df; cursor: pointer }
 .legal p { margin-top: 9px }
+
+/* Visual system */
+:root { --max: 1200px; --radius: 16px }
+body { background: #091525; -webkit-font-smoothing: antialiased }
+::selection { color: #061827; background: #84def7 }
+.site-header { background: #091525ed; border-color: #20344c }
+.brand-mark { background: linear-gradient(145deg,#12618a,#102a42); border-color: #3982a1; box-shadow: inset 0 1px #ffffff25 }
+.nav a,.footer a { transition: color .2s ease }
+.button { cursor: pointer; gap: 8px; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease }
+.button.primary { background: linear-gradient(135deg,#62dcf8,#38b9ec); box-shadow: 0 8px 24px #10a4e52b }
+.button:not(:disabled):hover { transform: translateY(-2px) }
+.button:not(:disabled):active { transform: translateY(0) }
+.button:disabled { cursor: not-allowed; box-shadow: none }
+.button[data-busy="true"]::before { content: ""; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.hero { padding: 100px 0 96px; background: radial-gradient(ellipse at 82% 35%,#143a59 0,transparent 42%), linear-gradient(145deg,#091525,#0c1d32); border-color: #20344c }
+.hero:after { content: ""; position: absolute; inset: 0; opacity: .14; background-image: linear-gradient(#73c7e21c 1px,transparent 1px),linear-gradient(90deg,#73c7e21c 1px,transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg,transparent 30%,#000); pointer-events: none }
+.hero-grid { z-index: 1; grid-template-columns: 1fr 1fr; gap: 64px }
+.hero h1 { max-width: 650px; letter-spacing: -.055em }
+.hero-copy { color: #d3deea }
+.hero-support strong { color: #eaf5fb }
+.preview { position: relative; padding: 0; overflow: hidden; border-color: #3a5874; background: #0c192b; box-shadow: 0 32px 90px #020a15a6,0 0 0 8px #ffffff08 }
+.preview-top { padding: 15px 18px; background: #12253c }
+.preview-top-title { display: flex; align-items: center; gap: 9px }
+.preview-dot { width: 8px; height: 8px; border-radius: 50%; background: #58d1f5; box-shadow: 0 0 12px #58d1f5 }
+.preview-content { padding: 18px }
+.preview-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px }
+.preview-toolbar strong { font-size: .9rem }
+.preview-toolbar span { color: #b1c0d0; font-size: .7rem }
+.preview-field { background: #102238; border-color: #29415b }
+.preview-result { background: linear-gradient(120deg,#15364d,#10283c); border-color: #315975 }
+.preview-result strong { color: #eaf8ff }
+.preview-caption { color: #b1c0d0 }
+.section { padding: 94px 0; border-color: #20344c }
+.section-heading { margin-bottom: 36px }
+.section-heading h2 { letter-spacing: -.045em }
+.section-heading p:not(.eyebrow) { line-height: 1.7 }
+#problem,#use-case,#data,#history,#contact,#faq { color-scheme: light; color: #11253a; background: #f4f7fa; border-color: #dde6ed; --surface: #fff; --surface-light: #eef4f7; --line: #dbe5ed; --text: #12283e; --muted: #52677b; --blue: #087da7 }
+#problem .info-card,#use-case .use-case,#data .info-card,#history .info-card { box-shadow: 0 14px 40px #173a5510 }
+.step,.feature,.use-case,.price-card,.info-card { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease }
+.step:hover,.feature:hover,.use-case:hover,.price-card:hover,.info-card:hover { transform: translateY(-3px); border-color: #5aa8c2 }
+.steps { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px }
+#trade-workspace .steps { grid-template-columns: repeat(3,minmax(0,1fr)) }
+#platform .step { position: relative; min-height: 195px; padding: 20px; background: linear-gradient(160deg,#142941,#101f32) }
+#platform .step:not(:last-child)::after { content: ""; position: absolute; z-index: 1; top: 38px; right: -13px; width: 13px; height: 1px; background: #60d3f5 }
+.step-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 17px; color: #72ddfa; border: 1px solid #32627e; border-radius: 11px; background: #173a53 }
+.step-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+#platform .step h3 { margin-top: 9px }
+#platform .step p { font-size: .83rem }
+#use-case .use-case { display: flex; flex-direction: column; justify-content: center }
+#use-case .field-tag { color: #31536a; background: #eff5f8; border-color: #d7e5ec }
+.audit-placeholder { justify-content: flex-start; padding: 0; overflow: hidden; color-scheme: dark; color: #f4f8fc; background: #102136; border: 1px solid #29455e; box-shadow: 0 20px 50px #173a5524 }
+.illustration-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid #294158; background: #142a42 }
+.illustration-head strong { margin: 0; font-size: .85rem }
+.illustration-label { color: #a9c1d3; font-size: .69rem; white-space: nowrap }
+.audit-illustration { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 18px }
+.mock-panel { min-width: 0; padding: 14px; border: 1px solid #29445c; border-radius: 10px; background: #0c1a2c }
+.mock-title { display: block; margin-bottom: 12px; color: #d9e9f4; font-size: .76rem; font-weight: 700 }
+.mock-field { margin-top: 9px; color: #9eb4c6; font-size: .68rem }
+.mock-field span { display: block; margin-top: 4px; padding: 7px 8px; color: #c3d6e3; border: 1px solid #29445c; border-radius: 6px; background: #142b40 }
+.mock-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; color: #adc1d1; border-bottom: 1px solid #263d53; font-size: .7rem }
+.mock-row:last-child { border-bottom: 0 }
+.mock-row b { color: #e1edf4; font-weight: 600; text-align: right }
+.illustration-foot { padding: 0 18px 18px; color: #b1c5d3; font-size: .73rem }
+.illustration-foot p { color: inherit; margin: 0 }
+.trade-showcase { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; margin-top: 22px }
+.trade-card { padding: 20px; border: 1px solid #2c4a62; border-radius: var(--radius); background: linear-gradient(145deg,#152b42,#102034) }
+.trade-card h3 { margin: 0 0 14px; font-size: .95rem }
+.trade-card .mock-row { font-size: .8rem }
+.trade-card .mock-row b { color: #9cc5d9 }
+.trade-footnote { margin-top: 12px; font-size: .74rem }
+#data .schema-list div { padding: 9px 0; border-bottom: 1px solid #e6edf2 }
+#data .schema-list div:last-child { border: 0 }
+#data .workspace-table-wrap { border-color: #dbe5ed; background: #f7fafc }
+#data .workspace-table th,#data .workspace-table td { border-color: #dbe5ed }
+#data .workspace-table th { background: #edf4f7 }
+#data .badge { color: #855b0e; background: #fff0cc }
+.price-card { padding: 28px; background: linear-gradient(160deg,#162d45,#101e30) }
+.price-card.featured { border-color: #51c7ed; box-shadow: 0 18px 48px #020a1566,inset 0 3px #58d1f5 }
+.price-card .price { font-size: 3rem }
+.price-card .price-per { flex: 1 }
+.price-card .button { margin-top: 28px }
+.workspace { border-color: #34516a; box-shadow: 0 24px 70px #020a1570 }
+.workspace-head { background: #142b42 }
+.workspace-body { min-height: 480px; background: #0d1b2c }
+.workspace-nav { background: #102137 }
+.workspace-nav button { font-size: .86rem; transition: color .2s, background .2s }
+.workspace-nav button.active { background: #1b3851 }
+.workspace-main { padding: 32px }
+.workspace-panel > h3 { font-size: 1.45rem }
+.workspace-card { padding: 20px; background: linear-gradient(145deg,#142a40,#102237); border-color: #2a465d; box-shadow: 0 8px 20px #020a151c }
+.workspace-card h4 { text-transform: uppercase; letter-spacing: .06em; font-size: .7rem }
+.workspace-card strong { color: #e6f4fb }
+.workspace-table-wrap { background: #102237 }
+.workspace-table th { background: #162f47; white-space: nowrap }
+.workspace-table td[colspan] { padding: 30px 16px; color: #b1c0d0; text-align: center }
+.form-field input,.form-field select,.form-field textarea { border-color: #34516a; transition: border-color .2s, box-shadow .2s }
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus { border-color: #58d1f5; box-shadow: 0 0 0 3px #58d1f51c }
+.form-field :disabled { cursor: not-allowed }
+.faq-item button { color: var(--text) }
+.footer { background: #071321 }
 @media (max-width: 1100px) {
   .nav { display: none; position: absolute; inset: 72px 0 auto; padding: 13px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch }
   .nav.open { display: flex }
@@ -196,6 +315,7 @@ button,a,input,textarea { outline-offset: 3px }
   .hero-grid { grid-template-columns: 1fr; gap: 32px }
   .preview { max-width: 580px }
   .steps,.feature-grid { grid-template-columns: repeat(2,1fr) }
+  #platform .step::after { display: none }
 }
 @media (max-width: 620px) {
   .container { width: min(var(--max), calc(100% - 30px)) }
@@ -206,6 +326,7 @@ button,a,input,textarea { outline-offset: 3px }
   .hero { padding: 60px 0 54px }
   .section { padding: 60px 0 }
   .steps,.feature-grid,.use-case-grid,.pricing-grid,.api-grid,.problem-grid,.schema-grid { grid-template-columns: 1fr }
+  #trade-workspace .steps { grid-template-columns: 1fr }
   .preview-fields { grid-template-columns: 1fr 1fr }
   .footer-inner { align-items: flex-start; flex-direction: column }
   .footer-links { gap: 14px }
@@ -217,19 +338,402 @@ button,a,input,textarea { outline-offset: 3px }
   .workspace-main { padding: 18px }
   .workspace-cards,.workspace-form { grid-template-columns: 1fr }
   .workspace-prices { grid-template-columns: 1fr }
+  .hero { padding: 64px 0 }
+  .section { padding: 64px 0 }
+  .trade-showcase,.audit-illustration { grid-template-columns: 1fr }
+  .workspace-head { flex-wrap: wrap }
+  .workspace-main { padding: 20px }
 }
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important } }
+
+/* Commercial product experience */
+:root {
+  color-scheme: light;
+  --max: 1200px;
+}
+body { background: #f5f7f6; color: #152f42; }
+p { color: #566d7a; }
+:focus-visible { outline-color: #078eb4; }
+.site-header { color: #19374b; background: #ffffffed; border-color: #e2e9e9; }
+.nav { color: #506878; }
+.nav a:hover,.footer a:hover { color: #087fa2; }
+.menu-toggle { color: #19374b; border-color: #dce5e5; background: #f4f7f7; }
+.hero { padding: 82px 0 70px; color: #f4f8fa; background: radial-gradient(ellipse at 82% 30%,#11506c 0,transparent 42%),linear-gradient(120deg,#0b2132,#102f43 70%,#123b50); }
+.hero:before { background: radial-gradient(ellipse,#39c4e01f,transparent 68%); }
+.hero:after { opacity: .1; }
+.hero h1 { max-width: 700px; font-size: clamp(2.7rem,5.3vw,4.4rem); }
+.hero-copy { color: #d7e4ea; }
+.hero-support { color: #c0d0d8; }
+.hero-support strong { color: #f4f8fa; }
+.eyebrow { color: #0086a8; }
+.hero .eyebrow { color: #65d8ef; }
+.availability { color: #c0d0d8; }
+.hero .button.primary { color: #07273a; }
+.hero .button.secondary { color: #eff7fa; border-color: #668393; }
+.preview { box-shadow: 0 26px 70px #020d176b,0 0 0 1px #ffffff18; }
+.section { padding: 82px 0; border-color: #e0e7e7; background: #fff; }
+.section-heading { max-width: 760px; }
+.section-heading h2 { color: #17364b; }
+.section-heading p:not(.eyebrow) { color: #5b707d; }
+#problem { background: #f4f6f3; color: #17364b; --text: #17364b; --muted: #566d7a; --blue: #087f9d; --line: #dfe7e5; --surface: #fff; }
+#problem .problem-grid { align-items: start; }
+#problem .info-card { padding: 0; border: 0; background: transparent; box-shadow: none; }
+#problem .problem-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 24px; }
+#platform { color: #f4f8fa; background: #102b3e; border-color: #1c3e53; --text: #f4f8fa; --muted: #bed0da; --blue: #5dd2ed; --line: #315267; --surface: #15354a; }
+#platform .section-heading h2 { color: #f4f8fa; }
+#platform .section-heading p:not(.eyebrow) { color: #bed0da; }
+#platform .eyebrow { color: #68d6ed; }
+#platform .step { background: linear-gradient(155deg,#173b51,#153347); border-color: #35566a; }
+#platform .step:hover { border-color: #65cbe0; }
+#platform .step p { color: #bed0da; }
+#use-case { background: #f7f8f6; }
+.use-case-grid { grid-template-columns: .7fr 1.3fr; gap: 24px; }
+#use-case .use-case { padding: 26px 0; border: 0; border-radius: 0; border-top: 2px solid #78b9c4; background: transparent; box-shadow: none; }
+#use-case .field-tag { color: #315368; background: #eef4f3; border-color: #dbe6e4; }
+.audit-placeholder { color: #f4f8fa; }
+.trade-showcase { grid-template-columns: 1.1fr .9fr; }
+#trade-workspace { background: #fff; }
+#trade-workspace .step { color: #17364b; background: #f5f7f6; border-color: #e1e8e7; }
+#trade-workspace .step p { color: #566d7a; }
+#data { background: #eff3f2; color: #17364b; --text: #17364b; --muted: #566d7a; --blue: #087f9d; --line: #dbe5e3; --surface: #fff; }
+#data .info-card { box-shadow: none; }
+#pricing { background: #fff; color: #17364b; --text: #17364b; --muted: #566d7a; --blue: #087f9d; --line: #dbe5e3; --surface: #fff; }
+.pricing-grid { gap: 18px; }
+.price-card { padding: 30px; border-color: #dce5e5; background: #fff; box-shadow: 0 14px 34px #14394b0c; }
+.price-card.featured { border: 1px solid #1689a8; background: linear-gradient(160deg,#f3fafb,#fff 70%); box-shadow: 0 18px 44px #0f62701b,inset 0 3px #14a2c6; }
+.price-card .plan-name { color: #35596c; letter-spacing: .12em; }
+.price-card .price { color: #122f42; }
+.price-card .credits { color: #087f9d; }
+.price-card .price-per { color: #657985; }
+.price-card.featured::after { content: "Best value"; position: absolute; top: 18px; right: 18px; padding: 4px 9px; color: #086582; border-radius: 99px; background: #dff4f7; font-size: .68rem; font-weight: 750; }
+#pricing .button.secondary { color: #17364b; border-color: #cad9dd; }
+#pricing .button.secondary:hover { border-color: #087f9d; }
+.pricing-note,.policy-note { padding: 0; color: #526977; border: 0; background: transparent; }
+.pricing-note strong,.policy-note strong { color: #264c61; }
+#history,#contact,#faq { color: #17364b; background: #f4f6f3; --text: #17364b; --muted: #566d7a; --blue: #087f9d; --line: #dbe5e3; --surface: #fff; }
+#history .info-card { box-shadow: none; }
+#faq .faq-item button { color: #17364b; }
+#account { background: #f0f3f2; }
+#account .section-heading h2 { color: #17364b; }
+.auth-wrap { padding: 24px; border: 1px solid #dde6e5; border-radius: 16px; background: #fff; box-shadow: 0 16px 42px #1638470d; }
+.auth-tabs { border-color: #e0e8e7; }
+.auth-tab { color: #637984; }
+.auth-tab.active { color: #17364b; border-color: #087f9d; }
+.form-field label { color: #496372; }
+.form-field input,.form-field select,.form-field textarea { color: #17364b; border-color: #d5e0e0; background: #fbfcfb; }
+.auth-status.error { color: #953f37; border-color: #efc8c3; background: #fff4f1; }
+.auth-status.success { color: #216b4f; border-color: #c6e4d6; background: #eff9f3; }
+.account-card { color: #17364b; border-color: #dce5e5; background: #fff; }
+.account-card p { color: #566d7a; }
+.account-card .email { color: #087f9d; }
+.workspace { border-color: #d6e0e1; box-shadow: 0 24px 70px #173a4a14; }
+.workspace-head { color: #17364b; border-color: #e0e7e7; background: #fff; }
+.workspace-head .email,.workspace-balance { color: #5b707d; }
+.workspace-body { background: #f5f7f6; }
+.workspace-nav { border-color: #e0e7e7; background: #fff; }
+.workspace-nav button { color: #536b79; }
+.workspace-nav button:hover,.workspace-nav button.active { color: #123b50; background: #eaf3f3; }
+.workspace-nav button.active { box-shadow: inset 3px 0 #087f9d; }
+.workspace-main { color: #17364b; }
+.workspace-panel > p { color: #5b707d; }
+.workspace-card { color: #17364b; border-color: #e0e7e7; background: #fff; box-shadow: 0 8px 20px #173a4a08; }
+.workspace-card h4 { color: #617783; }
+.workspace-card strong { color: #17364b; }
+.workspace-card p { color: #637984; }
+.workspace-notice { color: #38586a; border-color: #d5e6e9; background: #eaf4f5; }
+.workspace-table-wrap { border-color: #dfe7e7; background: #fff; }
+.workspace-table th,.workspace-table td { border-color: #e5ebeb; }
+.workspace-table th { color: #536b79; background: #f1f5f4; }
+.workspace-table td[colspan] { color: #617783; }
+.workspace-prices .workspace-card { border-radius: 12px; }
+.workspace-form .form-field input:disabled,.workspace-form .form-field select:disabled { opacity: .62; }
+.connection-state { display: flex; align-items: flex-start; gap: 13px; margin-top: 20px; padding: 16px; color: #37576a; border: 1px solid #d5e5e7; border-radius: 12px; background: #edf6f6; }
+.connection-state-icon { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; color: #087f9d; border-radius: 9px; background: #d9eff1; font-weight: 800; }
+.connection-state strong { display: block; color: #193f53; font-size: .84rem; }
+.connection-state p { margin-top: 3px; color: #526e7c; font-size: .8rem; }
+.connection-state .button { margin-top: 11px; }
+.footer { color: #eef5f7; background: #0b2132; }
+.footer .brand { color: #f4f8fa; }
+.footer-links { color: #bed0da; }
+.footer .legal,.footer .legal summary,.footer .legal p,.footer .copyright { color: #b6c8d1; }
+.footer .legal summary:hover { color: #71d5ed; }
+.social-links { display: flex; gap: 10px; align-items: center; }
+.social-link { display: grid; width: 36px; height: 36px; place-items: center; color: #dce9ed; border: 1px solid #426173; border-radius: 50%; transition: color .2s,border-color .2s,background .2s,transform .2s; }
+.social-link:hover { color: #67d4ec; border-color: #67d4ec; background: #ffffff0b; transform: translateY(-2px); }
+.social-link svg { width: 17px; height: 17px; fill: currentColor; }
+.demo-wrap { padding: 0; overflow: hidden; border: 1px solid #d5e1e2; border-radius: 18px; background: #fff; box-shadow: 0 25px 70px #18394a16; }
+.demo-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; color: #f1f7f8; background: #12364a; }
+.demo-topbar strong { font-size: .9rem; }
+.demo-tag { padding: 4px 9px; color: #b7f1f5; border: 1px solid #4b8090; border-radius: 99px; font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.demo-content { display: grid; grid-template-columns: 1.05fr .95fr; }
+.demo-inputs { padding: 22px; }
+.demo-results { padding: 22px; background: #f3f6f5; border-left: 1px solid #e1e8e7; }
+.demo-group-title { margin: 0 0 13px; color: #23465a; font-size: .8rem; font-weight: 750; }
+.demo-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; }
+.demo-fields .form-field { min-width: 0; }
+.demo-fields .form-field input,.demo-fields .form-field select { min-height: 42px; }
+.demo-price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.demo-result-hero { padding: 16px; border: 1px solid #d8e6e4; border-radius: 12px; background: #fff; }
+.demo-result-hero span { display: block; color: #637984; font-size: .72rem; }
+.demo-result-hero strong { display: block; margin-top: 3px; color: #17364b; font-size: 1.3rem; }
+.demo-delta { display: inline-flex; margin-top: 8px; padding: 4px 8px; color: #24684f; border-radius: 99px; background: #e5f4ec; font-size: .72rem; font-weight: 700; }
+.demo-chart { display: grid; gap: 11px; margin-top: 18px; }
+.demo-bar-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; color: #526b79; font-size: .72rem; }
+.demo-bar-track { height: 8px; overflow: hidden; border-radius: 9px; background: #dfe8e7; }
+.demo-bar { height: 100%; width: 50%; border-radius: inherit; background: #198eb0; transition: width .3s ease; }
+.demo-bar.secondary { background: #68b49f; }
+.demo-normalized { margin-top: 18px; padding-top: 14px; border-top: 1px solid #dce5e4; }
+.demo-normalized .mock-row { color: #526b79; border-color: #e0e8e7; }
+.demo-normalized .mock-row b { color: #213f51; }
+.demo-flags { margin-top: 14px; padding: 12px; color: #73581d; border-radius: 10px; background: #fff5dc; font-size: .76rem; }
+.demo-flags.clear { color: #28624d; background: #e8f5ed; }
+.demo-disclaimer { margin: 0; padding: 13px 20px; color: #617783; border-top: 1px solid #e3e9e8; font-size: .72rem; }
+.sector-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.sector-card { position: relative; min-height: 230px; padding: 25px; overflow: hidden; border: 1px solid #dce5e4; border-radius: 15px; background: #fff; }
+.sector-card::after { content: ""; position: absolute; width: 120px; height: 120px; right: -25px; bottom: -34px; border: 1px solid #d5e8e6; border-radius: 50%; box-shadow: 0 0 0 14px #f4f8f7,0 0 0 30px #f8faf9; }
+.sector-card h3 { margin-top: 12px; color: #17364b; }
+.sector-card p { margin-top: 9px; font-size: .88rem; }
+.sector-card .sector-label { color: #087f9d; font-size: .68rem; font-weight: 800; letter-spacing: .13em; }
+.sector-items { margin-top: 18px; color: #365b6b; font-size: .8rem; font-weight: 650; }
+.sector-icon { display: grid; width: 40px; height: 40px; place-items: center; color: #087f9d; border-radius: 12px; background: #e7f3f3; }
+.sector-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.value-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; margin-top: 24px; border: 1px solid #dce5e4; border-radius: 14px; overflow: hidden; background: #dce5e4; }
+.value-item { padding: 18px; background: #fff; }
+.value-item strong { display: block; color: #18384b; font-size: .87rem; }
+.value-item span { display: block; margin-top: 4px; color: #647985; font-size: .78rem; }
+.social-wrap { display: flex; align-items: center; gap: 18px; }
+@media (max-width: 850px) {
+  .demo-content { grid-template-columns: 1fr; }
+  .demo-results { border-top: 1px solid #e1e8e7; border-left: 0; }
+  .sector-grid { grid-template-columns: 1fr 1fr; }
+  .use-case-grid { grid-template-columns: 1fr; }
+  .trade-showcase { grid-template-columns: 1fr; }
+  #problem .problem-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .hero { padding: 64px 0 56px; }
+  .section { padding: 62px 0; }
+  .sector-grid,.value-strip { grid-template-columns: 1fr; }
+  .sector-card { min-height: 190px; }
+  .demo-topbar { align-items: flex-start; flex-direction: column; }
+  .demo-inputs,.demo-results { padding: 17px; }
+  .demo-fields,.demo-price-row { grid-template-columns: 1fr; }
+  .workspace-nav { background: #fff; }
+  .workspace-nav button.active { box-shadow: inset 0 -3px #087f9d; }
+  .auth-wrap { padding: 18px; }
+  .social-wrap { align-items: flex-start; flex-direction: column; }
+}
+/* Signed-in workspace */
+.section:not(#platform):not(#account) { --surface: #fff; --surface-light: #edf2f2; --line: #dce5e5; --text: #132d40; --muted: #566d7a; }
+.section:not(#platform):not(#account) .button.secondary { color: #17364b; border-color: #b7cbd0; }
+.sector-card:nth-child(1) .sector-label,.sector-card:nth-child(1) .sector-icon { color: var(--agri); }
+.sector-card:nth-child(2) .sector-label,.sector-card:nth-child(2) .sector-icon { color: #936812; }
+.sector-card:nth-child(3) .sector-label,.sector-card:nth-child(3) .sector-icon { color: #99512b; }
+.sector-pills,.demo-stages { display: flex; flex-wrap: wrap; gap: 8px; }
+.sector-pills { margin-top: 21px; }
+.sector-pill { padding: 5px 11px; border: 1px solid; border-radius: 99px; font-size: .75rem; font-weight: 700; }
+.sector-pill.agriculture { color: #b4ebd8; border-color: var(--agri); background: #27866e33; }
+.sector-pill.energy { color: #f8dca0; border-color: var(--gold); background: #d7a84b24; }
+.sector-pill.metals { color: #f7c7aa; border-color: var(--copper); background: #b96f4333; }
+.demo-stages { padding: 14px 20px; color: #35566a; border-bottom: 1px solid #e1e8e7; font-size: .72rem; font-weight: 700; }
+.demo-stages span:not(:last-child)::after { content: " →"; color: #8fa4ad; }
+.price-card.featured { border-color: var(--gold); box-shadow: 0 18px 44px #7f5a1a1b,inset 0 3px var(--gold); }
+.price-card.featured::after { color: #704b0b; background: #fbefd5; }
+#home.app-mode > section:not(#account) { display: none; }
+#home.app-mode #account { padding: 0; border: 0; background: var(--bg); }
+#home.app-mode #account > .container { width: 100%; max-width: none; }
+#home.app-mode .workspace { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+.workspace-head { min-height: 78px; color: var(--text); border-color: var(--line); background: var(--bg); }
+.workspace-head .email,.workspace-head .workspace-balance { color: var(--soft); }
+.workspace-head .button.secondary { color: var(--text); border-color: #667892; }
+.workspace-body { min-height: calc(100vh - 78px); background: #f4f7f9; }
+.workspace-nav { padding: 24px 14px; border-color: var(--line); background: var(--surface); }
+.workspace-brand { margin: 0 10px 24px; color: var(--text); font-size: .92rem; }
+.workspace-brand .brand-mark { color: var(--cyan); }
+.workspace-nav button { color: #c3cfdd; }
+.workspace-nav button:hover,.workspace-nav button.active { color: #fff; background: var(--surface-light); }
+.workspace-nav button.active { box-shadow: inset 3px 0 var(--cyan); }
+.workspace-main { padding: clamp(24px,4vw,48px); }
+.workspace-panel { max-width: 1100px; }
+.workspace-panel .form-field input:disabled,.workspace-panel .form-field select:disabled { opacity: .7; }
+.workspace-section-label { margin-top: 28px; color: #38586a; font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.workspace-table td { color: #294b5e; }
+.matching-note { margin-top: 14px; color: #5b707d; font-size: .8rem; }
+.demo-price-row input + input { margin-top: 8px; }
+@media (max-width: 620px) {
+  .workspace-head { min-height: auto; }
+  .workspace-body { min-height: calc(100vh - 120px); }
+  .workspace-nav { padding: 10px; }
+  .workspace-brand { display: none; }
+  .workspace-nav button.active { box-shadow: inset 0 -3px var(--cyan); }
+  .workspace-main { padding: 20px 16px; }
+  .workspace-head-actions { gap: 7px; }
+}
+/* Brand, account routes, and project services */
+:root {
+  --bg: #101C32;
+  --surface: #172B46;
+  --surface-light: #203a59;
+  --line: #2a3d5c;
+  --text: #f4f7fb;
+  --muted: #a7b5c8;
+  --soft: #E8EDF2;
+  --blue: #3988D6;
+  --cyan: #35BFE5;
+  --gold: #C89532;
+  --agri: #27866E;
+  --copper: #B96F43;
+  --agri-light: #E4F2EC;
+  --energy-light: #FBF1D9;
+  --metals-light: #F5E9E1;
+  --warm-white: #F7F8F5;
+  --charcoal: #263746;
+}
+body { background: var(--warm-white); color: var(--charcoal); }
+.site-header { color: var(--text); background: #101c32f5; border-color: #2a3d5c; }
+.brand-mark { color: var(--cyan); background: #172b46; border-color: #3a5874; }
+.nav { color: #d3deea; }
+.nav a:hover,.footer a:hover { color: var(--cyan); }
+.nav-actions #auth-state { display: flex; gap: 9px; }
+.mobile-auth-link { display: none; }
+.button.primary,.button.primary:hover { color: #101c32; background: var(--cyan); }
+.button.primary { box-shadow: 0 8px 24px #35bfe52b; }
+.button.secondary { color: var(--charcoal); border-color: #9eafb7; }
+.button.secondary:hover { color: #101c32; border-color: var(--blue); background: #e7f2f7; }
+.hero .button.secondary { color: #f4f7fb; border-color: #7893a6; }
+.hero .button.secondary:hover { color: #101c32; background: var(--soft); }
+.eyebrow { color: #086c87; }
+.hero .eyebrow { color: #85e1f4; }
+.hero h1 span { color: var(--cyan); }
+.sector-card:nth-child(1) { border-top: 3px solid var(--agri); }
+.sector-card:nth-child(2) { border-top: 3px solid var(--gold); }
+.sector-card:nth-child(3) { border-top: 3px solid var(--copper); }
+.sector-card:nth-child(1) .sector-label,.sector-card:nth-child(1) .sector-icon { color: #216850; }
+.sector-card:nth-child(1) .sector-icon { background: var(--agri-light); }
+.sector-card:nth-child(2) .sector-label,.sector-card:nth-child(2) .sector-icon { color: #76530f; }
+.sector-card:nth-child(2) .sector-icon { background: var(--energy-light); }
+.sector-card:nth-child(3) .sector-label,.sector-card:nth-child(3) .sector-icon { color: #774126; }
+.sector-card:nth-child(3) .sector-icon { background: var(--metals-light); }
+.price-card.featured { border-color: var(--gold); box-shadow: 0 18px 44px #7f5a1a1b,inset 0 3px var(--gold); }
+.price-card.featured::after { color: #704b0b; background: #fbefd5; }
+.demo-wrap[data-sector="agriculture"] .demo-bar { background: var(--agri); }
+.demo-wrap[data-sector="agriculture"] .demo-bar.secondary { background: #80bca4; }
+.demo-wrap[data-sector="energy"] .demo-bar { background: #98701f; }
+.demo-wrap[data-sector="energy"] .demo-bar.secondary { background: #d6b66c; }
+.demo-wrap[data-sector="metals"] .demo-bar { background: #99512b; }
+.demo-wrap[data-sector="metals"] .demo-bar.secondary { background: #c58a67; }
+.project-pricing { margin-top: 58px; padding-top: 38px; border-top: 1px solid #dce5e5; }
+.project-pricing-heading { max-width: 680px; margin-bottom: 20px; }
+.project-pricing-heading h3 { color: #17364b; font-size: 1.65rem; }
+.project-pricing-heading > p:last-child { margin-top: 8px; color: #526977; }
+.project-pricing-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.project-card { display: flex; min-width: 0; flex-direction: column; padding: 22px; border: 1px solid #dce5e5; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px #173a5509; }
+.project-card .plan-name { color: #35596c; }
+.project-price { display: block; margin-top: 13px; color: #122f42; font-size: 1.8rem; letter-spacing: -.04em; }
+.project-price small { color: #526977; font-size: .85rem; font-weight: 500; letter-spacing: 0; }
+.project-card p { margin: 8px 0 14px; color: #526977; font-size: .84rem; }
+.project-card .button { width: 100%; margin-top: auto; }
+.enterprise-project { border-color: #d9bf85; background: #fffdf8; }
+.project-checkout-note { margin-top: 15px; color: #526977; font-size: .78rem; }
+.about-section { padding: 66px 0; }
+.about-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 6vw, 80px); align-items: start; }
+.about-heading h2 { color: #17364b; }
+.about-copy { padding-left: 24px; border-left: 3px solid var(--agri); }
+.about-copy p { color: #415b68; line-height: 1.75; }
+.about-copy p + p { margin-top: 15px; }
+#story { background: var(--warm-white); }
+#team { background: var(--soft); }
+#team .about-copy { border-color: var(--copper); }
+.auth-switch { margin-top: 14px; color: #526977; font-size: .84rem; }
+.auth-switch a { color: #086c87; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+#account { display: none; }
+html.auth-route-pending #home > section:not(#account) { display: none; }
+html.auth-route-pending #home #account { display: block; min-height: calc(100vh - 73px); padding: 54px 0 70px; }
+html.auth-route-pending #site-footer { display: none; }
+html.auth-route-pending #site-nav,html.auth-route-pending #auth-state,html.auth-route-pending #menu-toggle { display: none; }
+html.auth-route-pending .auth-back { display: inline-flex; }
+body.auth-route #home > section:not(#account) { display: none; }
+body.auth-route #home #account { display: block; min-height: calc(100vh - 73px); padding: 54px 0 70px; color: var(--charcoal); background: var(--warm-white); }
+body.auth-route #home #account > .container { max-width: 580px; }
+body.auth-route #site-footer { display: none; }
+body.auth-route .auth-wrap { box-shadow: 0 18px 55px #142b3a16; }
+.auth-back { display: none; }
+body.auth-route .auth-back { display: inline-flex; }
+body.auth-route .nav-actions #auth-state,body.auth-route .menu-toggle { display: none; }
+body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
+.auth-panel:not(.active) { display: none; }
+.workspace-signout { margin-top: auto; color: #ffd2c9 !important; }
+.workspace-signout:hover { color: #fff !important; background: #753b3b !important; }
+#home.app-mode #account { display: block; color: var(--text); background: var(--bg); }
+#home.app-mode .workspace-head { color: var(--text); border-color: var(--line); background: var(--bg); }
+#home.app-mode .workspace-head .email,#home.app-mode .workspace-head .workspace-balance { color: var(--soft); }
+#home.app-mode .workspace-head .badge.available { color: #91e4c4; background: #153528; }
+#home.app-mode .workspace-head .button.secondary { color: var(--text); border-color: #687e99; }
+#home.app-mode .workspace-body,#home.app-mode .workspace-main { color: var(--text); background: var(--bg); }
+#home.app-mode .workspace-nav { border-color: var(--line); background: #101c32; }
+#home.app-mode .workspace-nav button { color: #c8d4e1; }
+#home.app-mode .workspace-nav button:hover,#home.app-mode .workspace-nav button.active { color: #fff; background: var(--surface); }
+#home.app-mode .workspace-nav button.active { box-shadow: inset 3px 0 var(--cyan); }
+#home.app-mode .workspace-panel > p,#home.app-mode .workspace-panel .matching-note { color: #c1ccda; }
+#home.app-mode .workspace-card { color: var(--text); border-color: #344b68; background: var(--surface); }
+#home.app-mode .workspace-card h4 { color: #d4dfeb; }
+#home.app-mode .workspace-card strong { color: #fff; }
+#home.app-mode .workspace-card p { color: #c2cfdd; }
+#home.app-mode .account-management { margin-top: 28px; padding-top: 22px; border-top: 1px solid #344b68; }
+#home.app-mode .account-management h4 { color: #f4f7fb; font-size: .95rem; }
+#home.app-mode .account-management p { max-width: 700px; margin-top: 8px; color: #d3dce7; }
+#home.app-mode .account-management .button { margin-top: 14px; }
+#home.app-mode .workspace-section-label { color: #d6e0e9; }
+#home.app-mode .workspace-table-wrap { border-color: #344b68; background: var(--surface); }
+#home.app-mode .workspace-table th { color: #e0e7ef; border-color: #344b68; background: #203a59; }
+#home.app-mode .workspace-table td { color: #e3eaf1; border-color: #344b68; }
+#home.app-mode .workspace-table td[colspan] { color: #c2cfdd; }
+#home.app-mode .workspace-notice { color: #f6e2b9; border-color: #6d5934; background: #342d1e; }
+#home.app-mode .connection-state { color: #dce8f1; border-color: #3a526e; background: #172b46; }
+#home.app-mode .connection-state strong { color: #f4f7fb; }
+#home.app-mode .connection-state p { color: #c5d2df; }
+#home.app-mode .workspace-form .form-field label { color: #d9e3ed; }
+#home.app-mode .workspace-form .form-field input:not(:disabled),#home.app-mode .workspace-form .form-field select:not(:disabled) { color: #f4f7fb; border-color: #4a627f; background: #101c32; }
+#home.app-mode .workspace .button.secondary { color: #f4f7fb; border-color: #7186a0; }
+#home.app-mode .workspace .button.secondary:hover { color: #101c32; }
+#home.app-mode .billing-balances { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+#home.app-mode .billing-balances .workspace-card { padding: 18px; }
+#home.app-mode .billing-balances .workspace-card strong { color: #fff; font-size: 1.05rem; }
+#home.app-mode .billing-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid #344b68; }
+#home.app-mode .billing-section .workspace-section-label { margin-top: 0; font-size: .85rem; }
+#home.app-mode .billing-section > p { margin-top: 8px; color: #d3dce7; }
+#home.app-mode .billing-section .workspace-prices { margin-top: 14px; }
+#home.app-mode .billing-section .workspace-card .button { margin-top: 14px; }
+@media (min-width: 621px) and (max-width: 900px) {
+  #home.app-mode .billing-balances,#home.app-mode .billing-section .workspace-prices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 850px) {
+  .project-pricing-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+  .project-pricing-grid { grid-template-columns: 1fr; }
+  .about-section { padding: 48px 0; }
+  .about-layout { grid-template-columns: 1fr; gap: 20px; }
+  .about-copy { padding-left: 16px; }
+  .nav-actions #auth-state .button.secondary { display: none; }
+  .mobile-auth-link { display: block; }
+  body.auth-route #home #account { min-height: calc(100vh - 64px); padding-top: 34px; }
+  #home.app-mode .workspace-nav { background: #101c32; }
+  #home.app-mode .workspace-nav button.active { box-shadow: inset 0 -3px var(--cyan); }
+  #home.app-mode .billing-balances { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand" href="#home" aria-label="CommodityQuote home"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</a>
     <nav class="nav" id="site-nav" aria-label="Primary navigation">
-      <a href="#problem">The Problem</a><a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#history">Our History</a><a href="#trade-workspace">Trade Workspace</a><a href="#contact">Contact</a>
+      <a href="#demo">Product Demo</a><a href="#platform">Platform</a><a href="#problem">Sectors</a><a href="#pricing">Pricing</a><a href="#trade-workspace">Trade Workspace</a><a href="#api">Integrations</a><a href="#contact">Contact</a><a class="mobile-auth-link" href="#login">Log in</a><a class="mobile-auth-link" href="#signup">Start Free</a>
     </nav>
     <div class="nav-actions">
-      <div id="auth-state"><a class="button secondary small" href="#account">Log in</a><a class="button primary small" href="#account" data-auth-target="signup">Start Free</a></div>
+      <div id="auth-state"><a class="button secondary small" href="#login">Log in</a><a class="button primary small" href="#signup" data-auth-target="signup">Start Free</a></div>
+      <a class="button secondary small auth-back" id="auth-back" href="#home">Back to site</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
@@ -239,71 +743,141 @@ button,a,input,textarea { outline-offset: 3px }
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">The intelligence layer for commodity trade</p>
-        <h1>Tired of commodity data chaos?</h1>
-        <p class="hero-copy">CommodityQuote brings commodity market information, supplier quotations and transaction evidence into a structured workspace.</p>
-        <p class="hero-support"><strong>Start with Supplier Price Audit.</strong> Designed for commodity buyers, procurement teams and trade businesses across agriculture, energy and metals.</p>
-        <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#platform">Explore the Platform</a></div>
-        <p class="availability">Audit and billing availability depends on your workspace connection.</p>
+        <p class="eyebrow">CommodityQuote — The intelligence layer for commodity trade.</p>
+        <h1>Bring clarity to every commodity quote.</h1>
+        <p class="hero-copy">Structure supplier quotations, compare commercial terms and bring trade information into one clearer workspace.</p>
+        <p class="hero-support"><strong>Built for agriculture, energy and metals.</strong> Start with a guided Supplier Price Audit experience.</p>
+        <div class="sector-pills" aria-label="Commodity sectors"><span class="sector-pill agriculture">Agriculture</span><span class="sector-pill energy">Energy</span><span class="sector-pill metals">Metals</span></div>
+        <div class="hero-actions"><a class="button primary" href="#signup" data-auth-target="signup">Start Free</a><a class="button secondary" href="#platform">Explore the Platform</a></div>
       </div>
-      <div class="preview" aria-label="Supplier Price Audit interface preview">
-        <div class="preview-top"><span>Supplier Price Audit</span><span class="preview-label">Workspace preview</span></div>
+      <div class="preview" aria-label="Illustrative Supplier Price Audit interface preview">
+        <div class="preview-top"><span class="preview-top-title"><span class="preview-dot" aria-hidden="true"></span> CommodityQuote / Workspace</span><span class="preview-label">Illustrative interface</span></div>
         <div class="preview-content">
+          <div class="preview-toolbar"><strong>Structured quotation</strong><span>Sample · illustrative only</span></div>
           <div class="preview-fields">
-            <div class="preview-field"><span>Commodity</span><strong>Quotation detail</strong></div>
-            <div class="preview-field"><span>Product</span><strong>Product name</strong></div>
-            <div class="preview-field"><span>Quoted price</span><strong>Price &amp; currency</strong></div>
-            <div class="preview-field"><span>Delivery terms</span><strong>Location &amp; terms</strong></div>
+            <div class="preview-field"><span>Sector</span><strong>Metals · copper</strong></div>
+            <div class="preview-field"><span>Normalized unit</span><strong>USD / metric tonne</strong></div>
+            <div class="preview-field"><span>Quotation fields</span><strong>Grade · origin · terms</strong></div>
+            <div class="preview-field"><span>Review status</span><strong>Structured for review</strong></div>
           </div>
-          <div class="preview-result"><div><span>Audit result</span><strong>Structured review</strong></div><span class="status-pill">Illustrative</span></div>
-          <p class="preview-caption">Illustrative interface only. No live audit results or market data are shown.</p>
+          <div class="preview-result"><div><span>Review workflow</span><strong>Collect → Normalize → Compare</strong></div><span class="status-pill">Sample</span></div>
+          <p class="preview-caption">Illustrative interface · no live market data or saved audit.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="section" id="demo">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Explore the product</p><h2>See a quotation become a structured comparison.</h2><p>Adjust the sample details to see how consistent units, comparable quotes and review flags fit together.</p></div>
+      <div class="demo-wrap" id="demo-wrap" data-sector="metals">
+        <div class="demo-topbar"><strong>Supplier Price Audit · guided sample</strong><span class="demo-tag">Illustrative data · not a live audit</span></div>
+        <div class="demo-stages" aria-label="Demonstration workflow"><span>01 Input</span><span>02 Normalize</span><span>03 Compare</span><span>04 Review</span><span>05 Result</span></div>
+        <div class="demo-content">
+          <form class="demo-inputs" id="demo-audit-form">
+            <h3 class="demo-group-title">1. Review the supplier quotations</h3>
+            <div class="demo-fields">
+              <div class="form-field"><label for="demo-product">Commodity / product</label><select id="demo-product" required><optgroup label="Agriculture"><option value="coffee">Green coffee</option><option value="cocoa">Cocoa beans</option><option value="wheat">Wheat grain</option></optgroup><optgroup label="Energy"><option value="crude-oil">Crude oil</option><option value="natural-gas">Natural gas</option></optgroup><optgroup label="Metals"><option value="copper" selected>Copper cathode</option><option value="aluminium">Aluminium ingot</option><option value="steel">Hot-rolled steel</option></optgroup></select></div>
+              <div class="form-field"><label for="demo-grade">Grade / specification</label><input id="demo-grade" value="Grade A cathode"></div>
+              <div class="form-field"><label for="demo-origin">Origin</label><input id="demo-origin" value="Chile" required></div>
+              <div class="form-field"><label for="demo-quantity">Quantity</label><input id="demo-quantity" type="number" min="0.01" step="any" value="20" required></div>
+              <div class="form-field"><label for="demo-unit">Unit</label><select id="demo-unit" required><option>Metric tonne</option><option>Kilogram</option><option>Pound</option><option>Barrel</option><option>MMBtu</option><option>Bushel</option><option>60 kg bag</option></select></div>
+              <div class="form-field"><label for="demo-currency">Currency</label><select id="demo-currency" required><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select></div>
+              <div class="form-field"><label for="demo-terms">Delivery terms</label><select id="demo-terms" required><option>FOB</option><option>CIF</option><option>EXW</option><option>DDP</option></select></div>
+              <div class="form-field"><label for="demo-date">Quotation date</label><input id="demo-date" type="date"></div>
+            </div>
+            <div class="demo-price-row">
+              <div class="form-field"><label for="demo-supplier-a">Supplier A · total quote</label><input id="demo-supplier-a" value="Meridian Metals (sample)" required><input id="demo-total-a" type="number" min="0" step="any" value="184000" aria-label="Supplier A total quoted price" required></div>
+              <div class="form-field"><label for="demo-supplier-b">Supplier B · total quote</label><input id="demo-supplier-b" value="Northstar Trading (sample)" required><input id="demo-total-b" type="number" min="0" step="any" value="180000" aria-label="Supplier B total quoted price" required></div>
+            </div>
+            <button class="button primary" type="submit" id="demo-run">Update sample comparison</button>
+          </form>
+          <div class="demo-results" id="demo-results" aria-live="polite">
+            <h3 class="demo-group-title">2. Normalize · compare · review</h3>
+            <div class="demo-result-hero"><span id="demo-winner-label">Lower illustrative quote</span><strong id="demo-winner">—</strong><span id="demo-difference"></span><span class="demo-delta" id="demo-delta">Sample comparison</span></div>
+            <div class="demo-chart">
+              <div><div class="demo-bar-label"><span id="demo-label-a">Supplier A</span><strong id="demo-value-a">—</strong></div><div class="demo-bar-track"><div class="demo-bar" id="demo-bar-a"></div></div></div>
+              <div><div class="demo-bar-label"><span id="demo-label-b">Supplier B</span><strong id="demo-value-b">—</strong></div><div class="demo-bar-track"><div class="demo-bar secondary" id="demo-bar-b"></div></div></div>
+            </div>
+            <div class="demo-normalized">
+              <div class="mock-row"><span>Normalized basis</span><b id="demo-basis">—</b></div>
+              <div class="mock-row"><span>Commodity / origin</span><b id="demo-context">—</b></div>
+              <div class="mock-row"><span>Delivery terms</span><b id="demo-delivery">—</b></div>
+            </div>
+            <div class="demo-flags" id="demo-flags">Review flags will appear here.</div>
+          </div>
+        </div>
+        <p class="demo-disclaimer">Demonstration workflow only. Sample data is not live market intelligence. Comparisons run in your browser and are not saved or charged.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="problem">
-    <div class="container problem-grid">
-      <div class="section-heading"><p class="eyebrow">The problem</p><h2>Trade information rarely arrives in one format.</h2><p>Teams need context they can follow, not another disconnected document or spreadsheet.</p></div>
-      <div class="info-card">
-        <h3>From fragmented inputs to clearer records</h3>
-        <ul class="problem-list"><li>Market information spread across sources.</li><li>Inconsistent units, currencies and specifications.</li><li>Supplier quotes buried in documents and email.</li><li>Transactions and supporting evidence disconnected.</li><li>Time spent finding missing information before review.</li></ul>
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Across commodity trade</p><h2>One intelligence layer. Three sectors.</h2><p>Bring product specifications, units, quotation context and trade records into a consistent structure.</p></div>
+      <div class="sector-grid">
+        <article class="sector-card"><span class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-7-7-12 5 0 9 2 11 6M12 21c0-6 3-10 8-13 1 7-2 12-8 13Z"/></svg></span><p class="sector-label">AGRICULTURE</p><h3>From origin to grade.</h3><p>Capture origin, variety, grade, packaging and delivery details alongside each quotation.</p><div class="sector-items">Green coffee · Cocoa · Grains</div></article>
+        <article class="sector-card"><span class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8c0-2 2-3 6-3s6 1 6 3-2 3-6 4-6 2-6 4 2 3 6 3 6-1 6-3"/></svg></span><p class="sector-label">ENERGY</p><h3>Make terms comparable.</h3><p>Organize product, quantity, unit, currency and delivery terms for energy quotations.</p><div class="sector-items">Oil · Gas · Energy commodities</div></article>
+        <article class="sector-card"><span class="sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M9 12h6M9 16h6"/></svg></span><p class="sector-label">METALS</p><h3>Keep specification in context.</h3><p>Retain grade, form, origin and unit details as buyers review industrial material quotes.</p><div class="sector-items">Copper · Aluminium · Steel</div></article>
+      </div>
+      <div class="value-strip"><div class="value-item"><strong>Less time reconciling inputs</strong><span>Normalize fields teams currently compare by hand.</span></div><div class="value-item"><strong>More context for review</strong><span>Keep specifications, origin and delivery terms together.</span></div><div class="value-item"><strong>Clearer records to reuse</strong><span>Structure information for future workflows.</span></div></div>
+    </div>
+  </section>
+
+  <section class="section about-section" id="story">
+    <div class="container about-layout">
+      <div class="about-heading"><p class="eyebrow">Our Story</p><h2>Built around the complexity of global commodity trade.</h2></div>
+      <div class="about-copy">
+        <p>CommodityQuote was created to bring greater structure, clarity and consistency to commodity trade information. We believe supplier quotations, market references and transaction context should be easier to organize, compare and reuse.</p>
+        <p>Built by CAAFRAL LLC, CommodityQuote brings a technology-driven approach to Agriculture, Energy and Metals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-section" id="team">
+    <div class="container about-layout">
+      <div class="about-heading"><p class="eyebrow">Our Team</p><h2>Built by people who understand international trade.</h2></div>
+      <div class="about-copy">
+        <p>CommodityQuote is developed by CAAFRAL LLC, combining international business experience, cross-border trade knowledge and technology development.</p>
+        <p>A focused team, supported by strategic and technical collaborators.</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="platform">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Platform direction</p><h2>A clearer path from information to action.</h2><p>CommodityQuote is designed to bring these steps together. The broader workflow is a product direction, not a claim that every capability is available today.</p></div>
+      <div class="section-heading"><p class="eyebrow">The platform</p><h2>From scattered inputs to decision-ready records.</h2><p>One connected workflow for commodity information and supplier quotations.</p></div>
       <div class="steps">
-        <article class="step"><span class="step-number">01</span><h3>Collect</h3><p>Organize market information and supplier quotations.</p></article>
-        <article class="step"><span class="step-number">02</span><h3>Normalize</h3><p>Structure commodities, grades, units and currencies.</p></article>
-        <article class="step"><span class="step-number">03</span><h3>Connect</h3><p>Relate suppliers, buyers, transactions and documents.</p></article>
-        <article class="step"><span class="step-number">04</span><h3>Review</h3><p>Identify missing information and inconsistencies.</p></article>
-        <article class="step"><span class="step-number">05</span><h3>Reuse</h3><p>Prepare structured records for future workflows and integrations.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg></span><span class="step-number">01</span><h3>Collect</h3><p>Organize market information and supplier quotations.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M8 5v4M15 10v4M10 15v4"/></svg></span><span class="step-number">02</span><h3>Normalize</h3><p>Structure commodities, grades, units and currencies.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4M8 13l8 4"/></svg></span><span class="step-number">03</span><h3>Compare</h3><p>Bring supplier quotations onto a consistent basis.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M8 10l1.5 1.5L12 9"/></svg></span><span class="step-number">04</span><h3>Review</h3><p>Identify missing information and inconsistencies.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 8a7 7 0 0 0-12-2L5 8M5 4v4h4M5 16a7 7 0 0 0 12 2l2-2M19 20v-4h-4"/></svg></span><span class="step-number">05</span><h3>Reuse</h3><p>Prepare structured records for future workflows and integrations.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="use-case">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">Initial use case</p><h2>Supplier Price Audit</h2><p>Review supplier quotations through a structured workflow. The interface preview does not imply live market data or an operational audit service.</p></div>
-      <div class="use-case-grid">
-        <article class="use-case"><h3>Capture the commercial context</h3><p>Organize the details needed to review a quotation.</p><div class="field-list"><span class="field-tag">Commodity</span><span class="field-tag">Product name</span><span class="field-tag">Grade / specification</span><span class="field-tag">Supplier price</span><span class="field-tag">Currency &amp; unit</span><span class="field-tag">Origin &amp; delivery</span><span class="field-tag">Delivery terms</span><span class="field-tag">Quotation date</span></div></article>
-        <div class="audit-placeholder"><span class="badge">Workspace connection required</span><strong>From quotation to review</strong><p>Enter quotation details, submit an audit, then review the structured result and history. The proposed cost is one credit only when an audit completes successfully.</p><div class="workspace-actions"><a class="button primary" href="#account">Open workspace</a></div></div>
-      </div>
+  <section class="section" id="supplier-matching">
+    <div class="container problem-grid">
+      <div class="section-heading"><p class="eyebrow">Supplier Matching</p><h2>Compare the details that matter.</h2><p>Bring commodity, origin, delivery terms and currency into a structured supplier comparison.</p></div>
+      <div class="info-card"><h3>From criteria to a clearer shortlist</h3><p>Explore a sample comparison in the workspace. Matching uses illustrative suppliers only; no live supplier network is connected.</p><div class="workspace-actions"><a class="button secondary" href="#login">Explore Supplier Matching</a></div></div>
     </div>
   </section>
 
   <section class="section" id="trade-workspace">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Trade Workspace</p><h2>Keep the commercial context together.</h2><p>A workspace designed around trade cases, counterparties, documents and readiness checks. These broader workflows are not connected in this page.</p></div>
+      <div class="section-heading"><p class="eyebrow">Trade Workspace</p><h2>Keep the commercial context together.</h2><p>Bring cases, counterparties, documents and readiness checks into one shared view.</p></div>
       <div class="steps">
         <article class="step"><span class="badge">Product direction</span><h3>Cases &amp; counterparties</h3><p>Bring transactions and the parties involved into a shared context.</p></article>
         <article class="step"><span class="badge">Product direction</span><h3>Documents &amp; evidence</h3><p>Organize supporting records alongside the relevant trade case.</p></article>
         <article class="step"><span class="badge">Product direction</span><h3>Readiness checks</h3><p>Identify missing information; checks are not legal or regulatory certification.</p></article>
       </div>
-      <div class="workspace-actions"><a class="button secondary" href="#account">Explore your workspace</a></div>
+      <div class="trade-showcase" aria-label="Illustrative trade workspace preview">
+        <div class="trade-card"><div class="illustration-head" style="padding:0 0 14px;background:transparent"><h3 style="margin:0">Trade case</h3><span class="illustration-label">Illustrative interface</span></div><div class="mock-row"><span>Commodity &amp; transaction</span><b>Structured case details</b></div><div class="mock-row"><span>Buyer</span><b>Counterparty details</b></div><div class="mock-row"><span>Supplier</span><b>Counterparty details</b></div></div>
+        <div class="trade-card"><h3>Documents &amp; readiness</h3><div class="mock-row"><span>Supplier quotation</span><b>Sample · filed</b></div><div class="mock-row"><span>Supporting documents</span><b>Sample · review</b></div><div class="mock-row"><span>Readiness checks</span><b>Illustrative</b></div></div>
+      </div>
+      <p class="trade-footnote">Illustrative interface only. Trade case services are not connected in this site; readiness is not legal or regulatory certification.</p>
+      <div class="workspace-actions"><a class="button secondary" href="#login">Explore your workspace</a></div>
     </div>
   </section>
 
@@ -319,48 +893,52 @@ button,a,input,textarea { outline-offset: 3px }
 
   <section class="section" id="pricing">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Credit packs</p><h2>Simple, one-time pricing</h2><p>The proposed credit model is one credit per successfully completed Supplier Price Audit. Packs are not subscriptions.</p></div>
+      <div class="section-heading"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>1 successful Supplier Price Audit = 1 credit. One-time packs, not subscriptions.</p></div>
       <div class="pricing-grid">
-        <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">$0 per credit · up to 5 successful audits</p><a class="button secondary" href="#account" data-auth-target="signup">Create account</a></article>
-        <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">$0.25 per credit · up to 20 successful audits</p><button class="button secondary" type="button" disabled>Test checkout not connected</button></article>
-        <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">$0.15 per credit · up to 100 successful audits</p><button class="button secondary" type="button" disabled>Test checkout not connected</button></article>
+        <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">Free account access · 5 credits when eligible</p><a class="button secondary" href="#signup" data-auth-target="signup">Create free account</a></article>
+        <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">One-time payment · $0.25 per credit</p><a class="button primary" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></article>
+        <article class="price-card featured"><span class="plan-name">Growth</span><div class="price">$15</div><p class="credits">100 credits</p><p class="price-per">One-time payment · $0.15 per credit</p><a class="button primary" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer" data-plan="growth">Buy Growth — Sandbox</a></article>
       </div>
-      <p class="pricing-note"><strong>Proposed pricing.</strong> Test-mode checkout, credit balance and free allocation cannot be verified from this page. No payment is taken here.</p>
-      <p class="policy-note"><strong>Policy status:</strong> Credit expiration, refunds, and purchase limits have not been confirmed.</p>
-    </div>
-  </section>
-
-  <section class="section" id="history">
-    <div class="container problem-grid">
-      <div class="section-heading"><p class="eyebrow">Our history</p><h2>Built around the realities of trade.</h2><p>CommodityQuote, a CAAFRAL LLC product, focuses on bringing structure to the information used in commodity trade.</p></div>
-      <div class="info-card"><h3>Our focus</h3><p>Supplier Price Audit is the initial use case. The broader direction is a connected workspace for commodity information, commercial records and future integrations.</p><p>Team biographies and additional company history are not published on this page.</p></div>
+      <p class="pricing-note">Stripe checkout opens in test mode. This site does not associate a purchase with an account or organization, confirm payment, or allocate credits.</p>
+      <div class="project-pricing" aria-labelledby="project-pricing-heading">
+        <div class="project-pricing-heading"><p class="eyebrow">Separate from audit credits</p><h3 id="project-pricing-heading">Project-Based Services</h3><p>Fixed-scope services are quoted per project and do not include or allocate audit credits.</p></div>
+        <div class="project-pricing-grid">
+          <article class="project-card"><span class="plan-name">Standard Project</span><strong class="project-price">$300 <small>per project</small></strong><p>One-time project service, separate from audit credit packs.</p><a class="button secondary" href="https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03" target="_blank" rel="noopener noreferrer">Buy Standard Project</a></article>
+          <article class="project-card"><span class="plan-name">Advanced Project</span><strong class="project-price">$500 <small>per project</small></strong><p>One-time project service, separate from audit credit packs.</p><a class="button secondary" href="https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04" target="_blank" rel="noopener noreferrer">Buy Advanced Project</a></article>
+          <article class="project-card enterprise-project"><span class="plan-name">Custom / Enterprise</span><strong class="project-price">Custom pricing</strong><p>Discuss organization requirements and project scope with CAAFRAL.</p><a class="button primary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact Sales</a></article>
+        </div>
+        <p class="project-checkout-note">Project purchases do not add audit credits; this site does not record project fulfillment.</p>
+      </div>
     </div>
   </section>
 
   <section class="section" id="api">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Business integrations</p><h2>API Access</h2><p>Connect CommodityQuote to your internal workflows and systems when API services are available.</p></div>
+      <div class="section-heading"><p class="eyebrow">Business integrations</p><h2>Built to connect to your trade workflows.</h2><p>Discuss integration requirements for your internal systems and commodity workflows.</p></div>
       <div class="api-grid">
-        <article class="info-card"><span class="badge">Status unverified</span><h3>API access status</h3><p>API access and documentation are not connected to this page. No API keys or endpoints are displayed here.</p></article>
-        <article class="info-card"><span class="badge">Connection required</span><h3>Request API access</h3><p>The request form is not connected in this page. Use your existing CommodityQuote contact channel for integration inquiries.</p></article>
+        <article class="info-card"><h3>API access</h3><p>API key management and API services need to be configured before this application can issue credentials or serve integrations.</p><a class="button secondary small" href="#login">View integration status</a></article>
+        <article class="info-card"><h3>Enterprise workflows</h3><p>Explore organization access, document workflows and custom integration requirements with your CAAFRAL LLC representative.</p><a class="button secondary small" href="#contact">Contact details</a></article>
       </div>
     </div>
   </section>
 
   <section class="section" id="contact">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">Contact</p><h2>Talk about your trade workflow.</h2><p>For enterprise or integration inquiries, use your existing CAAFRAL LLC contact channel. Online inquiry and demo booking are not connected to this page.</p></div>
+      <div class="section-heading"><p class="eyebrow">Contact</p><h2>Talk about your trade workflow.</h2><p>For enterprise or integration inquiries, contact your CAAFRAL LLC representative.</p></div>
+      <a class="button secondary" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact CAAFRAL on LinkedIn</a>
     </div>
   </section>
 
   <section class="section" id="account">
     <div class="container">
-      <div class="section-heading" id="account-heading" style="text-align:center;margin-inline:auto"><p class="eyebrow">Account</p><h2>Sign in or create an account</h2><p>Access your CommodityQuote workspace.</p></div>
+      <div class="section-heading" id="account-heading" style="text-align:center;margin-inline:auto"><p class="eyebrow">Account</p><h2 id="account-title">Log in to CommodityQuote</h2><p>Access your CommodityQuote workspace.</p></div>
       <div class="auth-wrap" id="auth-forms">
-        <div class="auth-tabs" role="tablist" aria-label="Account options"><button type="button" class="auth-tab active" data-tab="signin" role="tab" aria-selected="true">Log in</button><button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Create account</button></div>
-        <div class="auth-panel active" id="panel-signin"><form id="signin-form"><div class="form-field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="si-password">Password</label><input id="si-password" type="password" autocomplete="current-password" required></div><button class="button primary" type="submit" id="si-submit">Log in</button><p style="margin-top:13px;font-size:.84rem"><a href="#account" id="link-forgot" style="color:var(--blue)">Forgot password?</a></p></form></div>
-        <div class="auth-panel" id="panel-signup"><form id="signup-form"><div class="form-field"><label for="su-email">Work email</label><input id="su-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="su-password">Password (minimum 8 characters)</label><input id="su-password" type="password" autocomplete="new-password" minlength="8" required></div><div class="form-field"><label for="su-company">Company (optional)</label><input id="su-company" type="text" autocomplete="organization"></div><button class="button primary" type="submit" id="su-submit">Create account</button></form></div>
-        <div class="auth-panel" id="panel-forgot"><form id="forgot-form"><div class="form-field"><label for="fp-email">Email</label><input id="fp-email" type="email" autocomplete="email" required></div><button class="button primary" type="submit" id="fp-submit">Send reset link</button><p style="margin-top:13px;font-size:.84rem"><a href="#account" id="link-back" style="color:var(--blue)">Back to log in</a></p></form></div>
+        <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Account options"><button type="button" class="auth-tab active" data-tab="signin" role="tab" aria-selected="true">Log in</button><button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Create account</button></div>
+
+        <div class="auth-panel active" id="panel-signin"><form id="signin-form"><div class="form-field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="si-password">Password</label><input id="si-password" type="password" autocomplete="current-password" required></div><button class="button primary" type="submit" id="si-submit">Log in</button><p style="margin-top:13px;font-size:.84rem"><a href="#forgot" id="link-forgot">Forgot password?</a></p><p class="auth-switch">New to CommodityQuote? <a href="#signup">Create an account</a></p></form></div>
+        <div class="auth-panel" id="panel-signup"><form id="signup-form"><div class="form-field"><label for="su-email">Work email</label><input id="su-email" type="email" autocomplete="email" required></div><div class="form-field"><label for="su-password">Password (minimum 8 characters)</label><input id="su-password" type="password" autocomplete="new-password" minlength="8" required></div><div class="form-field"><label for="su-company">Company (optional)</label><input id="su-company" type="text" autocomplete="organization"></div><button class="button primary" type="submit" id="su-submit">Create account</button><p class="auth-switch">Already have an account? <a href="#login">Log in</a></p></form></div>
+        <div class="auth-panel" id="panel-forgot"><form id="forgot-form"><div class="form-field"><label for="fp-email">Email</label><input id="fp-email" type="email" autocomplete="email" required></div><button class="button primary" type="submit" id="fp-submit">Send reset link</button><p class="auth-switch"><a href="#login" id="link-back">Back to log in</a></p></form></div>
+        <div class="auth-panel" id="panel-recover"><p>Use the secure password reset link sent to your email to choose a new password.</p></div>
         <div class="auth-status" id="auth-status" role="status"></div>
       </div>
       <div class="auth-wrap" id="auth-recovery" style="display:none">
@@ -375,32 +953,34 @@ button,a,input,textarea { outline-offset: 3px }
       </div>
       <div id="auth-dashboard" style="display:none">
         <div class="account-card workspace">
-          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p></div><div class="workspace-head-actions"><span class="workspace-balance">Credits: balance unavailable</span><button type="button" class="button secondary small" data-workspace-link="billing">Buy Credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
+          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p><p id="dash-company" class="workspace-balance"></p><p class="workspace-balance">Balance unavailable</p></div><div class="workspace-head-actions"><button type="button" class="button secondary small" data-workspace-link="settings">Account settings</button><button type="button" class="button primary small" data-workspace-link="billing">Buy credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
           <div class="workspace-body">
             <nav class="workspace-nav" aria-label="Workspace">
+              <span class="brand workspace-brand"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</span>
               <button type="button" class="active" data-workspace="overview" aria-controls="workspace-overview" aria-current="page">Overview</button>
-              <button type="button" data-workspace="new-audit" aria-controls="workspace-new-audit">New Audit</button>
+              <button type="button" data-workspace="new-audit" aria-controls="workspace-new-audit">Supplier Price Audit</button>
+              <button type="button" data-workspace="matching" aria-controls="workspace-matching">Supplier Matching</button>
               <button type="button" data-workspace="history" aria-controls="workspace-history">Audit History</button>
               <button type="button" data-workspace="trade" aria-controls="workspace-trade">Trade Workspace</button>
-              <button type="button" data-workspace="enterprise" aria-controls="workspace-enterprise">Enterprise</button>
+              <button type="button" data-workspace="api" aria-controls="workspace-api">API</button>
               <button type="button" data-workspace="billing" aria-controls="workspace-billing">Credits &amp; Billing</button>
-              <button type="button" data-workspace="api" aria-controls="workspace-api">API Keys</button>
-              <button type="button" data-workspace="settings" aria-controls="workspace-settings">Settings</button>
+              <button type="button" data-workspace="settings" aria-controls="workspace-settings">Account / Settings</button>
+              <button type="button" class="workspace-signout" data-workspace-signout>Sign out</button>
             </nav>
             <div class="workspace-main">
               <div class="auth-status" id="dashboard-status" role="status"></div>
               <section class="workspace-panel" id="workspace-overview">
-                <h3>Welcome to your workspace</h3><p>Manage your supplier quotation reviews in one place.</p>
+                <h3>Welcome to your workspace</h3><p>Signed in as <span id="overview-email">—</span></p>
                 <div class="workspace-cards">
-                  <div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong><p>A verified balance is not connected to this page.</p></div>
-                  <div class="workspace-card"><h4>Audits completed</h4><strong>History unavailable</strong><p>Audit records are not connected to this page.</p></div>
+                  <div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong><p>Credit balance is not connected on this page.</p></div>
+                  <div class="workspace-card"><h4>Completed audits</h4><strong>History unavailable</strong><p>Audit records are not connected on this page.</p></div>
+                  <div class="workspace-card"><h4>Organization</h4><strong id="overview-company">No linked organization</strong><p id="overview-org-note">Company profile text is not organization membership.</p></div>
                 </div>
-                <p class="workspace-notice">Your organization and activity cannot be loaded from this page yet. Start with the audit workflow to see the required quotation details.</p>
                 <div class="workspace-actions"><button class="button primary" type="button" data-workspace-link="new-audit">New Supplier Price Audit</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button><button class="button secondary" type="button" data-workspace-link="history">View Audit History</button></div>
               </section>
               <section class="workspace-panel" id="workspace-new-audit" hidden>
-                <h3>New Supplier Price Audit</h3><p>This audit costs 1 credit when successfully completed. Current balance: unavailable.</p>
-                <p class="workspace-notice">Audit submission and balance verification are not connected to this page. A failed comparison or technical failure should consume no credits; this cannot be verified here. No credit will be charged from this page.</p>
+                <h3>Supplier Price Audit</h3><p>This audit costs 1 credit when successfully completed. Failed comparisons, missing references and technical failures should consume 0 credits.</p>
+                <div class="connection-state"><span class="connection-state-icon" aria-hidden="true">i</span><div><strong>Audit submission is not connected</strong><p>The fields below are a preview. No audit can be submitted or credits charged from this page.</p></div></div>
                 <form class="workspace-form" aria-label="Supplier Price Audit fields">
                   <div class="form-field"><label for="audit-commodity">Commodity</label><input id="audit-commodity" placeholder="e.g. copper" disabled></div>
                   <div class="form-field"><label for="audit-product">Product name</label><input id="audit-product" disabled></div>
@@ -410,41 +990,63 @@ button,a,input,textarea { outline-offset: 3px }
                   <div class="form-field"><label for="audit-unit">Unit</label><select id="audit-unit" disabled><option>Select unit</option><option>Metric tonne</option><option>Pound</option><option>Barrel</option><option>Troy ounce</option><option>Bushel</option><option>MMBtu</option></select></div>
                   <div class="form-field"><label for="audit-origin">Country of origin</label><input id="audit-origin" disabled></div>
                   <div class="form-field"><label for="audit-location">Delivery location</label><input id="audit-location" disabled></div>
-                  <div class="form-field"><label for="audit-terms">Delivery terms</label><select id="audit-terms" disabled><option>Select terms</option><option>FOB</option><option>CIF</option><option>EXW</option><option>DDP</option></select></div>
+                  <div class="form-field"><label for="audit-terms">Delivery terms</label><select id="audit-terms" disabled><option>Select terms</option><option>FOB</option><option>CIF</option><option>CFR</option><option>EXW</option></select></div>
                   <div class="form-field"><label for="audit-date">Quotation date</label><input id="audit-date" type="date" disabled></div>
                   <div><button type="button" class="button primary" disabled>Run audit</button></div>
                 </form>
               </section>
+              <section class="workspace-panel" id="workspace-matching" hidden>
+                <h3>Supplier Matching</h3><p>Compare sample suppliers against your commercial criteria.</p>
+                <p class="workspace-notice">Demo only: suppliers, quotations and scores are illustrative; no live supplier network is connected.</p>
+                <form class="workspace-form" id="matching-form">
+                  <div class="form-field"><label for="matching-commodity">Commodity</label><select id="matching-commodity"><option value="coffee">Coffee</option><option value="cocoa">Cocoa</option><option value="crude-oil">Crude Oil</option><option value="copper">Copper</option><option value="wheat">Wheat</option></select></div>
+                  <div class="form-field"><label for="matching-origin">Preferred origin (optional)</label><input id="matching-origin" placeholder="e.g. Brazil"></div>
+                  <div class="form-field"><label for="matching-terms">Delivery terms</label><select id="matching-terms"><option>FOB</option><option>CIF</option><option>CFR</option><option>EXW</option></select></div>
+                  <div class="form-field"><label for="matching-currency">Currency</label><select id="matching-currency"><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+                  <div><button type="submit" class="button primary">Run comparison</button></div>
+                </form>
+                <p class="matching-note">Scores show the share of selected criteria matched; prices are sample values and are not converted.</p>
+                <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Supplier</th><th>Origin</th><th>Quoted</th><th>Terms</th><th>Match score</th><th>Notes</th></tr></thead><tbody id="matching-results"><tr><td colspan="6">Choose criteria and run a demo comparison.</td></tr></tbody></table></div>
+              </section>
               <section class="workspace-panel" id="workspace-history" hidden>
-                <h3>Audit History</h3><p>Review your Supplier Price Audit records.</p>
-                <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Reference</th><th>Commodity</th><th>Product</th><th>Quoted price</th><th>Date</th><th>Status</th><th>Credits</th><th>Result</th></tr></thead><tbody><tr><td colspan="8">Audit history is not connected to this page.</td></tr></tbody></table></div>
-                <div class="workspace-actions"><button class="button secondary" type="button" data-workspace-link="new-audit">See audit fields</button></div>
+                <h3>Audit History</h3><p>Completed Supplier Price Audits for your account.</p><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Reference</th><th>Commodity</th><th>Product</th><th>Quoted price</th><th>Date</th><th>Status</th><th>Credits consumed</th></tr></thead><tbody><tr><td colspan="7">Audit history is not connected on this page.</td></tr></tbody></table></div><div class="workspace-actions"><button class="button secondary" type="button" data-workspace-link="new-audit">New Supplier Price Audit</button></div>
               </section>
               <section class="workspace-panel" id="workspace-trade" hidden>
-                <h3>Trade Workspace</h3><p>Organize trade cases, counterparties and supporting evidence.</p>
-                <p class="workspace-notice">Trade case creation, documents and readiness checks are not connected to this page. Readiness is not legal or regulatory certification.</p>
-                <div class="workspace-cards"><div class="workspace-card"><h4>Trade cases</h4><strong>Not connected</strong><p>Case information will appear when a data connection is available.</p></div><div class="workspace-card"><h4>Required checklist</h4><strong>Not connected</strong><p>Review supporting documents and missing information within each case.</p></div><div class="workspace-card"><h4>Analysis status</h4><strong>Not connected</strong><p>No analysis status can be shown here yet.</p></div><div class="workspace-card"><h4>Recent transactions</h4><strong>Not connected</strong><p>Transaction records are unavailable from this page.</p></div></div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Create trade case</button><button class="button secondary" type="button" disabled>Upload document</button><button class="button secondary" type="button" data-workspace-link="history">View audit history</button></div>
-              </section>
-              <section class="workspace-panel" id="workspace-enterprise" hidden>
-                <h3>Enterprise</h3><p>Plan a workspace for more complex trade workflows.</p>
-                <div class="workspace-cards"><div class="workspace-card"><h4>Organization access</h4><p>Multi-user workspaces and role-aware permissions.</p></div><div class="workspace-card"><h4>Commercial workflows</h4><p>More documents, counterparties and onboarding needs.</p></div><div class="workspace-card"><h4>Integrations</h4><p>Discuss internal systems and integration requirements.</p></div><div class="workspace-card"><h4>Custom onboarding</h4><p>Explore your organization’s workflow and rollout needs.</p></div></div>
-                <p class="workspace-notice">Enterprise availability is not verified on this page. Online inquiries are not connected; use your existing CAAFRAL LLC contact channel.</p>
-                <form class="workspace-form" aria-label="Enterprise inquiry"><div class="form-field"><label for="enterprise-name">Name</label><input id="enterprise-name" autocomplete="name" disabled></div><div class="form-field"><label for="enterprise-email">Work email</label><input id="enterprise-email" type="email" autocomplete="email" disabled></div><div class="form-field"><label for="enterprise-company">Organization</label><input id="enterprise-company" autocomplete="organization" disabled></div><div class="form-field"><label for="enterprise-needs">Your requirements</label><textarea id="enterprise-needs" disabled></textarea></div><div><button class="button primary" type="button" disabled>Send inquiry</button></div></form>
+                <h3>Trade Workspace</h3><p>Trade cases, counterparties, documents and transaction readiness in one view.</p>
+                <div class="workspace-cards"><div class="workspace-card"><h4>Trade cases</h4><strong>Not connected</strong><p>Cases and counterparties will appear when the workspace is connected.</p></div><div class="workspace-card"><h4>Document checklist</h4><strong>Not connected</strong><p>Review supporting documents within a trade case.</p></div><div class="workspace-card"><h4>Readiness status</h4><strong>Not connected</strong><p>Case review status will appear here.</p></div></div>
+                <div class="connection-state"><span class="connection-state-icon" aria-hidden="true">i</span><div><strong>Trade case and transaction data are not configured</strong><p>This application has no trade-workspace query or document service. Connect your existing protected data services to show actual cases, counterparties and transaction history.</p></div></div>
+                <p class="trade-footnote">The public Trade Workspace preview is illustrative. Readiness checks are not legal or regulatory certification.</p>
               </section>
               <section class="workspace-panel" id="workspace-billing" hidden>
-                <h3>Credits &amp; Billing</h3><p>One credit per successful audit. Credit packs are one-time purchases, not subscriptions.</p>
-                <div class="workspace-cards"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Unavailable</strong></div><div class="workspace-card"><h4>Credits consumed</h4><strong>Unavailable</strong></div></div>
-                <div class="workspace-prices"><div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits</p></div><div class="workspace-card"><h4>Starter</h4><strong>$5</strong><p>20 credits · $0.25 each</p></div><div class="workspace-card"><h4>Growth</h4><strong>$15</strong><p>100 credits · $0.15 each</p></div></div>
-                <p class="workspace-notice">Prices are proposed. Payment history and test-mode checkout are not connected to this page. No payment is taken here.</p>
-                <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th><th>Receipt</th></tr></thead><tbody><tr><td colspan="5">Transaction history is not connected to this page.</td></tr></tbody></table></div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Buy Credits</button></div>
+                <h3>Credits &amp; Billing</h3><p>1 successful Supplier Price Audit = 1 credit. One-time packs, not subscriptions.</p>
+                <div class="workspace-cards billing-balances"><div class="workspace-card"><h4>Available credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Free credits</h4><strong>Balance unavailable</strong></div><div class="workspace-card"><h4>Purchased credits</h4><strong>Balance unavailable</strong></div></div>
+                <section class="billing-section" aria-labelledby="billing-credit-heading">
+                <h4 class="workspace-section-label" id="billing-credit-heading">Credit Packs</h4>
+                <div class="workspace-prices">
+                  <div class="workspace-card"><h4>Free</h4><strong>$0</strong><p>5 credits · when eligible</p><button class="button secondary small" type="button" data-workspace-link="overview">Your workspace</button></div>
+                  <div class="workspace-card"><h4>Starter · one-time</h4><strong>$5</strong><p>20 credits</p><a class="button primary small" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></div>
+                  <div class="workspace-card"><h4>Growth · one-time</h4><strong>$15</strong><p>100 credits</p><a class="button primary small" href="https://buy.stripe.com/test_4gM5kD6u7eEa6612sU0co01" target="_blank" rel="noopener noreferrer" data-plan="growth">Buy Growth — Sandbox</a></div>
+                </div>
+                </section>
+                <section class="billing-section" aria-labelledby="billing-project-heading">
+                <h4 class="workspace-section-label" id="billing-project-heading">Project-Based Services</h4><p>One-time project purchases are separate from audit credits.</p>
+                <div class="workspace-prices project-workspace-prices">
+                  <div class="workspace-card"><h4>Standard Project</h4><strong>$300 per project</strong><p>One-time project service.</p><a class="button secondary small" href="https://buy.stripe.com/test_6oUeVf2TI4zc383eV4frW03" target="_blank" rel="noopener noreferrer">Buy Standard Project</a></div>
+                  <div class="workspace-card"><h4>Advanced Project</h4><strong>$500 per project</strong><p>One-time project service.</p><a class="button secondary small" href="https://buy.stripe.com/test_8x2fZj9i64zcgYT28ifrW04" target="_blank" rel="noopener noreferrer">Buy Advanced Project</a></div>
+                  <div class="workspace-card"><h4>Custom / Enterprise</h4><strong>Custom pricing</strong><p>Scope and requirements discussed separately.</p><a class="button primary small" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact Sales</a></div>
+                </div>
+                </section>
+                <section class="billing-section" aria-labelledby="billing-history-heading">
+                <h4 class="workspace-section-label" id="billing-history-heading">Transaction history</h4><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Date</th><th>Transaction</th><th>Credits</th><th>Status</th></tr></thead><tbody><tr><td colspan="4">Transaction history is not connected on this page.</td></tr></tbody></table></div>
+                </section>
               </section>
               <section class="workspace-panel" id="workspace-api" hidden>
-                <h3>API Keys</h3><p>Connect CommodityQuote to your internal workflows and systems.</p><p class="workspace-notice">API status, key management and documentation are not connected to this page. Use your existing CommodityQuote contact channel for integration inquiries. No keys are generated here.</p><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Key</th><th>Created</th><th>Status</th><th>Usage</th></tr></thead><tbody><tr><td colspan="4">API key information is not connected to this page.</td></tr></tbody></table></div><div class="workspace-actions"><button class="button secondary" type="button" disabled>Create API key</button><a class="button secondary" href="#contact">Integration inquiries</a></div>
+                <h3>API</h3><p>Connect commodity workflows to your internal systems.</p><div class="connection-state"><span class="connection-state-icon" aria-hidden="true">i</span><div><strong>API access status: not connected</strong><p>API documentation and key management are not available in this page. Contact your CAAFRAL LLC representative to request access. No keys are generated here.</p></div></div>
               </section>
               <section class="workspace-panel" id="workspace-settings" hidden>
-                <h3>Settings</h3><p>Manage your account and security.</p><div class="workspace-cards"><div class="workspace-card"><h4>Profile</h4><strong id="settings-email">—</strong><p>Signed-in account email.</p></div><div class="workspace-card"><h4>Organization &amp; membership</h4><strong>Not connected</strong><p>Organization details are unavailable on this page.</p></div><div class="workspace-card"><h4>Account security</h4><p>To change your password, sign out and use the password reset link on the login form.</p></div><div class="workspace-card"><h4>Preferences &amp; deletion</h4><strong>Not connected</strong><p>Account preferences and deletion are unavailable on this page.</p></div></div>
+                <h3>Account settings</h3><p>Manage your CommodityQuote sign-in and profile details.</p><div class="workspace-cards"><div class="workspace-card"><h4>Account email</h4><strong id="settings-email">—</strong><p>Your authenticated Supabase account.</p></div><div class="workspace-card"><h4>Company profile</h4><strong id="settings-company">Not provided</strong><p>Profile metadata only; this does not verify organization membership.</p></div><div class="workspace-card"><h4>Organization membership</h4><strong>Membership service needs setup</strong><p>No organization or membership query is configured.</p></div><div class="workspace-card"><h4>Account security</h4><p>Send a password reset link to your signed-in email address.</p><button class="button secondary small" id="settings-reset-password" type="button">Send password reset link</button></div></div>
+                <div class="auth-status" id="settings-status" role="status"></div>
+                <div class="account-management"><h4>Account Management · Delete My Account</h4><p>Account deletion is permanent and cannot be undone. Automated deletion is not available in this application; contact CAAFRAL to request account deletion.</p><a class="button secondary small" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer">Contact CAAFRAL about deletion</a></div>
               </section>
             </div>
           </div>
@@ -457,17 +1059,11 @@ button,a,input,textarea { outline-offset: 3px }
     <div class="container">
       <div class="section-heading"><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
       <div class="faq-list">
-        <div class="faq-item"><button type="button" aria-expanded="false">What does CommodityQuote do? <span>+</span></button><div class="faq-answer"><p>CommodityQuote is designed to organize commodity information, supplier quotations and commercial context. Supplier Price Audit is the initial use case; workspace connections vary by feature.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">What is a Supplier Price Audit? <span>+</span></button><div class="faq-answer"><p>A structured workflow to capture and review supplier quotation details. Audit processing is not available in the current site.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">How many credits does an audit cost? <span>+</span></button><div class="faq-answer"><p>The proposed model is one credit per successfully completed audit. Credit validation and deductions are not connected to this page.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">What happens if an audit fails? <span>+</span></button><div class="faq-answer"><p>The proposed policy is that unsuccessful, cancelled, or technically failed audits consume zero credits. Enforcement cannot be verified from this page.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Are free credits included? <span>+</span></button><div class="faq-answer"><p>The proposed model includes five free credits for each eligible organization. Allocation is not connected to this page and cannot be verified here.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Do credits expire? <span>+</span></button><div class="faq-answer"><p>The credit expiration policy has not been confirmed.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Can I purchase additional credits? <span>+</span></button><div class="faq-answer"><p>Starter and Growth are proposed one-time packs. Checkout is not connected to this page.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Are the sample commodity prices live? <span>+</span></button><div class="faq-answer"><p>No. The examples on this page are simulated and are not executable quotations or a live market feed.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Is an API available? <span>+</span></button><div class="faq-answer"><p>API availability and documentation are not verified on this page. Use your existing CommodityQuote contact channel for integration inquiries.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Are enterprise accounts available? <span>+</span></button><div class="faq-answer"><p>Enterprise availability is not verified on this page. Contact CAAFRAL LLC through your existing contact channel to discuss your requirements.</p></div></div>
-        <div class="faq-item"><button type="button" aria-expanded="false">Can I use the platform without a subscription? <span>+</span></button><div class="faq-answer"><p>The proposed pricing uses one-time credit packs, not subscriptions. Checkout is not connected to this page.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">What does CommodityQuote do? <span>+</span></button><div class="faq-answer"><p>CommodityQuote structures commodity information, supplier quotations and trade context across agriculture, energy and metals.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Is the product demonstration live market data? <span>+</span></button><div class="faq-answer"><p>No. The interactive comparison uses illustrative sample values in your browser. It is not a market feed, saved audit or operational audit service.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">How does credit pricing work? <span>+</span></button><div class="faq-answer"><p>The listed pricing model is one credit per successful Supplier Price Audit. Audit processing and credit deduction are not implemented in this site, so the model is not enforced here.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Are the Starter and Growth packs subscriptions? <span>+</span></button><div class="faq-answer"><p>No. They are one-time Stripe test-mode payment links. This site does not associate a purchase with the signed-in user or organization, confirm completed payments, or automatically allocate credits; its repository contains no payment webhook or fulfillment handler.</p></div></div>
+        <div class="faq-item"><button type="button" aria-expanded="false">Can I connect CommodityQuote to my systems? <span>+</span></button><div class="faq-answer"><p>API key management and API services are not configured in this application. Contact your CAAFRAL LLC representative about integration requirements.</p></div></div>
       </div>
     </div>
   </section>
@@ -475,20 +1071,26 @@ button,a,input,textarea { outline-offset: 3px }
   <section class="section" aria-labelledby="final-heading">
     <div class="container">
       <p class="eyebrow">Get started</p>
-      <h2 id="final-heading">Start with 5 free credits.</h2>
-      <p class="hero-support">Create an account to access your workspace. Free credit allocation is proposed and cannot be verified from this page.</p>
-      <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Create Free Account</a></div>
+      <h2 id="final-heading">Start with CommodityQuote.</h2>
+      <p class="hero-support">Create an account to access your workspace. Free credit allocation requires a connected credit ledger.</p>
+      <div class="hero-actions"><a class="button primary" href="#signup" data-auth-target="signup">Create Free Account</a></div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
+<footer class="footer" id="site-footer">
   <div class="container">
     <div class="footer-inner">
       <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</a>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#api">API Access</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#account">Login</a>
+        <a href="#story">About</a><a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#api">API Access</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#login">Login</a>
       </nav>
+      <div class="social-wrap"><span class="preview-label">Follow CAAFRAL</span><nav class="social-links" aria-label="CAAFRAL social media">
+        <a class="social-link" href="https://www.facebook.com/profile.php?id=61581660790693" target="_blank" rel="noopener noreferrer" aria-label="CAAFRAL on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg></a>
+        <a class="social-link" href="https://www.instagram.com/caafral/" target="_blank" rel="noopener noreferrer" aria-label="CAAFRAL on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+        <a class="social-link" href="https://x.com/caafral" target="_blank" rel="noopener noreferrer" aria-label="CAAFRAL on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg></a>
+        <a class="social-link" href="https://www.linkedin.com/company/caafral/" target="_blank" rel="noopener noreferrer" aria-label="CAAFRAL on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9h3.8v12H3.3V9Zm6.1 0H13v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.5 4.5 5.6V21h-3.8v-5.9c0-1.4 0-3.2-1.9-3.2s-2.2 1.5-2.2 3.1V21H9.4V9Z"/></svg></a>
+      </nav></div>
     </div>
     <div class="legal" id="terms"><details><summary>Terms</summary><p>These Terms govern use of the CommodityQuote website and related services. By using the service you agree to them.</p><p>CommodityQuote provides tools to compare supplier quotations with commodity market references. Features depend on plan and agreements. Sample or demo data is not live market data.</p><p>You may not misuse the service, bypass rate limits or access controls, or redistribute data beyond applicable license terms.</p><p>Comparisons are informational. They are not investment, trading, legal or procurement advice, and they are not an offer to buy or sell any instrument.</p><p>To the maximum extent permitted by law, the service is provided without warranties of any kind. Liability is limited as permitted under applicable law.</p></details></div>
     <div class="legal" id="privacy"><details><summary>Privacy</summary><p>This Privacy Policy describes how account and usage information is handled when you use CommodityQuote.</p><p>Account data (email, optional company name), authentication data, and technical data such as IP address and logs as needed to operate and secure the service. Benchmark inputs you submit may be processed to produce a comparison result.</p><p>To provide the service, authenticate users, maintain security, and communicate about the account when necessary.</p><p>We may use processors (hosting, authentication, email) under appropriate agreements. We do not sell personal information.</p><p>Data is retained as long as needed to operate the service and meet legal obligations, then deleted or anonymized where practicable.</p><p>Depending on your jurisdiction, you may have rights to access, correct, delete or export personal data, or to object to certain processing. Contact the operator of this site to exercise those rights.</p><p>Reasonable technical and organizational measures are applied. No method of transmission or storage is fully secure.</p><p>Updates to this policy will be posted on this page. Continued use after notice constitutes acceptance where permitted by law.</p></details></div>
@@ -528,22 +1130,31 @@ function clearStatus() {
 }
 function setBusy(button, busy, label) {
   button.disabled = busy;
+  button.dataset.busy = String(busy);
+  button.setAttribute('aria-busy', String(busy));
   button.textContent = busy ? label : button.dataset.label;
 }
 document.querySelectorAll('#signin-form button[type="submit"], #signup-form button[type="submit"], #forgot-form button[type="submit"], #recovery-form button[type="submit"]').forEach(button => {
   button.dataset.label = button.textContent;
 });
+document.getElementById('settings-reset-password').dataset.label = document.getElementById('settings-reset-password').textContent;
 
 function selectAuthTab(name) {
+  const route = name === 'signin' ? 'login' : name;
+  if (window.location.hash !== '#' + route) window.location.hash = route;
   document.querySelectorAll('.auth-tab').forEach(item => {
     const active = item.dataset.tab === name;
     item.classList.toggle('active', active);
     item.setAttribute('aria-selected', String(active));
   });
   document.querySelectorAll('.auth-panel').forEach(panel => panel.classList.remove('active'));
-  document.getElementById('panel-' + name).classList.add('active');
+  document.getElementById('panel-' + (name === 'signin' ? 'signin' : name)).classList.add('active');
   clearStatus();
 }
+let recoveringPassword = false;
+let currentSession = null;
+let workspaceVisible = false;
+let sessionResolved = false;
 document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => selectAuthTab(tab.dataset.tab)));
 document.addEventListener('click', event => {
   const link = event.target.closest('[data-auth-target]');
@@ -551,6 +1162,7 @@ document.addEventListener('click', event => {
 });
 document.getElementById('link-forgot').addEventListener('click', event => {
   event.preventDefault();
+  selectAuthTab('forgot');
   document.querySelectorAll('.auth-tab,.auth-panel').forEach(item => item.classList.remove('active'));
   document.getElementById('panel-forgot').classList.add('active');
   clearStatus();
@@ -559,6 +1171,46 @@ document.getElementById('link-back').addEventListener('click', event => {
   event.preventDefault();
   selectAuthTab('signin');
 });
+
+function renderAuthRoute() {
+  let route = window.location.hash.slice(1) || 'home';
+  if (currentSession?.user && !recoveringPassword && route !== 'workspace') {
+    window.location.hash = 'workspace';
+    route = 'workspace';
+  } else if (sessionResolved && !currentSession?.user && route === 'workspace') {
+    window.location.hash = 'login';
+    route = 'login';
+  }
+  const authRoute = ['account', 'login', 'signup', 'forgot', 'recover'].includes(route);
+  const showApp = Boolean(currentSession?.user) && !recoveringPassword;
+  const page = document.body;
+  page.classList.toggle('auth-route', authRoute);
+  page.classList.toggle('recovery-route', authRoute && route === 'recover');
+  document.getElementById('site-nav').style.display = authRoute ? 'none' : '';
+  document.getElementById('auth-state').style.display = authRoute ? 'none' : '';
+  document.getElementById('auth-back').style.display = authRoute ? '' : 'none';
+  document.getElementById('menu-toggle').style.display = authRoute ? 'none' : '';
+  document.getElementById('account-heading').style.display = showApp ? 'none' : '';
+  document.getElementById('auth-forms').style.display = showApp || route === 'recover' ? 'none' : '';
+  document.getElementById('auth-recovery').style.display = !showApp && (recoveringPassword || route === 'recover') ? '' : 'none';
+  document.getElementById('auth-dashboard').style.display = showApp ? '' : 'none';
+
+  const tab = route === 'signup' ? 'signup' : route === 'forgot' ? 'forgot' : 'signin';
+  document.getElementById('account-title').textContent =
+    route === 'signup' ? 'Create your CommodityQuote account' :
+    route === 'forgot' ? 'Reset your password' :
+    route === 'recover' ? 'Choose a new password' :
+    'Log in to CommodityQuote';
+  document.querySelectorAll('.auth-tab').forEach(item => {
+    const active = item.dataset.tab === tab;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll('.auth-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'panel-' + (route === 'recover' ? 'recover' : tab)));
+  document.getElementById('auth-tabs').style.display = route === 'forgot' || route === 'recover' ? 'none' : '';
+}
+window.addEventListener('hashchange', renderAuthRoute);
+renderAuthRoute();
 
 async function submitAuth(event, buttonId, busyLabel, action, successMessage) {
   event.preventDefault();
@@ -594,7 +1246,7 @@ document.getElementById('signup-form').addEventListener('submit', event => submi
     email: document.getElementById('su-email').value.trim(),
     password: document.getElementById('su-password').value,
     options: {
-      emailRedirectTo: window.location.origin,
+      emailRedirectTo: window.location.origin + window.location.pathname + '#login',
       data: { company: document.getElementById('su-company').value.trim() }
     }
   }),
@@ -604,28 +1256,165 @@ document.getElementById('forgot-form').addEventListener('submit', event => submi
   event, 'fp-submit', 'Sending…',
   () => supabase.auth.resetPasswordForEmail(
     document.getElementById('fp-email').value.trim(),
-    { redirectTo: window.location.origin + window.location.pathname + '#account' }
+    { redirectTo: window.location.origin + window.location.pathname + '#recover' }
   ),
   'Reset link sent. Check your email.'
 ));
 
-let recoveringPassword = false;
-let currentSession = null;
+const demoProducts = {
+  coffee: { name: 'Green coffee', sector: 'Agriculture', grade: 'Arabica, Grade 2', origin: 'Ethiopia', quantity: 10, unit: '60 kg bag', totalA: 2600, totalB: 2550, supplierA: 'Meridian Coffee (sample)', supplierB: 'Northstar Trading (sample)' },
+  cocoa: { name: 'Cocoa beans', sector: 'Agriculture', grade: 'Grade 1', origin: 'Ghana', quantity: 15, unit: 'Metric tonne', totalA: 114000, totalB: 109500, supplierA: 'Meridian Cocoa (sample)', supplierB: 'Northstar Trading (sample)' },
+  wheat: { name: 'Wheat grain', sector: 'Agriculture', grade: 'Milling grade', origin: 'Canada', quantity: 25, unit: 'Metric tonne', totalA: 6500, totalB: 6250, supplierA: 'Meridian Grains (sample)', supplierB: 'Northstar Trading (sample)' },
+  'crude-oil': { name: 'Crude oil', sector: 'Energy', grade: 'Light sweet', origin: 'United States', quantity: 1000, unit: 'Barrel', totalA: 76000, totalB: 74500, supplierA: 'Meridian Energy (sample)', supplierB: 'Northstar Trading (sample)' },
+  'natural-gas': { name: 'Natural gas', sector: 'Energy', grade: 'Pipeline quality', origin: 'United States', quantity: 10000, unit: 'MMBtu', totalA: 32000, totalB: 30400, supplierA: 'Meridian Energy (sample)', supplierB: 'Northstar Trading (sample)' },
+  copper: { name: 'Copper cathode', sector: 'Metals', grade: 'Grade A cathode', origin: 'Chile', quantity: 20, unit: 'Metric tonne', totalA: 184000, totalB: 180000, supplierA: 'Meridian Metals (sample)', supplierB: 'Northstar Trading (sample)' },
+  aluminium: { name: 'Aluminium ingot', sector: 'Metals', grade: 'P1020A', origin: 'Australia', quantity: 20, unit: 'Metric tonne', totalA: 52000, totalB: 50600, supplierA: 'Meridian Metals (sample)', supplierB: 'Northstar Trading (sample)' },
+  steel: { name: 'Hot-rolled steel', sector: 'Metals', grade: 'Commercial grade', origin: 'Türkiye', quantity: 30, unit: 'Metric tonne', totalA: 22500, totalB: 21900, supplierA: 'Meridian Steel (sample)', supplierB: 'Northstar Trading (sample)' }
+};
+const demoForm = document.getElementById('demo-audit-form');
+const demoCurrency = document.getElementById('demo-currency');
+const demoValue = id => String(document.getElementById(id).value ?? '');
+function renderDemoComparison() {
+  const product = demoProducts[demoValue('demo-product')] ?? demoProducts.copper;
+  document.getElementById('demo-wrap').dataset.sector = product.sector.toLowerCase();
+  const quantity = Number(demoValue('demo-quantity'));
+  const amountA = Number(demoValue('demo-total-a'));
+  const amountB = Number(demoValue('demo-total-b'));
+  const rateA = amountA / quantity;
+  const rateB = amountB / quantity;
+  const currency = demoCurrency.value || 'USD';
+  const unit = demoValue('demo-unit') || 'unit';
+  const supplierA = demoValue('demo-supplier-a').trim() || 'Supplier A';
+  const supplierB = demoValue('demo-supplier-b').trim() || 'Supplier B';
+  const formatPrice = value => new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(value);
+  const valid = Number.isFinite(quantity) && quantity > 0 && Number.isFinite(amountA) && amountA > 0 && Number.isFinite(amountB) && amountB > 0;
+  const flags = [];
+  if (!demoValue('demo-origin').trim()) flags.push('origin');
+  if (!demoValue('demo-grade').trim()) flags.push('grade / specification');
+  if (!demoValue('demo-date')) flags.push('quotation date');
+  if (!demoValue('demo-terms')) flags.push('delivery terms');
+  if (!demoValue('demo-supplier-a').trim()) flags.push('Supplier A name');
+  if (!demoValue('demo-supplier-b').trim()) flags.push('Supplier B name');
+  const flagEl = document.getElementById('demo-flags');
+  if (!valid) {
+    document.getElementById('demo-winner').textContent = 'Enter a positive quantity and both total quotations';
+    document.getElementById('demo-difference').textContent = '';
+    document.getElementById('demo-delta').textContent = 'Comparison needs valid values';
+    document.getElementById('demo-value-a').textContent = '—';
+    document.getElementById('demo-value-b').textContent = '—';
+    document.getElementById('demo-bar-a').style.width = '0%';
+    document.getElementById('demo-bar-b').style.width = '0%';
+    flagEl.classList.remove('clear');
+    flagEl.textContent = 'Review flag: provide a positive quantity and two positive total quotations to compare.';
+    return;
+  }
+  const perUnitA = rateA;
+  const perUnitB = rateB;
+  const difference = Math.abs(perUnitA - perUnitB);
+  const average = (perUnitA + perUnitB) / 2;
+  const percent = average ? difference / average * 100 : 0;
+  const lowerSupplier = perUnitA === perUnitB ? 'Quotes align' : perUnitA < perUnitB ? supplierA : supplierB;
+  document.getElementById('demo-winner').textContent = lowerSupplier;
+  document.getElementById('demo-difference').textContent = `${formatPrice(difference)} / ${unit} difference`;
+  document.getElementById('demo-delta').textContent = perUnitA === perUnitB ? 'Same normalized price' : `${percent.toFixed(2)}% difference`;
+  document.getElementById('demo-label-a').textContent = supplierA;
+  document.getElementById('demo-label-b').textContent = supplierB;
+  document.getElementById('demo-value-a').textContent = `${formatPrice(perUnitA)} / ${unit}`;
+  document.getElementById('demo-value-b').textContent = `${formatPrice(perUnitB)} / ${unit}`;
+  const maxPrice = Math.max(perUnitA, perUnitB);
+  document.getElementById('demo-bar-a').style.width = `${Math.max(10, perUnitA / maxPrice * 100)}%`;
+  document.getElementById('demo-bar-b').style.width = `${Math.max(10, perUnitB / maxPrice * 100)}%`;
+  document.getElementById('demo-basis').textContent = `${quantity} ${unit} · ${currency} per ${unit}`;
+  document.getElementById('demo-context').textContent = `${product.name} · ${product.sector} · ${demoValue('demo-origin').trim() || 'Origin not provided'}`;
+  document.getElementById('demo-delivery').textContent = demoValue('demo-terms') || 'Not provided';
+  flagEl.classList.toggle('clear', flags.length === 0);
+  flagEl.textContent = flags.length ? `Review flags: missing ${flags.join(', ')}. Compare prices only after checking specification and delivery terms.` : 'No missing fields in this sample. Verify grade, origin and delivery terms before comparing offers.';
+}
+demoForm.addEventListener('input', renderDemoComparison);
+demoForm.addEventListener('submit', event => {
+  event.preventDefault();
+  renderDemoComparison();
+});
+document.getElementById('demo-product').addEventListener('change', event => {
+  const product = demoProducts[event.target.value];
+  document.getElementById('demo-grade').value = product.grade;
+  document.getElementById('demo-origin').value = product.origin;
+  document.getElementById('demo-quantity').value = product.quantity;
+  document.getElementById('demo-unit').value = product.unit;
+  document.getElementById('demo-total-a').value = product.totalA;
+  document.getElementById('demo-total-b').value = product.totalB;
+  document.getElementById('demo-supplier-a').value = product.supplierA;
+  document.getElementById('demo-supplier-b').value = product.supplierB;
+  renderDemoComparison();
+});
+renderDemoComparison();
+
+const matchingSamples = {
+  coffee: [{ supplier: 'Sample Supplier A', origin: 'Brazil', quoted: 'USD 260 / 60 kg bag', terms: 'FOB' }, { supplier: 'Sample Supplier B', origin: 'Ethiopia', quoted: 'USD 265 / 60 kg bag', terms: 'CIF' }],
+  cocoa: [{ supplier: 'Sample Supplier A', origin: 'Ghana', quoted: 'USD 7,600 / metric tonne', terms: 'FOB' }, { supplier: 'Sample Supplier B', origin: 'Ecuador', quoted: 'USD 7,400 / metric tonne', terms: 'CFR' }],
+  'crude-oil': [{ supplier: 'Sample Supplier A', origin: 'United States', quoted: 'USD 76 / barrel', terms: 'FOB' }, { supplier: 'Sample Supplier B', origin: 'Norway', quoted: 'USD 78 / barrel', terms: 'CIF' }],
+  copper: [{ supplier: 'Sample Supplier A', origin: 'Chile', quoted: 'USD 9,200 / metric tonne', terms: 'FOB' }, { supplier: 'Sample Supplier B', origin: 'Peru', quoted: 'USD 9,100 / metric tonne', terms: 'EXW' }],
+  wheat: [{ supplier: 'Sample Supplier A', origin: 'Canada', quoted: 'USD 260 / metric tonne', terms: 'FOB' }, { supplier: 'Sample Supplier B', origin: 'Australia', quoted: 'USD 255 / metric tonne', terms: 'CFR' }]
+};
+document.getElementById('matching-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const samples = matchingSamples[document.getElementById('matching-commodity').value];
+  const preferredOrigin = document.getElementById('matching-origin').value.trim().toLowerCase();
+  const terms = document.getElementById('matching-terms').value;
+  const currency = document.getElementById('matching-currency').value;
+  const results = document.getElementById('matching-results');
+  results.replaceChildren();
+  samples.forEach(sample => {
+    const matches = [sample.terms === terms, currency === 'USD'];
+    if (preferredOrigin) matches.push(sample.origin.toLowerCase() === preferredOrigin);
+    const score = Math.round(matches.filter(Boolean).length / matches.length * 100);
+    const notes = [];
+    if (preferredOrigin && sample.origin.toLowerCase() !== preferredOrigin) notes.push('Origin differs');
+    if (sample.terms !== terms) notes.push('Terms differ');
+    if (currency !== 'USD') notes.push('Currency differs');
+    const row = document.createElement('tr');
+    [sample.supplier, sample.origin, sample.quoted, sample.terms, `${score}%`, notes.join(' · ') || 'Criteria match'].forEach(value => {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+    results.appendChild(row);
+  });
+});
+
 function renderAuthState(session) {
+  sessionResolved = true;
   currentSession = session;
   const loggedIn = Boolean(session?.user);
-  document.getElementById('account-heading').style.display = loggedIn ? 'none' : '';
-  document.getElementById('auth-forms').style.display = loggedIn ? 'none' : '';
-  document.getElementById('auth-recovery').style.display = loggedIn && recoveringPassword ? '' : 'none';
-  document.getElementById('auth-dashboard').style.display = loggedIn && !recoveringPassword ? '' : 'none';
-  document.getElementById('dash-email').textContent = loggedIn ? session.user.email : '—';
-  document.getElementById('settings-email').textContent = loggedIn ? session.user.email : '—';
+  const route = window.location.hash.slice(1);
+  const showApp = loggedIn && !recoveringPassword;
+  if (showApp && route !== 'workspace') window.location.hash = 'workspace';
+  if (!loggedIn && route === 'workspace') window.location.hash = 'login';
+  const email = loggedIn ? session.user.email ?? '—' : '—';
+  const company = loggedIn && typeof session.user.user_metadata?.company === 'string'
+    ? session.user.user_metadata.company.trim()
+    : '';
+  document.getElementById('account-heading').style.display = showApp ? 'none' : '';
+  document.getElementById('auth-forms').style.display = showApp || route === 'recover' ? 'none' : '';
+  document.getElementById('auth-recovery').style.display = !showApp && (recoveringPassword || route === 'recover') ? '' : 'none';
+  document.getElementById('auth-dashboard').style.display = showApp ? '' : 'none';
+  document.getElementById('home').classList.toggle('app-mode', showApp);
+  document.getElementById('site-header').style.display = showApp ? 'none' : '';
+  document.getElementById('site-footer').style.display = showApp ? 'none' : '';
+  if (showApp && !workspaceVisible && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+  workspaceVisible = showApp;
+  document.getElementById('dash-email').textContent = email;
+  document.getElementById('overview-email').textContent = email;
+  document.getElementById('settings-email').textContent = email;
+  document.getElementById('dash-company').textContent = company ? `Company profile · ${company}` : 'No company profile provided';
+  document.getElementById('settings-company').textContent = company || 'Not provided';
+  document.getElementById('overview-company').textContent = company || 'No linked organization';
+  document.getElementById('overview-org-note').textContent = company
+    ? 'Company name is profile metadata; organization membership is not configured.'
+    : 'No organization membership service is configured.';
   const nav = document.getElementById('auth-state');
-  if (loggedIn) {
-    nav.innerHTML = '<a class="button secondary small" href="#account">Account</a>';
-  } else {
-    nav.innerHTML = '<a class="button secondary small" href="#account">Log in</a><a class="button primary small" href="#account" data-auth-target="signup">Start Free</a>';
-  }
+  nav.innerHTML = '<a class="button secondary small" href="#login">Log in</a><a class="button primary small" href="#signup" data-auth-target="signup">Start Free</a>';
+  renderAuthRoute();
 }
 if (supabase) {
   supabase.auth.getSession().then(({ data, error }) => {
@@ -638,15 +1427,19 @@ if (supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') {
       recoveringPassword = true;
-      window.location.hash = 'account';
+      window.location.hash = 'recover';
     } else if (event === 'SIGNED_OUT') {
       recoveringPassword = false;
       const dashboardStatus = document.getElementById('dashboard-status');
       dashboardStatus.className = 'auth-status';
       dashboardStatus.textContent = '';
+      const settingsStatus = document.getElementById('settings-status');
+      settingsStatus.className = 'auth-status';
+      settingsStatus.textContent = '';
       showWorkspace('overview');
     }
     renderAuthState(session);
+    if (event === 'SIGNED_OUT') window.location.hash = 'login';
   });
 } else {
   renderAuthState(null);
@@ -686,9 +1479,9 @@ document.getElementById('recovery-form').addEventListener('submit', async event 
     setBusy(button, false, '');
   }
 });
-document.getElementById('btn-signout').addEventListener('click', async () => {
+async function signOut(event) {
   if (!supabase) return;
-  const button = document.getElementById('btn-signout');
+  const button = event.currentTarget;
   button.disabled = true;
   try {
     const { error } = await supabase.auth.signOut();
@@ -700,6 +1493,33 @@ document.getElementById('btn-signout').addEventListener('click', async () => {
     status.textContent = error instanceof Error ? error.message : 'Could not sign out. Please try again.';
   } finally {
     button.disabled = false;
+  }
+}
+document.getElementById('btn-signout').addEventListener('click', signOut);
+document.querySelectorAll('[data-workspace-signout]').forEach(button => button.addEventListener('click', signOut));
+document.getElementById('settings-reset-password').addEventListener('click', async event => {
+  const status = document.getElementById('settings-status');
+  status.className = 'auth-status';
+  status.textContent = '';
+  if (!supabase || !currentSession?.user?.email) {
+    status.className = 'auth-status error';
+    status.textContent = 'Your signed-in email is unavailable. Sign in again before requesting a password reset.';
+    return;
+  }
+  const button = event.currentTarget;
+  setBusy(button, true, 'Sending reset link…');
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(currentSession.user.email, {
+      redirectTo: window.location.origin + window.location.pathname + '#recover'
+    });
+    if (error) throw error;
+    status.className = 'auth-status success';
+    status.textContent = `Password reset link sent to ${currentSession.user.email}.`;
+  } catch (error) {
+    status.className = 'auth-status error';
+    status.textContent = error instanceof Error ? error.message : 'Could not send a password reset link. Please try again.';
+  } finally {
+    setBusy(button, false, '');
   }
 });
 
