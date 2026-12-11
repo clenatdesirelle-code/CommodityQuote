@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function createHarness(initialSession = null) {
+function createHarness(initialSession = null, storage = new Map()) {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]
     .replace(/^import .*;$/m, '');
@@ -40,6 +40,12 @@ function createHarness(initialSession = null) {
   const panels = names.map(name => element('workspace-' + name));
   const quickAction = element('history-action');
   quickAction.dataset.workspaceLink = 'history';
+  const toolLinks = ['price-compare', 'spec-check', 'doc-review', 'landed-cost', 'trade-terms', 'new-audit'].map(name => {
+    const link = element('public-' + name);
+    link.dataset.publicTool = name;
+    return link;
+  });
+  const documentListeners = {};
   let notify;
   const document = {
     body: element('body'),
@@ -48,6 +54,7 @@ function createHarness(initialSession = null) {
       if (selector === '.workspace-panel') return panels;
       if (selector === '[data-workspace]') return buttons;
       if (selector === '[data-workspace-link]') return [quickAction];
+      if (selector === '[data-public-tool]') return toolLinks;
       if (selector === '.auth-tab') return ['signin', 'signup'].map(name => {
         const tab = element('tab-' + name);
         tab.dataset.tab = name;
@@ -56,7 +63,7 @@ function createHarness(initialSession = null) {
       if (selector === '.auth-panel') return ['signin', 'signup', 'forgot', 'recover'].map(name => element('panel-' + name));
       return [];
     },
-    addEventListener() {}
+    addEventListener(name, callback) { documentListeners[name] = callback; }
   };
   const auth = {
     getSession: async () => ({ data: { session: initialSession }, error: null }),
@@ -65,15 +72,47 @@ function createHarness(initialSession = null) {
   const windowListeners = {};
   const window = {
     location: { origin: 'https://example.test', pathname: '/', hash: '' },
-    addEventListener(name, callback) { windowListeners[name] = callback; }
+    addEventListener(name, callback) { windowListeners[name] = callback; },
+    sessionStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: key => storage.delete(key)
+    }
   };
   vm.runInNewContext(script, {
     document, URL, Error,
     window,
     createClient: () => ({ auth })
   });
-  return { element, names, buttons, panels, quickAction, window, route: () => windowListeners.hashchange(), notify: (...args) => notify(...args) };
+  return { element, names, buttons, panels, quickAction, window, documentListeners, route: () => windowListeners.hashchange(), notify: (...args) => notify(...args) };
 }
+
+test('homepage signup CTA selects signup instead of following the account anchor', async () => {
+  const app = createHarness();
+  await new Promise(resolve => setImmediate(resolve));
+  let prevented = false;
+  app.documentListeners.click({
+    target: { closest: () => ({ dataset: { authTarget: 'signup' } }) },
+    preventDefault() { prevented = true; }
+  });
+  assert.equal(prevented, true);
+  assert.equal(app.window.location.hash, 'signup');
+  assert.equal(app.element('panel-signup').classList.contains('active'), true);
+});
+
+test('homepage tool links open the selected tool after sign-in and survive a reload', async () => {
+  const storage = new Map();
+  const app = createHarness(null, storage);
+  await new Promise(resolve => setImmediate(resolve));
+  app.element('public-landed-cost').listeners.click();
+  const restored = createHarness({ user: { email: 'buyer@example.test' } }, storage);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(restored.panels.filter(panel => !panel.hidden).map(panel => panel.id), ['workspace-landed-cost']);
+  assert.equal(storage.has('commodityquote-public-tool'), false);
+  restored.element('nav-history').listeners.click();
+  restored.notify('TOKEN_REFRESHED', { user: { email: 'buyer@example.test' } });
+  assert.deepEqual(restored.panels.filter(panel => !panel.hidden).map(panel => panel.id), ['workspace-history']);
+});
 
 test('workspace navigation and quick actions select one panel at a time', async () => {
   const app = createHarness();

@@ -722,6 +722,49 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
   #home.app-mode .workspace-nav button.active { box-shadow: inset 0 -3px var(--cyan); }
   #home.app-mode .billing-balances { grid-template-columns: 1fr; }
 }
+/* Public homepage */
+#buyer-friction { background: #f5f8fa; color: #17364b; }
+.friction-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.friction-card { padding: 21px; border: 1px solid #dbe5ed; border-radius: var(--radius); background: #fff; }
+.friction-card h3 { color: #17364b; }
+.friction-card p { margin-top: 9px; color: #526977; font-size: .88rem; }
+.buyer-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+.buyer-stat { padding: 16px 0; border-top: 2px solid var(--blue); }
+.buyer-stat strong { display: block; color: #17364b; font-size: 1.45rem; }
+.buyer-stat span { color: #526977; font-size: .85rem; }
+#buyer-tools { color: var(--text); background: var(--bg); border-color: var(--line); }
+#buyer-tools .section-heading h2 { color: var(--text); }
+#buyer-tools .section-heading p:not(.eyebrow) { color: var(--muted); }
+#buyer-tools .eyebrow { color: var(--cyan); }
+.buyer-tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.buyer-tool { display: block; padding: 21px; color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.buyer-tool span { display: block; margin-top: 10px; color: #b7ddeb; font-size: .78rem; }
+.demo-stages span { padding: 5px 8px; border: 1px solid transparent; border-radius: 7px; }
+.demo-stages span.active { border-color: var(--cyan); color: #07526d; }
+.demo-cta { margin-top: 22px; }
+.hero .button.secondary { background: #ffffff10; backdrop-filter: blur(8px); }
+@media (max-width: 900px) {
+  .friction-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .buyer-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .friction-grid, .buyer-tools-grid { grid-template-columns: 1fr; }
+  .buyer-stats { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro { animation: hero-rise .6s ease both; }
+  @keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .motion-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .motion-ready .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .08s !important; }
+  .reveal-delay-2 { transition-delay: .16s !important; }
+  .reveal-delay-3 { transition-delay: .24s !important; }
+  .reveal-delay-4 { transition-delay: .32s !important; }
+  #home > section:not(#account) .button { transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+  #home > section:not(#account) .button:hover { transform: translateY(-1px); }
+  .friction-card, .buyer-tool, #home > section:not(#account) .info-card, #home > section:not(#account) .price-card, #home > section:not(#account) .feature { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .friction-card:hover, .buyer-tool:hover, #home > section:not(#account) .info-card:hover, #home > section:not(#account) .price-card:hover, #home > section:not(#account) .feature:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: 0 12px 40px #0002; }
+}
 </style>
 </head>
 <body>
@@ -742,13 +785,13 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 <main id="home">
   <section class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="hero-intro">
         <p class="eyebrow">CommodityQuote — The intelligence layer for commodity trade.</p>
-        <h1>Bring clarity to every commodity quote.</h1>
-        <p class="hero-copy">Structure supplier quotations, compare commercial terms and bring trade information into one clearer workspace.</p>
-        <p class="hero-support"><strong>Built for agriculture, energy and metals.</strong> Start with a guided Supplier Price Audit experience.</p>
+        <h1>When buying coffee, the quote never ends.</h1>
+        <p class="hero-copy">Pricing, quality, specs, certificates, freight, payment terms — the same drag for cocoa, rice, energy and metals.</p>
+        <p class="hero-support">CommodityQuote structures supplier quotations in one workspace so buyers stop waiting and start deciding.</p>
         <div class="sector-pills" aria-label="Commodity sectors"><span class="sector-pill agriculture">Agriculture</span><span class="sector-pill energy">Energy</span><span class="sector-pill metals">Metals</span></div>
-        <div class="hero-actions"><a class="button primary" href="#signup" data-auth-target="signup">Start Free</a><a class="button secondary" href="#platform">Explore the Platform</a></div>
+        <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#demo">See the demo</a></div>
       </div>
       <div class="preview" aria-label="Illustrative Supplier Price Audit interface preview">
         <div class="preview-top"><span class="preview-top-title"><span class="preview-dot" aria-hidden="true"></span> CommodityQuote / Workspace</span><span class="preview-label">Illustrative interface</span></div>
@@ -767,12 +810,26 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </div>
   </section>
 
+  <section class="section" id="buyer-friction">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">The buyer problem</p><h2>A quote is more than a price.</h2><p>“When I buy coffee, the process of getting a quote drags on. Pricing, quality, specifications, certificates — then authenticity, freight, details, payment terms (letter of credit). That’s the problem.”</p><p>The same back and forth affects cocoa, rice, energy and metals.</p></div>
+      <div class="friction-grid">
+        <article class="friction-card reveal"><h3>Price</h3><p>Quotes arrive in different units and currencies.</p></article>
+        <article class="friction-card reveal reveal-delay-1"><h3>Specs</h3><p>Quality and grade details need checking.</p></article>
+        <article class="friction-card reveal reveal-delay-2"><h3>Documents</h3><p>Certificates and authenticity evidence may be missing.</p></article>
+        <article class="friction-card reveal reveal-delay-3"><h3>Freight</h3><p>Delivery costs and responsibilities need clarity.</p></article>
+        <article class="friction-card reveal reveal-delay-4"><h3>Payment terms</h3><p>Letters of credit and other terms take review.</p></article>
+      </div>
+      <div class="buyer-stats" aria-label="Workspace at a glance"><div class="buyer-stat"><strong>5</strong><span>quote friction areas</span></div><div class="buyer-stat"><strong>3</strong><span>commodity sectors</span></div><div class="buyer-stat"><strong>1</strong><span>unified workspace</span></div></div>
+    </div>
+  </section>
+
   <section class="section" id="demo">
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Explore the product</p><h2>See a quotation become a structured comparison.</h2><p>Adjust the sample details to see how consistent units, comparable quotes and review flags fit together.</p></div>
       <div class="demo-wrap" id="demo-wrap" data-sector="metals">
-        <div class="demo-topbar"><strong>Supplier Price Audit · guided sample</strong><span class="demo-tag">Illustrative data · not a live audit</span></div>
-        <div class="demo-stages" aria-label="Demonstration workflow"><span>01 Input</span><span>02 Normalize</span><span>03 Compare</span><span>04 Review</span><span>05 Result</span></div>
+        <div class="demo-topbar"><strong>Supplier Price Audit · guided sample</strong><span class="demo-tag">Illustrative only · not live market data · not charged</span></div>
+        <div class="demo-stages" aria-label="Demonstration workflow"><span class="active" aria-current="step">01 Input</span><span>02 Normalize</span><span>03 Compare</span><span>04 Review</span><span>05 Result</span></div>
         <div class="demo-content">
           <form class="demo-inputs" id="demo-audit-form">
             <h3 class="demo-group-title">1. Review the supplier quotations</h3>
@@ -808,6 +865,21 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
           </div>
         </div>
         <p class="demo-disclaimer">Demonstration workflow only. Sample data is not live market intelligence. Comparisons run in your browser and are not saved or charged.</p>
+      </div>
+      <div class="demo-cta"><a class="button primary" href="#account" data-auth-target="signup">Start Free to explore this in your workspace</a><p class="table-note">Live audit submission is pending backend integration.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="buyer-tools">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Buyer tools</p><h2>Bring each piece into focus.</h2><p>Explore the tools free. Analysis is pending backend integration.</p></div>
+      <div class="buyer-tools-grid">
+        <a class="buyer-tool" href="#signup" data-public-tool="price-compare"><strong>Price Comparison</strong><span>Preview free · 1 credit if successful</span></a>
+        <a class="buyer-tool" href="#signup" data-public-tool="spec-check"><strong>Specification Checker</strong><span>Preview free · 1 credit if successful</span></a>
+        <a class="buyer-tool" href="#signup" data-public-tool="doc-review"><strong>Document Review</strong><span>Preview free · 1 credit if successful</span></a>
+        <a class="buyer-tool" href="#signup" data-public-tool="landed-cost"><strong>Landed Cost</strong><span>Preview free · 1 credit if successful</span></a>
+        <a class="buyer-tool" href="#signup" data-public-tool="trade-terms"><strong>Trade Terms</strong><span>Preview free · 1 credit if successful</span></a>
+        <a class="buyer-tool" href="#signup" data-public-tool="new-audit"><strong>Supplier Price Audit</strong><span>Preview free · 1 credit if successful</span></a>
       </div>
     </div>
   </section>
@@ -888,12 +960,6 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
         <article class="info-card"><span class="badge">Illustrative schema</span><h3>Commodity reference fields</h3><dl class="schema-list"><div><dt>Commodity</dt><dd>Instrument or product identifier</dd></div><div><dt>Specification</dt><dd>Grade and relevant product characteristics</dd></div><div><dt>Value &amp; unit</dt><dd>Price, currency and measurement unit</dd></div><div><dt>Source &amp; time</dt><dd>Source identifier and observation timestamp</dd></div><div><dt>Quality</dt><dd>Flags and limitations for interpretation</dd></div></dl></article>
         <article class="info-card"><span class="badge">Simulated examples</span><h3>Sample commodity references</h3><p>Illustrative values only — not live data, executable quotations, or a connected feed.</p><div class="workspace-table-wrap"><table class="workspace-table" style="min-width:0"><thead><tr><th>Instrument</th><th>Sample value</th><th>Unit</th></tr></thead><tbody><tr><td>Gold</td><td>2,341.60</td><td>USD / troy oz</td></tr><tr><td>WTI crude</td><td>78.34</td><td>USD / bbl</td></tr><tr><td>Wheat</td><td>562.25</td><td>USc / bu</td></tr></tbody></table></div><p class="table-note">Source: simulated · Timestamp: not applicable · Quality: demo</p></article>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="buyer-problem">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">Built for buyers</p><h2>Bring the quote process together.</h2><p>Buying coffee, cocoa, rice, energy or metals can mean endless back and forth on pricing, quality, specifications, certificates, authenticity, freight and payment terms, including letters of credit. CommodityQuote organizes the missing pieces in one workspace so buyers spend less time waiting.</p></div>
     </div>
   </section>
 
@@ -1265,10 +1331,23 @@ let recoveringPassword = false;
 let currentSession = null;
 let workspaceVisible = false;
 let sessionResolved = false;
+let requestedPublicTool = null;
+const publicTools = ['price-compare', 'spec-check', 'doc-review', 'landed-cost', 'trade-terms', 'new-audit'];
+document.querySelectorAll('[data-public-tool]').forEach(link => link.addEventListener('click', () => {
+  requestedPublicTool = link.dataset.publicTool;
+  try {
+    window.sessionStorage?.setItem('commodityquote-public-tool', requestedPublicTool);
+  } catch (error) {
+    console.warn('Could not retain the selected tool across page reloads.', error);
+  }
+}));
 document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => selectAuthTab(tab.dataset.tab)));
 document.addEventListener('click', event => {
   const link = event.target.closest('[data-auth-target]');
-  if (link) selectAuthTab(link.dataset.authTarget);
+  if (link) {
+    event.preventDefault();
+    selectAuthTab(link.dataset.authTarget);
+  }
 });
 document.getElementById('link-forgot').addEventListener('click', event => {
   event.preventDefault();
@@ -1441,9 +1520,18 @@ function renderDemoComparison() {
   flagEl.textContent = flags.length ? `Review flags: missing ${flags.join(', ')}. Compare prices only after checking specification and delivery terms.` : 'No missing fields in this sample. Verify grade, origin and delivery terms before comparing offers.';
 }
 demoForm.addEventListener('input', renderDemoComparison);
+function setDemoStage(index) {
+  document.querySelectorAll('.demo-stages span').forEach((stage, i) => {
+    stage.classList.toggle('active', i === index);
+    if (i === index) stage.setAttribute('aria-current', 'step');
+    else stage.removeAttribute('aria-current');
+  });
+}
+demoForm.addEventListener('focusin', () => setDemoStage(0));
 demoForm.addEventListener('submit', event => {
   event.preventDefault();
   renderDemoComparison();
+  setDemoStage(4);
 });
 document.getElementById('demo-product').addEventListener('change', event => {
   const product = demoProducts[event.target.value];
@@ -1498,6 +1586,16 @@ function renderAuthState(session) {
   const loggedIn = Boolean(session?.user);
   const route = window.location.hash.slice(1);
   const showApp = loggedIn && !recoveringPassword;
+  if (showApp) {
+    try {
+      requestedPublicTool = requestedPublicTool || window.sessionStorage?.getItem('commodityquote-public-tool');
+      window.sessionStorage?.removeItem('commodityquote-public-tool');
+    } catch (error) {
+      console.warn('Could not restore the selected tool.', error);
+    }
+    if (publicTools.includes(requestedPublicTool)) showWorkspace(requestedPublicTool);
+    requestedPublicTool = null;
+  }
   if (showApp && route !== 'workspace') window.location.hash = 'workspace';
   if (!loggedIn && route === 'workspace') window.location.hash = 'login';
   const email = loggedIn ? session.user.email ?? '—' : '—';
@@ -1663,6 +1761,18 @@ document.querySelectorAll('.faq-item button').forEach(button => button.addEventL
   button.querySelector('span').textContent = isOpen ? '−' : '+';
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
+if (window.IntersectionObserver && window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new window.IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('#buyer-friction .reveal').forEach(element => observer.observe(element));
+  document.documentElement.classList.add('motion-ready');
+}
 </script>
 </body>
 </html>
