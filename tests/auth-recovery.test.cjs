@@ -134,40 +134,6 @@ test('login submits credentials to Supabase Auth and reports completion', async 
   assert.equal(app.element('si-submit').disabled, false);
 });
 
-test('illustrative audit comparison normalizes quotes and flags missing details', async () => {
-  const app = createHarness({
-    'demo-product': 'copper',
-    'demo-quantity': '20',
-    'demo-total-a': '184000',
-    'demo-total-b': '180000',
-    'demo-currency': 'USD',
-    'demo-unit': 'Metric tonne',
-    'demo-supplier-a': 'Meridian Metals (sample)',
-    'demo-supplier-b': 'Northstar Trading (sample)',
-    'demo-origin': 'Chile',
-    'demo-grade': 'Grade A cathode',
-    'demo-terms': 'FOB'
-  });
-  assert.equal(app.element('demo-winner').textContent, 'Northstar Trading (sample)');
-  assert.equal(app.element('demo-value-a').textContent, '$9,200.00 / Metric tonne');
-  assert.equal(app.element('demo-difference').textContent, '$200.00 / Metric tonne difference');
-  assert.match(app.element('demo-flags').textContent, /quotation date/);
-
-  app.element('demo-origin').value = '';
-  app.element('demo-audit-form').listeners.input();
-  assert.match(app.element('demo-flags').textContent, /origin/);
-
-  app.element('demo-product').value = 'cocoa';
-  app.element('demo-product').listeners.change({ target: app.element('demo-product') });
-  assert.equal(app.element('demo-basis').textContent, '15 Metric tonne · USD per Metric tonne');
-  assert.equal(app.element('demo-winner').textContent, 'Northstar Trading (sample)');
-
-  app.element('demo-quantity').value = '0';
-  app.element('demo-audit-form').listeners.input();
-  assert.match(app.element('demo-winner').textContent, /positive quantity/);
-  assert.doesNotMatch(app.element('demo-winner').textContent, /NaN/);
-});
-
 test('settings show the authenticated profile and send password reset to that email', async () => {
   const app = createHarness();
   await new Promise(resolve => setImmediate(resolve));

@@ -142,7 +142,7 @@ test('buyer tool previews expose the cost and purchase path without enabling pen
     assert.match(panel, /1 credit/);
     assert.match(panel, /Preview|preview/);
     assert.match(panel, /data-workspace-link="billing">Buy Credits/);
-    assert.match(panel, /<button[^>]*disabled[^>]*>Run analysis \(pending\)<\/button>/);
+    assert.match(panel, /<button[^>]*disabled[^>]*>Run Real Analysis — 1 Credit \(pending\)<\/button>/);
     assert.match(panel, /Commodity/);
     assert.match(panel, /origin/i);
     assert.match(panel, /price/i);
@@ -173,6 +173,26 @@ test('restored sessions enter the full workspace', async () => {
   assert.equal(app.element('home').classList.contains('app-mode'), true);
   assert.equal(app.element('auth-dashboard').style.display, '');
   assert.equal(app.element('auth-forms').style.display, 'none');
+});
+
+test('signed-in users can visit public demos and return to the same workspace', async () => {
+  const app = createHarness({ user: { email: 'buyer@example.test' } });
+  await new Promise(resolve => setImmediate(resolve));
+  app.element('nav-doc-review').listeners.click();
+  app.window.location.hash = '#demo';
+  app.route();
+  assert.equal(app.element('home').classList.contains('app-mode'), false);
+  assert.equal(app.element('site-header').style.display, '');
+  assert.match(app.element('auth-state').innerHTML, /Open Workspace/);
+  app.documentListeners.click({
+    target: { closest: () => ({ dataset: { authTarget: 'signup' } }) },
+    preventDefault() {}
+  });
+  assert.equal(app.window.location.hash, 'workspace');
+  app.window.location.hash = '#workspace';
+  app.route();
+  assert.equal(app.element('home').classList.contains('app-mode'), true);
+  assert.deepEqual(app.panels.filter(panel => !panel.hidden).map(panel => panel.id), ['workspace-doc-review']);
 });
 
 test('login and registration use separate account routes', async () => {

@@ -835,6 +835,77 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px }
 
+/* Free, illustrative buyer-problem gallery */
+#demo { background: #101c32; color: #f4f7fb; }
+#demo .section-heading h2 { color: #f4f7fb; }
+#demo .section-heading p { color: #c1ccda; }
+#demo .section-heading .eyebrow { color: #67d7f0; }
+.demo-flow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; color: #c7d7e5; font-size: .79rem; font-weight: 650; }
+.demo-flow span { color: var(--cyan); }
+.gallery { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: start; }
+.gallery-nav { display: grid; gap: 7px; }
+.gallery-tab { display: flex; align-items: center; gap: 9px; width: 100%; padding: 11px 12px; color: #dce8f1; text-align: left; border: 1px solid #334b67; border-radius: 9px; background: #172b46; cursor: pointer; }
+.gallery-tab span { color: #8bdced; font-size: .7rem; }
+.gallery-tab strong { flex: 1; font-size: .83rem; }
+.gallery-tab small { font-size: .65rem; }
+.gallery-tab[aria-pressed="true"] { color: #0b2539; border-color: #35bfe5; background: #79d9ee; }
+.gallery-tab[aria-pressed="true"] span { color: #07526d; }
+.gallery-display { min-width: 0; border-radius: 15px; background: #f7f8f5; color: #19374b; box-shadow: 0 18px 45px #0003; }
+.gallery-panel { padding: clamp(18px, 3vw, 28px); }
+.gallery-panel[hidden] { display: none; }
+.gallery-panel h3 { max-width: 720px; margin-top: 9px; font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.gallery-panel h4 { margin: 0 0 8px; color: #19374b; font-size: .95rem; }
+.gallery-kicker { color: #087f9d; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.gallery-intro { margin-top: 9px; color: #536978; font-size: .9rem; }
+.gallery-sample { margin: 10px 0 18px; color: #536978; font-size: .76rem; font-weight: 700; }
+.gallery-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.gallery-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gallery-stack { display: grid; gap: 10px; }
+.gallery-card { min-width: 0; margin: 0; padding: 15px; color: #19374b; border: 1px solid #cfdee5; border-radius: 10px; background: #fff; }
+.gallery-card legend { padding: 0 5px; font-size: .86rem; font-weight: 750; }
+.gallery-card p { margin: 8px 0; color: #536978; font-size: .8rem; }
+.gallery-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gallery-field { display: block; min-width: 0; margin-top: 8px; color: #405b6a; font-size: .75rem; font-weight: 650; }
+.gallery-field input,.gallery-field select { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 9px; color: #19374b; border: 1px solid #bdcdd5; border-radius: 7px; background: white; font: inherit; }
+.gallery-check { display: flex; align-items: center; gap: 8px; padding: 8px 0; color: #19374b; font-size: .84rem; }
+.gallery-check input { accent-color: #087f9d; }
+.gallery-result { margin-top: 12px; padding: 15px; color: #19374b; border: 1px solid #a7dce8; border-radius: 10px; background: #e8f7fa; }
+.gallery-result p { margin-top: 8px; color: #294d60; font-size: .82rem; overflow-wrap: anywhere; }
+.gallery-note { margin-top: 12px; color: #536978; font-size: .78rem; }
+.gallery-destination { margin-bottom: 12px; }
+.gallery-actions { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 20px; padding-top: 14px; border-top: 1px solid #d5e0e5; }
+.gallery-link { color: #086c87; font-size: .82rem; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+#home.app-mode .workspace-panel > .gallery-link { display: inline-block; margin-top: 12px; color: #8bdced; }
+.gallery-actions span { color: #536978; font-size: .75rem; }
+#demo .demo-disclaimer { margin-top: 15px; color: #c1ccda; }
+#demo .table-note { color: #c1ccda; }
+#home #demo .demo-cta .button.secondary { color: #f4f7fb; border-color: #9ab4c6; }
+@media (max-width: 850px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery-nav { display: flex; overflow-x: auto; padding-bottom: 5px; }
+  .gallery-tab { flex: 0 0 auto; width: auto; }
+}
+@media (max-width: 620px) {
+  .gallery-columns,.gallery-two { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .header-inner { gap: 8px; }
+  .nav-actions #auth-state, .nav-actions > .button.demo { display: none; }
+}
+.mobile-workspace { display: none; }
+@media (max-width: 1100px) {
+  .signed-in-public .mobile-workspace { display: block; }
+  .signed-in-public .mobile-auth-only { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-tab { transition: background .2s, border-color .2s, transform .2s; }
+  .gallery-tab:hover { transform: translateY(-2px); border-color: #35bfe5; }
+  .gallery-panel:not([hidden]) { animation: gallery-reveal .3s ease-out; }
+  .preview-field:nth-child(1) { animation: gallery-reveal .55s .1s both; }
+  .preview-field:nth-child(2) { animation: gallery-reveal .55s .25s both; }
+  .preview-result { animation: gallery-reveal .55s .4s both; }
+  @keyframes gallery-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+}
 </style>
 </head>
 <body>
@@ -842,7 +913,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
   <div class="container header-inner">
     <a class="brand" href="#home" aria-label="CommodityQuote home"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</a>
     <nav class="nav" id="site-nav" aria-label="Primary navigation">
-      <a href="#demo">Product Demo</a><a href="#platform">Platform</a><a href="#problem">Sectors</a><a href="#pricing">Pricing</a><a href="#trade-workspace">Trade Workspace</a><a href="#api">Integrations</a><a href="#contact">Contact</a><a class="mobile-auth-link" href="#login">Log in</a><a class="mobile-auth-link" href="#signup">Start Free</a>
+      <a href="#demo">Product Demo</a><a href="#platform">Platform</a><a href="#problem">Sectors</a><a href="#pricing">Pricing</a><a href="#trade-workspace">Trade Workspace</a><a href="#api">Integrations</a><a href="#contact">Contact</a><a class="mobile-workspace" href="#workspace">Open Workspace</a><a class="mobile-auth-link mobile-auth-only" href="#login">Log in</a><a class="mobile-auth-link mobile-auth-only" href="#signup">Start Free</a><a class="mobile-auth-link" href="https://calendly.com/business-caafral/30min" target="_blank" rel="noopener noreferrer">Book a demo</a>
     </nav>
     <div class="nav-actions">
       <div id="auth-state"><a class="button secondary small" href="#login">Log in</a><a class="button primary small" href="#signup" data-auth-target="signup">Start Free</a></div>
@@ -858,23 +929,23 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     <div class="container hero-grid">
       <div class="hero-intro">
         <p class="eyebrow">CommodityQuote — The intelligence layer for commodity trade.</p>
-        <h1>When buying coffee, the quote never ends.</h1>
-        <p class="hero-copy">Pricing, quality, specs, certificates, freight, payment terms — the same drag for cocoa, rice, energy and metals.</p>
-        <p class="hero-support">CommodityQuote structures supplier quotations in one workspace so buyers stop waiting and start deciding.</p>
+        <h1>Getting a commodity quote shouldn’t take <span>this much work.</span></h1>
+        <p class="hero-copy">The price is only the beginning. Quality, specifications, certificates, supplier verification, freight and payment terms all need review.</p>
+        <p class="hero-support">CommodityQuote is being built to bring these pieces together in one structured purchasing workflow.</p>
         <div class="sector-pills" aria-label="Commodity sectors"><span class="sector-pill agriculture">Agriculture</span><span class="sector-pill energy">Energy</span><span class="sector-pill metals">Metals</span></div>
-        <div class="hero-actions"><a class="button primary" href="#account" data-auth-target="signup">Start Free</a><a class="button secondary" href="#demo">See the demo</a>
+        <div class="hero-actions"><a class="button primary" href="#demo">Try Interactive Demos</a><a class="button secondary" href="#account" data-auth-target="signup">Start Free</a>
           <a class="button demo" href="https://calendly.com/business-caafral/30min" target="_blank" rel="noopener noreferrer">Book a demo</a>
         </div>
       </div>
       <div class="preview" aria-label="Illustrative Supplier Price Audit interface preview">
         <div class="preview-top"><span class="preview-top-title"><span class="preview-dot" aria-hidden="true"></span> CommodityQuote / Workspace</span><span class="preview-label">Illustrative interface</span></div>
         <div class="preview-content">
-          <div class="preview-toolbar"><strong>Structured quotation</strong><span>Sample · illustrative only</span></div>
+          <div class="preview-toolbar"><strong>Supplier quotations → structured comparison</strong><span>Sample · illustrative only</span></div>
           <div class="preview-fields">
-            <div class="preview-field"><span>Sector</span><strong>Metals · copper</strong></div>
-            <div class="preview-field"><span>Normalized unit</span><strong>USD / metric tonne</strong></div>
-            <div class="preview-field"><span>Quotation fields</span><strong>Grade · origin · terms</strong></div>
-            <div class="preview-field"><span>Review status</span><strong>Structured for review</strong></div>
+            <div class="preview-field"><span>Supplier A · coffee</span><strong>USD 3,800 / tonne · FOB</strong></div>
+            <div class="preview-field"><span>Supplier B · coffee</span><strong>EUR 3.65 / kg · CIF</strong></div>
+            <div class="preview-field"><span>Normalize</span><strong>Currency · unit · quantity</strong></div>
+            <div class="preview-field"><span>Review</span><strong>Terms and missing details</strong></div>
           </div>
           <div class="preview-result"><div><span>Review workflow</span><strong>Collect → Normalize → Compare</strong></div><span class="status-pill">Sample</span></div>
           <p class="preview-caption">Illustrative interface · no live market data or saved audit.</p>
@@ -883,77 +954,14 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </div>
   </section>
 
-  <section class="section" id="buyer-friction">
+  <section class="section" id="demo" aria-labelledby="gallery-heading">
     <div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">The buyer problem</p><h2>A quote is more than a price.</h2><p>“When I buy coffee, the process of getting a quote drags on. Pricing, quality, specifications, certificates — then authenticity, freight, details, payment terms (letter of credit). That’s the problem.”</p><p>The same back and forth affects cocoa, rice, energy and metals.</p></div>
-      <div class="friction-grid">
-        <article class="friction-card reveal"><h3>Price</h3><p>Quotes arrive in different units and currencies.</p></article>
-        <article class="friction-card reveal reveal-delay-1"><h3>Specs</h3><p>Quality and grade details need checking.</p></article>
-        <article class="friction-card reveal reveal-delay-2"><h3>Documents</h3><p>Certificates and authenticity evidence may be missing.</p></article>
-        <article class="friction-card reveal reveal-delay-3"><h3>Freight</h3><p>Delivery costs and responsibilities need clarity.</p></article>
-        <article class="friction-card reveal reveal-delay-4"><h3>Payment terms</h3><p>Letters of credit and other terms take review.</p></article>
-      </div>
-      <div class="buyer-stats" aria-label="Workspace at a glance"><div class="buyer-stat"><strong>5</strong><span>quote friction areas</span></div><div class="buyer-stat"><strong>3</strong><span>commodity sectors</span></div><div class="buyer-stat"><strong>1</strong><span>unified workspace</span></div></div>
-    </div>
-  </section>
-
-  <section class="section" id="demo">
-    <div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">Explore the product</p><h2>See a quotation become a structured comparison.</h2><p>Adjust the sample details to see how consistent units, comparable quotes and review flags fit together.</p></div>
-      <div class="demo-wrap" id="demo-wrap" data-sector="metals">
-        <div class="demo-topbar"><strong>Supplier Price Audit · guided sample</strong><span class="demo-tag">Illustrative only · not live market data · not charged</span></div>
-        <div class="demo-stages" aria-label="Demonstration workflow"><span class="active" aria-current="step">01 Input</span><span>02 Normalize</span><span>03 Compare</span><span>04 Review</span><span>05 Result</span></div>
-        <div class="demo-content">
-          <form class="demo-inputs" id="demo-audit-form">
-            <h3 class="demo-group-title">1. Review the supplier quotations</h3>
-            <div class="demo-fields">
-              <div class="form-field"><label for="demo-product">Commodity / product</label><select id="demo-product" required><optgroup label="Agriculture"><option value="coffee">Green coffee</option><option value="cocoa">Cocoa beans</option><option value="wheat">Wheat grain</option></optgroup><optgroup label="Energy"><option value="crude-oil">Crude oil</option><option value="natural-gas">Natural gas</option></optgroup><optgroup label="Metals"><option value="copper" selected>Copper cathode</option><option value="aluminium">Aluminium ingot</option><option value="steel">Hot-rolled steel</option></optgroup></select></div>
-              <div class="form-field"><label for="demo-grade">Grade / specification</label><input id="demo-grade" value="Grade A cathode"></div>
-              <div class="form-field"><label for="demo-origin">Origin</label><input id="demo-origin" value="Chile" required></div>
-              <div class="form-field"><label for="demo-quantity">Quantity</label><input id="demo-quantity" type="number" min="0.01" step="any" value="20" required></div>
-              <div class="form-field"><label for="demo-unit">Unit</label><select id="demo-unit" required><option>Metric tonne</option><option>Kilogram</option><option>Pound</option><option>Barrel</option><option>MMBtu</option><option>Bushel</option><option>60 kg bag</option></select></div>
-              <div class="form-field"><label for="demo-currency">Currency</label><select id="demo-currency" required><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select></div>
-              <div class="form-field"><label for="demo-terms">Delivery terms</label><select id="demo-terms" required><option>FOB</option><option>CIF</option><option>EXW</option><option>DDP</option></select></div>
-              <div class="form-field"><label for="demo-date">Quotation date</label><input id="demo-date" type="date"></div>
-            </div>
-            <div class="demo-price-row">
-              <div class="form-field"><label for="demo-supplier-a">Supplier A · total quote</label><input id="demo-supplier-a" value="Meridian Metals (sample)" required><input id="demo-total-a" type="number" min="0" step="any" value="184000" aria-label="Supplier A total quoted price" required></div>
-              <div class="form-field"><label for="demo-supplier-b">Supplier B · total quote</label><input id="demo-supplier-b" value="Northstar Trading (sample)" required><input id="demo-total-b" type="number" min="0" step="any" value="180000" aria-label="Supplier B total quoted price" required></div>
-            </div>
-            <button class="button primary" type="submit" id="demo-run">Update sample comparison</button>
-          </form>
-          <div class="demo-results" id="demo-results" aria-live="polite">
-            <h3 class="demo-group-title">2. Normalize · compare · review</h3>
-            <div class="demo-result-hero"><span id="demo-winner-label">Lower illustrative quote</span><strong id="demo-winner">—</strong><span id="demo-difference"></span><span class="demo-delta" id="demo-delta">Sample comparison</span></div>
-            <div class="demo-chart">
-              <div><div class="demo-bar-label"><span id="demo-label-a">Supplier A</span><strong id="demo-value-a">—</strong></div><div class="demo-bar-track"><div class="demo-bar" id="demo-bar-a"></div></div></div>
-              <div><div class="demo-bar-label"><span id="demo-label-b">Supplier B</span><strong id="demo-value-b">—</strong></div><div class="demo-bar-track"><div class="demo-bar secondary" id="demo-bar-b"></div></div></div>
-            </div>
-            <div class="demo-normalized">
-              <div class="mock-row"><span>Normalized basis</span><b id="demo-basis">—</b></div>
-              <div class="mock-row"><span>Commodity / origin</span><b id="demo-context">—</b></div>
-              <div class="mock-row"><span>Delivery terms</span><b id="demo-delivery">—</b></div>
-            </div>
-            <div class="demo-flags" id="demo-flags">Review flags will appear here.</div>
-          </div>
-        </div>
-        <p class="demo-disclaimer">Demonstration workflow only. Sample data is not live market intelligence. Comparisons run in your browser and are not saved or charged.</p>
-      </div>
-      <div class="demo-cta"><a class="button primary" href="#account" data-auth-target="signup">Start Free to explore this in your workspace</a><p class="table-note">Live audit submission is pending backend integration.</p></div>
-    </div>
-  </section>
-
-  <section class="section" id="buyer-tools">
-    <div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">Buyer tools</p><h2>Bring each piece into focus.</h2><p>Explore the tools free. Analysis is pending backend integration.</p></div>
-      <div class="buyer-tools-grid">
-        <a class="buyer-tool" href="#signup" data-public-tool="price-compare"><strong>Price Comparison</strong><span>Preview free · 1 credit if successful</span></a>
-        <a class="buyer-tool" href="#signup" data-public-tool="spec-check"><strong>Specification Checker</strong><span>Preview free · 1 credit if successful</span></a>
-        <a class="buyer-tool" href="#signup" data-public-tool="doc-review"><strong>Document Review</strong><span>Preview free · 1 credit if successful</span></a>
-        <a class="buyer-tool" href="#signup" data-public-tool="landed-cost"><strong>Landed Cost</strong><span>Preview free · 1 credit if successful</span></a>
-        <a class="buyer-tool" href="#signup" data-public-tool="trade-terms"><strong>Trade Terms</strong><span>Preview free · 1 credit if successful</span></a>
-        <a class="buyer-tool" href="#signup" data-public-tool="new-audit"><strong>Supplier Price Audit</strong><span>Preview free · 1 credit if successful</span></a>
-      </div>
+      <div class="section-heading"><p class="eyebrow">Interactive demos — free</p><h2 id="gallery-heading">Try the problems buyers face every day.</h2><p>Illustrative sample data — not a live analysis. No account, credits or saved audits.</p></div>
+      <div class="demo-flow" aria-label="Buyer workflow">Supplier information <span>→</span> Structured data <span>→</span> Comparison <span>→</span> Review <span>→</span> Buyer decision</div>
+      <div id="demo-gallery" class="gallery" aria-label="Free interactive buyer demos"></div>
+      <noscript><p>Enable JavaScript to use the free interactive demonstrations.</p></noscript>
+      <p class="demo-disclaimer">Public demos run only in your browser. They do not authenticate suppliers or documents, save customer audits, or use live data or credits.</p>
+      <div class="demo-cta"><a class="button secondary" href="#signup" data-auth-target="signup">Start Free</a><p class="table-note">Real analysis and the credit wallet are not connected yet.</p></div>
     </div>
   </section>
 
@@ -991,7 +999,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
 
   <section class="section" id="platform">
     <div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">The platform</p><h2>From scattered inputs to decision-ready records.</h2><p>One connected workflow for commodity information and supplier quotations.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">The platform</p><h2>From scattered inputs to decision-ready records.</h2><p>A proposed path from supplier information to a clearer buyer decision.</p></div>
       <div class="steps">
         <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg></span><span class="step-number">01</span><h3>Collect</h3><p>Organize market information and supplier quotations.</p></article>
         <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M8 5v4M15 10v4M10 15v4"/></svg></span><span class="step-number">02</span><h3>Normalize</h3><p>Structure commodities, grades, units and currencies.</p></article>
@@ -1002,16 +1010,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </div>
   </section>
 
-  <section class="section" id="supplier-matching">
-    <div class="container problem-grid">
-      <div class="section-heading reveal"><p class="eyebrow">Supplier Matching</p><h2>Compare the details that matter.</h2><p>Bring commodity, origin, delivery terms and currency into a structured supplier comparison.</p></div>
-      <div class="info-card"><h3>From criteria to a clearer shortlist</h3><p>Explore a sample comparison in the workspace. Matching uses illustrative suppliers only; no live supplier network is connected.</p><div class="workspace-actions"><a class="button secondary" href="#login">Explore Supplier Matching</a></div></div>
-    </div>
-  </section>
+  <span id="supplier-matching"></span>
 
   <section class="section" id="trade-workspace">
     <div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">Trade Workspace</p><h2>Keep the commercial context together.</h2><p>Bring cases, counterparties, documents and readiness checks into one shared view.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Trade Workspace</p><h2>Keep the commercial context together.</h2><p>Preview the existing authenticated workspace. Case, document and analysis services are not connected on this site.</p></div>
       <div class="steps">
         <article class="step"><span class="badge">Product direction</span><h3>Cases &amp; counterparties</h3><p>Bring transactions and the parties involved into a shared context.</p></article>
         <article class="step"><span class="badge">Product direction</span><h3>Documents &amp; evidence</h3><p>Organize supporting records alongside the relevant trade case.</p></article>
@@ -1026,19 +1029,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
     </div>
   </section>
 
-  <section class="section" id="data">
-    <div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">Data structure</p><h2>Context makes a quote useful.</h2><p>Structured records can capture more than a number: they preserve the units, source and timing needed to interpret it.</p></div>
-      <div class="schema-grid">
-        <article class="info-card"><span class="badge">Illustrative schema</span><h3>Commodity reference fields</h3><dl class="schema-list"><div><dt>Commodity</dt><dd>Instrument or product identifier</dd></div><div><dt>Specification</dt><dd>Grade and relevant product characteristics</dd></div><div><dt>Value &amp; unit</dt><dd>Price, currency and measurement unit</dd></div><div><dt>Source &amp; time</dt><dd>Source identifier and observation timestamp</dd></div><div><dt>Quality</dt><dd>Flags and limitations for interpretation</dd></div></dl></article>
-        <article class="info-card"><span class="badge">Simulated examples</span><h3>Sample commodity references</h3><p>Illustrative values only — not live data, executable quotations, or a connected feed.</p><div class="workspace-table-wrap"><table class="workspace-table" style="min-width:0"><thead><tr><th>Instrument</th><th>Sample value</th><th>Unit</th></tr></thead><tbody><tr><td>Gold</td><td>2,341.60</td><td>USD / troy oz</td></tr><tr><td>WTI crude</td><td>78.34</td><td>USD / bbl</td></tr><tr><td>Wheat</td><td>562.25</td><td>USc / bu</td></tr></tbody></table></div><p class="table-note">Source: simulated · Timestamp: not applicable · Quality: demo</p></article>
-      </div>
-    </div>
-  </section>
+  <span id="data"></span>
 
   <section class="section section-light" id="pricing">
     <div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>Explore free. A successful standalone analysis or full Supplier Price Audit costs 1 credit total; failures cost 0. One wallet for all tools, once connected.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Pricing</p><h2>Start free. Add credits when you need them.</h2><p>Demos are free. The planned model is one credit per successful standalone analysis or complete Supplier Price Audit, and zero for failures. The shared wallet is not connected yet.</p></div>
       <div class="pricing-grid">
         <article class="price-card"><span class="plan-name">Free</span><div class="price">$0</div><p class="credits">5 credits</p><p class="price-per">Free account access · 5 credits when eligible</p><a class="button secondary" href="#signup" data-auth-target="signup">Create free account</a></article>
         <article class="price-card"><span class="plan-name">Starter</span><div class="price">$5</div><p class="credits">20 credits</p><p class="price-per">One-time payment · $0.25 per credit</p><a class="button primary" href="https://buy.stripe.com/test_9B69ATg4H67Ebql4B20co02" target="_blank" rel="noopener noreferrer" data-plan="starter">Buy Starter — Sandbox</a></article>
@@ -1103,7 +1098,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
       </div>
       <div id="auth-dashboard" style="display:none">
         <div class="account-card workspace">
-          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p><p id="dash-company" class="workspace-balance"></p><p class="workspace-balance">Credit balance unavailable · wallet not connected</p></div><div class="workspace-head-actions"><button type="button" class="button secondary small" data-workspace-link="settings">Account settings</button><button type="button" class="button primary small" data-workspace-link="billing">Buy Credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
+          <div class="workspace-head"><div><span class="badge available">Signed in</span><p id="dash-email" class="email">—</p><p id="dash-company" class="workspace-balance"></p><p class="workspace-balance">Credit balance unavailable · wallet not connected</p></div><div class="workspace-head-actions"><a class="button secondary small" href="#demo">Try Free Demos</a><button type="button" class="button secondary small" data-workspace-link="settings">Account settings</button><button type="button" class="button primary small" data-workspace-link="billing">Buy Credits</button><button type="button" class="button secondary small" id="btn-signout">Sign out</button></div></div>
           <div class="workspace-body">
             <nav class="workspace-nav" aria-label="Workspace">
               <span class="brand workspace-brand"><span class="brand-mark" aria-hidden="true">+</span>CommodityQuote</span>
@@ -1139,6 +1134,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
               </section>
               <section class="workspace-panel" id="workspace-price-compare" hidden>
                 <h3>Price Comparison</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="price">Try Free Demo</a>
                 <p class="workspace-notice">Preview only: analysis and verified market references are not connected. No results or charges are produced.</p>
                 <div class="workspace-form">
                   <div class="form-field"><label for="price-commodity">Commodity</label><input id="price-commodity"></div>
@@ -1148,10 +1144,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="price-reference">Reference or second quote</label><input id="price-reference" type="number" min="0" step="any"></div>
                   <div class="form-field"><label for="price-unit">Price unit</label><input id="price-unit" placeholder="e.g. metric tonne"></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run Real Analysis — 1 Credit (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-spec-check" hidden>
                 <h3>Specification Checker</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="specs">Try Free Demo</a>
                 <p class="workspace-notice">Preview only: specification analysis is pending backend integration. No results or charges are produced.</p>
                 <div class="workspace-form">
                   <div class="form-field"><label for="spec-commodity">Commodity</label><input id="spec-commodity"></div>
@@ -1161,10 +1158,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="spec-required">Required grade / specification</label><input id="spec-required"></div>
                   <div class="form-field"><label for="spec-offered">Offered grade / specification</label><input id="spec-offered"></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run Real Analysis — 1 Credit (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-doc-review" hidden>
                 <h3>Document Review</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="documents">Try Free Demo</a>
                 <p class="workspace-notice">Preview only: document upload, authenticity verification and review are not connected. No documents are submitted and no credits charged.</p>
                 <div class="workspace-form">
                   <div class="form-field"><label for="doc-commodity">Commodity</label><input id="doc-commodity"></div>
@@ -1174,10 +1172,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="doc-required">Required certificates / documents</label><input id="doc-required"></div>
                   <div class="form-field"><label for="doc-provided">Documents listed by supplier</label><input id="doc-provided"></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run Real Analysis — 1 Credit (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-supplier-review" hidden>
                 <h3>Supplier Review</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="supplier">Try Free Demo</a>
                 <p class="workspace-notice">Preview only: supplier verification and review are not connected. No results or charges are produced.</p>
                 <div class="workspace-form">
                   <div class="form-field"><label for="supplier-commodity">Commodity</label><input id="supplier-commodity"></div>
@@ -1187,10 +1186,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="supplier-name">Supplier name</label><input id="supplier-name"></div>
                   <div class="form-field"><label for="supplier-evidence">Registration / evidence details</label><input id="supplier-evidence"></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run Real Analysis — 1 Credit (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-landed-cost" hidden>
                 <h3>Landed Cost</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="freight">Try Free Demo</a>
                 <p class="workspace-notice">Preview only: landed cost analysis is not connected. No results or charges are produced.</p>
                 <div class="workspace-form">
                   <div class="form-field"><label for="landed-commodity">Commodity</label><input id="landed-commodity"></div>
@@ -1200,10 +1200,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="landed-destination">Destination</label><input id="landed-destination"></div>
                   <div class="form-field"><label for="landed-freight">Freight, insurance and duties</label><input id="landed-freight" placeholder="Costs and basis"></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run Real Analysis — 1 Credit (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-trade-terms" hidden>
                 <h3>Trade Terms</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="payment">Try Free Demo</a>
                 <p class="workspace-notice">Preview only: trade term analysis is not connected and is not legal advice. No results or charges are produced.</p>
                 <div class="workspace-form">
                   <div class="form-field"><label for="terms-commodity">Commodity</label><input id="terms-commodity"></div>
@@ -1213,10 +1214,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="terms-delivery">Delivery terms / Incoterm</label><input id="terms-delivery" placeholder="e.g. FOB"></div>
                   <div class="form-field"><label for="terms-payment">Payment terms</label><input id="terms-payment" placeholder="e.g. letter of credit"></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run Real Analysis — 1 Credit (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-decision" hidden>
                 <h3>Decision Report</h3><p>Preview free · 1 credit per successful standalone analysis; 0 for failures.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="decision">Try Free Demo</a>
                 <p class="workspace-notice">Preview only: report generation and saved analysis are not connected. No report or charge is produced.</p>
                 <div class="workspace-form">
                   <div class="form-field"><label for="decision-commodity">Commodity</label><input id="decision-commodity"></div>
@@ -1226,10 +1228,11 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="decision-supplier">Supplier</label><input id="decision-supplier"></div>
                   <div class="form-field"><label for="decision-criteria">Decision criteria / outstanding issues</label><input id="decision-criteria"></div>
                 </div>
-                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run analysis (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button class="button primary" type="button" disabled>Run Real Analysis — 1 Credit (pending)</button><button class="button secondary" type="button" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-new-audit" hidden>
                 <h3>Supplier Price Audit</h3><p>Preview free. A successful full audit, including its modules, costs 1 credit total; failed analyses cost 0 credits.</p>
+                <a class="gallery-link" href="#demo" data-demo-select="price">Try Free Demo</a>
                 <div class="connection-state"><span class="connection-state-icon" aria-hidden="true">i</span><div><strong>Audit submission is not connected</strong><p>The fields below are a preview. No audit can be submitted or credits charged from this page.</p></div></div>
                 <div class="workspace-form" role="group" aria-label="Supplier Price Audit fields">
                   <div class="form-field"><label for="audit-commodity">Commodity</label><input id="audit-commodity" placeholder="e.g. copper"></div>
@@ -1243,7 +1246,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="audit-terms">Delivery terms</label><select id="audit-terms"><option>Select terms</option><option>FOB</option><option>CIF</option><option>CFR</option><option>EXW</option></select></div>
                   <div class="form-field"><label for="audit-date">Quotation date</label><input id="audit-date" type="date"></div>
                 </div>
-                <div class="workspace-actions"><button type="button" class="button primary" disabled>Run analysis (pending)</button><button type="button" class="button secondary" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button type="button" class="button primary" disabled>Run Real Analysis — 1 Credit (pending)</button><button type="button" class="button secondary" data-workspace-link="billing">Buy Credits</button></div>
               </section>
               <section class="workspace-panel" id="workspace-matching" hidden>
                 <h3>Supplier Matching</h3><p>Preview free · a successful standalone analysis costs 1 credit; failures cost 0. Live analysis is pending.</p>
@@ -1256,7 +1259,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
                   <div class="form-field"><label for="matching-price">Target price (optional)</label><input id="matching-price" type="number" min="0" step="any"></div>
                   <div><button type="submit" class="button primary">Run free sample comparison</button></div>
                 </form>
-                <div class="workspace-actions"><button type="button" class="button primary" disabled>Run analysis (pending)</button><button type="button" class="button secondary" data-workspace-link="billing">Buy Credits</button></div>
+                <div class="workspace-actions"><button type="button" class="button primary" disabled>Run Real Analysis — 1 Credit (pending)</button><button type="button" class="button secondary" data-workspace-link="billing">Buy Credits</button></div>
                 <p class="matching-note">Scores show the share of selected criteria matched; prices are sample values and are not converted. Target price is for preview only and is not included in the sample score.</p>
                 <div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>Supplier</th><th>Origin</th><th>Quoted</th><th>Terms</th><th>Match score</th><th>Notes</th></tr></thead><tbody id="matching-results"><tr><td colspan="6">Choose criteria and run a demo comparison.</td></tr></tbody></table></div>
               </section>
@@ -1354,6 +1357,7 @@ body.auth-route .auth-tabs[style*="display: none"] { display: none !important; }
   </div>
 </footer>
 
+<script src="./demos.js" defer></script>
 <script type="module">
 const SUPABASE_URL = 'https://boboprnxxogudkfioxmh.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_jHuKAnDOZMrsAjL637OyHQ_UttpIKgV';
@@ -1409,6 +1413,7 @@ let recoveringPassword = false;
 let currentSession = null;
 let workspaceVisible = false;
 let sessionResolved = false;
+let publicView = window.location.hash === '#demo' || window.location.hash === '#home';
 let requestedPublicTool = null;
 const publicTools = ['price-compare', 'spec-check', 'doc-review', 'landed-cost', 'trade-terms', 'new-audit'];
 document.querySelectorAll('[data-public-tool]').forEach(link => link.addEventListener('click', () => {
@@ -1424,6 +1429,10 @@ document.addEventListener('click', event => {
   const link = event.target.closest('[data-auth-target]');
   if (link) {
     event.preventDefault();
+    if (currentSession?.user && !recoveringPassword) {
+      window.location.hash = 'workspace';
+      return;
+    }
     selectAuthTab(link.dataset.authTarget);
   }
 });
@@ -1441,7 +1450,9 @@ document.getElementById('link-back').addEventListener('click', event => {
 
 function renderAuthRoute() {
   let route = window.location.hash.slice(1) || 'home';
-  if (currentSession?.user && !recoveringPassword && route !== 'workspace') {
+  if (route === 'demo' || window.location.hash === '#home') publicView = true;
+  if (route === 'workspace') publicView = false;
+  if (currentSession?.user && !recoveringPassword && !publicView && route !== 'workspace') {
     window.location.hash = 'workspace';
     route = 'workspace';
   } else if (sessionResolved && !currentSession?.user && route === 'workspace') {
@@ -1449,8 +1460,15 @@ function renderAuthRoute() {
     route = 'login';
   }
   const authRoute = ['account', 'login', 'signup', 'forgot', 'recover'].includes(route);
-  const showApp = Boolean(currentSession?.user) && !recoveringPassword;
+  const showApp = Boolean(currentSession?.user) && !recoveringPassword && !publicView;
   const page = document.body;
+  page.classList.toggle('signed-in-public', Boolean(currentSession?.user) && publicView);
+  document.getElementById('home').classList.toggle('app-mode', showApp);
+  document.getElementById('site-header').style.display = showApp ? 'none' : '';
+  document.getElementById('site-footer').style.display = showApp ? 'none' : '';
+  if (currentSession?.user && publicView) {
+    document.getElementById('auth-state').innerHTML = '<a class="button primary small" href="#workspace">Open Workspace</a>';
+  }
   page.classList.toggle('auth-route', authRoute);
   page.classList.toggle('recovery-route', authRoute && route === 'recover');
   document.getElementById('site-nav').style.display = authRoute ? 'none' : '';
@@ -1528,103 +1546,6 @@ document.getElementById('forgot-form').addEventListener('submit', event => submi
   'Reset link sent. Check your email.'
 ));
 
-const demoProducts = {
-  coffee: { name: 'Green coffee', sector: 'Agriculture', grade: 'Arabica, Grade 2', origin: 'Ethiopia', quantity: 10, unit: '60 kg bag', totalA: 2600, totalB: 2550, supplierA: 'Meridian Coffee (sample)', supplierB: 'Northstar Trading (sample)' },
-  cocoa: { name: 'Cocoa beans', sector: 'Agriculture', grade: 'Grade 1', origin: 'Ghana', quantity: 15, unit: 'Metric tonne', totalA: 114000, totalB: 109500, supplierA: 'Meridian Cocoa (sample)', supplierB: 'Northstar Trading (sample)' },
-  wheat: { name: 'Wheat grain', sector: 'Agriculture', grade: 'Milling grade', origin: 'Canada', quantity: 25, unit: 'Metric tonne', totalA: 6500, totalB: 6250, supplierA: 'Meridian Grains (sample)', supplierB: 'Northstar Trading (sample)' },
-  'crude-oil': { name: 'Crude oil', sector: 'Energy', grade: 'Light sweet', origin: 'United States', quantity: 1000, unit: 'Barrel', totalA: 76000, totalB: 74500, supplierA: 'Meridian Energy (sample)', supplierB: 'Northstar Trading (sample)' },
-  'natural-gas': { name: 'Natural gas', sector: 'Energy', grade: 'Pipeline quality', origin: 'United States', quantity: 10000, unit: 'MMBtu', totalA: 32000, totalB: 30400, supplierA: 'Meridian Energy (sample)', supplierB: 'Northstar Trading (sample)' },
-  copper: { name: 'Copper cathode', sector: 'Metals', grade: 'Grade A cathode', origin: 'Chile', quantity: 20, unit: 'Metric tonne', totalA: 184000, totalB: 180000, supplierA: 'Meridian Metals (sample)', supplierB: 'Northstar Trading (sample)' },
-  aluminium: { name: 'Aluminium ingot', sector: 'Metals', grade: 'P1020A', origin: 'Australia', quantity: 20, unit: 'Metric tonne', totalA: 52000, totalB: 50600, supplierA: 'Meridian Metals (sample)', supplierB: 'Northstar Trading (sample)' },
-  steel: { name: 'Hot-rolled steel', sector: 'Metals', grade: 'Commercial grade', origin: 'Türkiye', quantity: 30, unit: 'Metric tonne', totalA: 22500, totalB: 21900, supplierA: 'Meridian Steel (sample)', supplierB: 'Northstar Trading (sample)' }
-};
-const demoForm = document.getElementById('demo-audit-form');
-const demoCurrency = document.getElementById('demo-currency');
-const demoValue = id => String(document.getElementById(id).value ?? '');
-function renderDemoComparison() {
-  const product = demoProducts[demoValue('demo-product')] ?? demoProducts.copper;
-  document.getElementById('demo-wrap').dataset.sector = product.sector.toLowerCase();
-  const quantity = Number(demoValue('demo-quantity'));
-  const amountA = Number(demoValue('demo-total-a'));
-  const amountB = Number(demoValue('demo-total-b'));
-  const rateA = amountA / quantity;
-  const rateB = amountB / quantity;
-  const currency = demoCurrency.value || 'USD';
-  const unit = demoValue('demo-unit') || 'unit';
-  const supplierA = demoValue('demo-supplier-a').trim() || 'Supplier A';
-  const supplierB = demoValue('demo-supplier-b').trim() || 'Supplier B';
-  const formatPrice = value => new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(value);
-  const valid = Number.isFinite(quantity) && quantity > 0 && Number.isFinite(amountA) && amountA > 0 && Number.isFinite(amountB) && amountB > 0;
-  const flags = [];
-  if (!demoValue('demo-origin').trim()) flags.push('origin');
-  if (!demoValue('demo-grade').trim()) flags.push('grade / specification');
-  if (!demoValue('demo-date')) flags.push('quotation date');
-  if (!demoValue('demo-terms')) flags.push('delivery terms');
-  if (!demoValue('demo-supplier-a').trim()) flags.push('Supplier A name');
-  if (!demoValue('demo-supplier-b').trim()) flags.push('Supplier B name');
-  const flagEl = document.getElementById('demo-flags');
-  if (!valid) {
-    document.getElementById('demo-winner').textContent = 'Enter a positive quantity and both total quotations';
-    document.getElementById('demo-difference').textContent = '';
-    document.getElementById('demo-delta').textContent = 'Comparison needs valid values';
-    document.getElementById('demo-value-a').textContent = '—';
-    document.getElementById('demo-value-b').textContent = '—';
-    document.getElementById('demo-bar-a').style.width = '0%';
-    document.getElementById('demo-bar-b').style.width = '0%';
-    flagEl.classList.remove('clear');
-    flagEl.textContent = 'Review flag: provide a positive quantity and two positive total quotations to compare.';
-    return;
-  }
-  const perUnitA = rateA;
-  const perUnitB = rateB;
-  const difference = Math.abs(perUnitA - perUnitB);
-  const average = (perUnitA + perUnitB) / 2;
-  const percent = average ? difference / average * 100 : 0;
-  const lowerSupplier = perUnitA === perUnitB ? 'Quotes align' : perUnitA < perUnitB ? supplierA : supplierB;
-  document.getElementById('demo-winner').textContent = lowerSupplier;
-  document.getElementById('demo-difference').textContent = `${formatPrice(difference)} / ${unit} difference`;
-  document.getElementById('demo-delta').textContent = perUnitA === perUnitB ? 'Same normalized price' : `${percent.toFixed(2)}% difference`;
-  document.getElementById('demo-label-a').textContent = supplierA;
-  document.getElementById('demo-label-b').textContent = supplierB;
-  document.getElementById('demo-value-a').textContent = `${formatPrice(perUnitA)} / ${unit}`;
-  document.getElementById('demo-value-b').textContent = `${formatPrice(perUnitB)} / ${unit}`;
-  const maxPrice = Math.max(perUnitA, perUnitB);
-  document.getElementById('demo-bar-a').style.width = `${Math.max(10, perUnitA / maxPrice * 100)}%`;
-  document.getElementById('demo-bar-b').style.width = `${Math.max(10, perUnitB / maxPrice * 100)}%`;
-  document.getElementById('demo-basis').textContent = `${quantity} ${unit} · ${currency} per ${unit}`;
-  document.getElementById('demo-context').textContent = `${product.name} · ${product.sector} · ${demoValue('demo-origin').trim() || 'Origin not provided'}`;
-  document.getElementById('demo-delivery').textContent = demoValue('demo-terms') || 'Not provided';
-  flagEl.classList.toggle('clear', flags.length === 0);
-  flagEl.textContent = flags.length ? `Review flags: missing ${flags.join(', ')}. Compare prices only after checking specification and delivery terms.` : 'No missing fields in this sample. Verify grade, origin and delivery terms before comparing offers.';
-}
-demoForm.addEventListener('input', renderDemoComparison);
-function setDemoStage(index) {
-  document.querySelectorAll('.demo-stages span').forEach((stage, i) => {
-    stage.classList.toggle('active', i === index);
-    if (i === index) stage.setAttribute('aria-current', 'step');
-    else stage.removeAttribute('aria-current');
-  });
-}
-demoForm.addEventListener('focusin', () => setDemoStage(0));
-demoForm.addEventListener('submit', event => {
-  event.preventDefault();
-  renderDemoComparison();
-  setDemoStage(4);
-});
-document.getElementById('demo-product').addEventListener('change', event => {
-  const product = demoProducts[event.target.value];
-  document.getElementById('demo-grade').value = product.grade;
-  document.getElementById('demo-origin').value = product.origin;
-  document.getElementById('demo-quantity').value = product.quantity;
-  document.getElementById('demo-unit').value = product.unit;
-  document.getElementById('demo-total-a').value = product.totalA;
-  document.getElementById('demo-total-b').value = product.totalB;
-  document.getElementById('demo-supplier-a').value = product.supplierA;
-  document.getElementById('demo-supplier-b').value = product.supplierB;
-  renderDemoComparison();
-});
-renderDemoComparison();
-
 const matchingSamples = {
   coffee: [{ supplier: 'Sample Supplier A', origin: 'Brazil', quoted: 'USD 260 / 60 kg bag', terms: 'FOB' }, { supplier: 'Sample Supplier B', origin: 'Ethiopia', quoted: 'USD 265 / 60 kg bag', terms: 'CIF' }],
   cocoa: [{ supplier: 'Sample Supplier A', origin: 'Ghana', quoted: 'USD 7,600 / metric tonne', terms: 'FOB' }, { supplier: 'Sample Supplier B', origin: 'Ecuador', quoted: 'USD 7,400 / metric tonne', terms: 'CFR' }],
@@ -1663,7 +1584,7 @@ function renderAuthState(session) {
   currentSession = session;
   const loggedIn = Boolean(session?.user);
   const route = window.location.hash.slice(1);
-  const showApp = loggedIn && !recoveringPassword;
+  const showApp = loggedIn && !recoveringPassword && !publicView;
   if (showApp) {
     try {
       requestedPublicTool = requestedPublicTool || window.sessionStorage?.getItem('commodityquote-public-tool');
